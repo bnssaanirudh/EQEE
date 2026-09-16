@@ -1,0 +1,20 @@
+{
+  "full": {
+    "runs": 30,
+    "decision_flips": 0,
+    "abstentions": 0,
+    "actions": 0
+  },
+  "fp16": {
+    "runs": 30,
+    "decision_flips": 5,
+    "abstentions": 0,
+    "actions": 0
+  },
+  "coupled": {
+    "runs": 30,
+    "decision_flips": 0,
+    "abstentions": 0,
+    "actions": 49
+  }
+}

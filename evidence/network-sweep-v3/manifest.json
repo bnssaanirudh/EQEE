@@ -1,0 +1,28 @@
+{
+  "config": {
+    "client_sizes": [
+      10,
+      50,
+      100,
+      500
+    ],
+    "rounds": 8,
+    "repetitions": 5,
+    "payload_bytes": 512,
+    "policy": {
+      "base_delay_ms": 20,
+      "jitter_ms": 5,
+      "loss_probability": 0.02,
+      "dropout_probability": 0.01
+    }
+  },
+  "source_sha256": {
+    "network.py": "e04a6041527a2f7ff6b0c9cbebf6b534c1003ec114f4869858a2021a831b80ec",
+    "run_network_sweep.py": "2e581eec993ecc8cbc3fa2cfa6535ce2b49dcca2a098d37335ab5aad5b2ce75b"
+  },
+  "artifact_sha256": {
+    "raw.json": "ace78cab3010bb2476736ccf23312f11ed898ae606abd4c84b3c2e6ccfb0017d",
+    "summary.json": "d7332f6d4ae4ff5dce9a8a807b9c6e22f8531f4d5840c5f0ca2a8a46710f8134"
+  },
+  "scope": "local network fault-injection evidence; no end-to-end deployment claim"
+}

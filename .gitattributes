@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve archived evidence byte-for-byte; manifests hash the original bytes.
+evidence/** -text

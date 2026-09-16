@@ -1,0 +1,142 @@
+# Action history
+
+This is an append-oriented factual log. Exact content/version chronology is in Git. Tool commit author `Codex Project Assistant <codex@local.invalid>` identifies automated work and does not identify a legal inventor. No human contribution or filing date is inferred.
+
+## 2026-09-15 — Project establishment and first executable slice
+
+1. Read the supplied 18-page disclosure, separating proposals inside it from the user's project-creation request. Initial console extraction hit a Windows Unicode encoding error; UTF-8 extraction succeeded. Visually inspected source pages 4 and 13 to check allocator equations and maturity gates.
+2. Recorded the source PDF filename, SHA-256 and page count in `evidence/source_manifest.json`; the original Downloads file was not modified.
+3. Inspected project location and found the enclosing Git repository rooted outside this project. Created a dedicated repository in `outputs/EQEE` to keep project history isolated.
+4. Wrote architecture and worktree guide. Created baseline commit `19da667` on `main`, then linked `.worktrees/trl3-core` on `codex/trl3-core`. Confirmed the worktree directory is ignored.
+5. Checked primary publication/documentation pages for AdaQuantFL, side-information FL compression, CI+KL, Flower and publication US20230214713A1. These are preliminary checks, not an exhaustive novelty search. Logged evidence limits in `docs/PATENT_RESEARCH.md`.
+6. Selected a dependency-free local reference simulator before Flower integration. Added threshold-interval abstention, normalized influence checking, versioned inverse actions and total-traffic budgeting as concrete engineering refinements.
+7. Wrote core invariant tests; observed expected import failures before implementation. Implemented numeric transport, greedy allocation, capsule admission, quorum and ledger; first 10 tests passed.
+8. Wrote demonstration tests; observed missing demo-module failure. Implemented config-driven full/FP16/coupled simulation; all 12 then-current tests passed.
+9. Added malformed packet, 10,000-vector numerical and low-evidence-majority checks. All 15 tests passed. Wrote work-package register, benchmark protocol, patent research and source provenance. Committed implementation as `cab8e36`.
+10. Ran the smoke experiment from clean commit `cab8e36`: 90 rows, 20 clients, five seeds, six scenarios, three methods. FP16 produced five constructed threshold flips; coupled refinement corrected them with 49 upgrades. Coupled mean total bytes exceeded full precision; recorded the negative efficiency result in `evidence/SMOKE_REPORT.md`.
+11. Validated all row byte totals and ledger-chain checks. Preserved raw config, CSV, manifest, summary and action traces under `evidence/initial-smoke/`. Code/source manifest records the execution revision even as documentation evolves.
+12. Added continuation instructions and this history; integrated the verified development branch into main using fast-forward. The linked worktree remains available for subsequent tasks. Final verification outcomes are reported with the delivery; no remote or patent filing was created.
+13. Added a 500-client healthy-path scalability regression test. Sixteen tests passed. Recorded O(N) reference complexity, O(N * payload) memory retention and seven issues/dispositions in `evidence/SCALABILITY_REPORT.md`; no production SLO inferred.
+
+## Future entry format
+
+Use actual date, task ID, reason, files changed, commands and observed outcomes, commit ID, limitations and next action. Log failed experiments and recovered errors as well as successful work. Never pre-record an experiment or integration as completed.
+
+## 2026-09-16 — Semantic state and failure-locality implementation
+
+1. Continued development in the requested standalone folder `C:\Users\aniru\Documents\EQEE`.
+2. Wrote seven state/locality tests first and observed the expected missing-module failure.
+3. Implemented `eqee/state.py` with strict schema, matrix, support, calibration and Brier validation; additive aggregation reports excluded support and coverage.
+4. Implemented `eqee/locality.py` with a versioned acyclic dependency graph, forward impact closure, reverse recovery scope and interval-aware `le`/`ge` deployment rules.
+5. Added `docs/TRUST_AND_ESTIMAND.md` to freeze sample-weighted estimands, selection coverage, initial trust assumptions, fault scope and privacy limitations.
+6. Updated T01–T03 to DONE only after focused tests passed. The complete suite passed 23 tests, and Python compilation completed without errors.
+7. Added `pyproject.toml` and `docs/IMPLEMENTATION_STATUS.md` so the reference package can be installed and its implementation boundary is explicit.
+8. Initialized a local Git repository. Automated staging/commit was blocked because Windows denied creation of `.git/index.lock` in Documents; all files remain present and verified.
+9. Wrote eight pipeline/persistence tests first and observed the expected missing-module failure. Implemented canonical state payloads, digest verification, complete-state precision transport, a round controller and SQLite recovery. The first persistence run exposed sandbox-inaccessible temporary directories; fixed the test harness to use the project runtime directory, after which all eight tests passed.
+10. Wrote three CLI/config tests first and observed the expected missing-module failure. Implemented strict configuration, `python -m eqee`, a deterministic reference round, example program and operations guide; all focused tests passed.
+11. Added security, contribution, changelog, editor configuration and one-command verification files. Full verification passed 34 tests and both JSON CLI commands. Two inaccessible empty folders left by the sandbox's failed `TemporaryDirectory` attempt were excluded from compilation and ignored after automatic cleanup approval was rejected.
+12. Direct execution of `examples/quickstart.py` revealed that Python placed `examples/` rather than the project root on `sys.path`. Added a subprocess regression test, reproduced the import failure, then made the example resolve and prepend its project root. The final suite contains 35 tests.
+
+## 2026-09-16 — Research modules, review, and integrated numeric transport
+
+1. Added semantic sensitivity/exhaustive allocator comparison, capability negotiation, SQLite replay storage, optional Ed25519 signing, calibrated arithmetic probes, Q0–Q5 scalar aggregation, bounded recovery selection, and prediction-to-statistics adapters. Extended SQLite recovery with action tags, TTL compensation, checkpoint restore/undo, schema migration, and an injected transaction-write failure test. The later full-suite baseline observed 66 passing tests; the earlier 35-test count is historical.
+2. Added scalar benchmark registries and archived v1/v2 numeric experiments. Those versions used proxy/copied ablation rows; they do not establish individual mechanism effects. Initial small-budget accounting and C6 oracle leakage were subsequently found during review. Historical evidence was retained and its limitations recorded in `docs/LOCAL_COMPLETION_AUDIT.md`.
+3. Ran five-repetition 10/50/100/500-client scalar sweeps. Replacing repeated recovery sums with incremental updates reduced observed 500-client median from 15,175.0 ms to 4,386.2 ms. These are instrumented single-process harness timings, not network/production results or a proof of linear scaling. Raw files are in `scalability-v2` and `scalability-v3`.
+4. Wrote identity/replay regressions and observed failures. Bound each Ed25519 public key to a registered node/group, disallowed cross-node key reuse, tested rotation, rejected malformed reports, and prevented a rejected replay from suppressing a later fresh sequence. Thirty focused admission/pipeline/core checks then passed.
+5. Added bounded numeric framing with actual zlib transport, strict expansion limits and complete-frame byte allocation. Connected quantization bounds to RoundController's metric decisions. Tightened exact-field codec and scalar-cardinality checks. Nineteen transport/pipeline/CLI checks passed, including threshold abstention and successful full-precision refinement.
+6. Reproduced and fixed challenge bytes exceeding tiny budgets, C6 receiving oracle rather than local information, and duplicate/unmatched paired-statistics input. Added arithmetic allowance to scalar recovery intervals. Five benchmark tests passed at that stage.
+7. Replaced copied ablation rows with `protocol_study.py`: independent feature toggles, identical source/fault hashes, measured envelopes, real A2 sum recomputation from stored synthetic examples, locality scopes and compensation checks. Ten benchmark/protocol tests passed. No sensitivity benefit was observed in the exploratory fixture.
+8. Ran `python -m eqee.benchmark --config configs/benchmark.json --out evidence/protocol-study-v3` successfully. Archived executed Python sources plus config/source/CSV hashes. Measured outcomes and limitations are in `evidence/PROTOCOL_STUDY_REPORT.md`. The full local project remains in progress; no maturity, novelty or patentability conclusion was made.
+9. Full `scripts/verify.ps1` completed with 85 passing tests, successful compilation and both successful CLI commands. Log: `evidence/verification-2026-09-16-v3.txt`. Re-executed the bundle's archived Python source into a new ignored run directory; all four CSV files matched byte for byte, and config/source/artifact hashes verified. Evidence: `evidence/protocol-study-v3/reproduction-check.json`.
+10. Inspected current Git state: only the Documents checkout, unborn main and zero HEAD. `git add -- .` failed creating `.git/index.lock`; a specific write-permission grant for `.git` did not remove the denial. No destructive cleanup or permission bypass was attempted. Updated `WORKTREE.md` and task status to record the unfinished commit/worktree requirement.
+11. Added `docs/PRIOR_ART_CLAIM_CHART.md` with selected published-claim comparisons and family leads from the inspected sources. Full legal/novelty review remains open. Added the local completion audit so no proxy, historical worktree or incomplete integration is counted as project completion.
+
+## 2026-09-16 — Network fault model and fail-closed input hardening
+
+1. Added `eqee/network.py` with validated seeded delay, per-message loss,
+   round dropout, persistent injected dropout, complete trace accounting and
+   transport-observable fault-signal delay. Added four invariant tests and the
+   `scripts/run_network_sweep.py` 10/50/100/500-client profiler.
+2. Ran the network sweep with five repetitions and eight rounds per client
+   size. Evidence is in `evidence/network-sweep-v3/` with raw/summary JSON,
+   source hashes and artifact hashes. The result is a synchronous link model,
+   not a deployment or controller-detection measurement.
+3. Reproduced an adversarial large-integer input that raised `OverflowError`
+   during state decoding. Numeric conversion paths in state, schema, config,
+   decision rules, precision and aggregation now convert overflow to
+   `ValueError`; added regression tests. Updated the package version constant
+   to `0.3.0`.
+4. Checkpoint restore now validates persisted version metadata before applying
+   an explicit restore; a malformed-metadata regression test passes. Existing
+   checkpoint semantics still permit an explicit restore over later state and
+   protect its inverse with version checks.
+5. Added `docs/PAPER_DRAFT.md` as an internal, source-linked working paper.
+   It reports the executed protocol and network observations, states the
+   negative and exploratory findings, and lists the real-workload, matched-spend
+   and legal gates still required.
+6. Re-ran the full benchmark after the hardening changes as
+   `evidence/protocol-study-v4/`; archived-source replay reproduced all four
+   CSV files byte for byte (`reproduction-check.json` all true). Added the v4
+   report while retaining v3 as historical evidence.
+7. Added `SQLiteKeyRegistry` for restart-persistent Ed25519 public-key
+   provisioning and retirement. Restart/retirement tests pass; distributed
+   enrollment, HSM protection and authenticated transport deployment remain
+   open.
+8. Final local verification `scripts/verify.ps1` passed 97 tests in 21.512 s,
+   compiled `eqee` and `examples`, and returned successful `validate-config`
+   and `quickstart` JSON. Log: `evidence/verification-2026-09-16-v4.txt`.
+9. Refreshed the protocol bundle after all final code changes as
+   `evidence/protocol-study-v5/`; its archived-source replay again matched all
+   four CSV files byte for byte. Added the v5 report and retained v3/v4 as
+   historical snapshots.
+10. Added `docs/INVENTION_DISCLOSURE_DRAFT.md`, mapping candidate technical
+   elements to implementation and evidence while leaving human inventorship,
+   ownership, jurisdiction and legal claim strategy unfilled.
+11. Refreshed the final protocol bundle as `evidence/protocol-study-v6/` after
+   quorum/replay hardening; archived-source replay again matched all CSV files
+   byte for byte.
+# 2026-09-16 — Reference console 0.4.0 and red-team pass
+
+Final review follow-up: a second agent reproduced large-certificate overflow
+and replay-exception identity suppression. Both were fixed after observing
+failing regressions, and the reviewer independently confirmed both corrections.
+The resulting full suite passed **118 tests in 12.364 s**
+(`evidence/verification-ui-v3.txt`); the restarted current-source server passed
+the 128-case HTTP matrix again (`ui-http-matrix-v2.json`). Current scientific
+source is archived in `protocol-study-v8`; prior v7 is retained as a snapshot.
+
+- Added the local console, packaged static assets, bounded HTTP API and Windows
+  launcher. User's explicit UI instruction superseded the original deferral.
+- Reproduced and fixed digest, aggregation, replay, quorum, signature-depth and
+  scalar numerical stability failures; added adversarial regression tests.
+- Profiled the threshold workload and added a bounded immutable decode cache;
+  the measured 500-client trial decreased from 68.4 s to 2.0 s with identical
+  bytes, actions and decisions. Per-report admission remains active.
+- Full verification passed 116 tests in 12.252 s, compilation and both CLI
+  checks (`evidence/verification-ui-v2.txt`). Executed 128 HTTP boundary trials.
+- Browser-tested healthy/threshold/fault/budget workflows, history, JSON export
+  and a narrow-screen layout. Inspected the actual downloaded JSON file.
+- Archived protocol-study-v7 and replayed its archived source: all CSV hashes
+  matched. Fixed invalid trailing escape syntax in v4–v6 comparison JSON only.
+- Git index-lock writes remained denied after specific metadata grants; wheel
+  build failed on temporary-directory permissions. Neither is recorded as done.
+- See `evidence/RELEASE_0_4_REVIEW.md` for the release scope and unresolved gates.
+# 2026-09-16 — GitHub publication preparation
+
+- User authorized creating a GitHub repository and uploading the project.
+  Private visibility selected for the research project; no open-source license
+  or public disclosure was inferred.
+- Connected GitHub account verified as `bnssaanirudh`. GitHub CLI is absent,
+  command-line credentials are unavailable, and local Git still cannot create
+  `.git/index.lock` after write grants. GitHub browser sign-in is required to
+  create a repository; connected repository tools do not expose creation.
+- Audited 340 initial files (4.4 MB): no matches for the checked private-key,
+  GitHub-token, AWS-key or API-key patterns. This is a pattern scan, not a proof
+  that every possible secret is absent. Runtime/generated files are excluded.
+- Added pinned-action GitHub CI for Python 3.11/3.12 on Windows/Linux, testing,
+  CLI checks, evidence hashes and wheel/UI-asset validation. CI has not run on
+  GitHub yet. Preserved `evidence/**` bytes with `.gitattributes` and expanded
+  credential-file ignores.
+- Local preflight passed 118 tests in 7.250 s and validated 199 archived hashes.
+  Log: `evidence/verification-github-preflight.txt`. Repository creation/push is
+  still pending browser sign-in; no remote success is claimed.

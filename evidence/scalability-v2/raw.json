@@ -1,0 +1,202 @@
+[
+  {
+    "clients": 10,
+    "repetition": 0,
+    "seed": 2173,
+    "wall_ms": 34.43659999174997,
+    "cpu_ms": 46.875,
+    "peak_bytes": 332755,
+    "compression_application_bytes": 26980,
+    "method_runs": 21
+  },
+  {
+    "clients": 10,
+    "repetition": 1,
+    "seed": 2174,
+    "wall_ms": 33.77399999590125,
+    "cpu_ms": 31.25,
+    "peak_bytes": 323170,
+    "compression_application_bytes": 26976,
+    "method_runs": 21
+  },
+  {
+    "clients": 10,
+    "repetition": 2,
+    "seed": 2175,
+    "wall_ms": 33.65040000062436,
+    "cpu_ms": 31.25,
+    "peak_bytes": 322154,
+    "compression_application_bytes": 26984,
+    "method_runs": 21
+  },
+  {
+    "clients": 10,
+    "repetition": 3,
+    "seed": 2176,
+    "wall_ms": 33.67400000570342,
+    "cpu_ms": 31.25,
+    "peak_bytes": 322154,
+    "compression_application_bytes": 26982,
+    "method_runs": 21
+  },
+  {
+    "clients": 10,
+    "repetition": 4,
+    "seed": 2177,
+    "wall_ms": 34.97980000975076,
+    "cpu_ms": 31.25,
+    "peak_bytes": 322154,
+    "compression_application_bytes": 26974,
+    "method_runs": 21
+  },
+  {
+    "clients": 50,
+    "repetition": 0,
+    "seed": 2853,
+    "wall_ms": 214.55869999772403,
+    "cpu_ms": 218.75,
+    "peak_bytes": 402874,
+    "compression_application_bytes": 134048,
+    "method_runs": 21
+  },
+  {
+    "clients": 50,
+    "repetition": 1,
+    "seed": 2854,
+    "wall_ms": 202.15149999421556,
+    "cpu_ms": 203.125,
+    "peak_bytes": 400826,
+    "compression_application_bytes": 134066,
+    "method_runs": 21
+  },
+  {
+    "clients": 50,
+    "repetition": 2,
+    "seed": 2855,
+    "wall_ms": 196.73909999255557,
+    "cpu_ms": 187.5,
+    "peak_bytes": 375626,
+    "compression_application_bytes": 133620,
+    "method_runs": 21
+  },
+  {
+    "clients": 50,
+    "repetition": 3,
+    "seed": 2856,
+    "wall_ms": 204.91179999953602,
+    "cpu_ms": 218.75,
+    "peak_bytes": 375626,
+    "compression_application_bytes": 133648,
+    "method_runs": 21
+  },
+  {
+    "clients": 50,
+    "repetition": 4,
+    "seed": 2857,
+    "wall_ms": 195.6886999978451,
+    "cpu_ms": 187.5,
+    "peak_bytes": 375626,
+    "compression_application_bytes": 134062,
+    "method_runs": 21
+  },
+  {
+    "clients": 100,
+    "repetition": 0,
+    "seed": 3703,
+    "wall_ms": 461.0911999916425,
+    "cpu_ms": 468.75,
+    "peak_bytes": 453262,
+    "compression_application_bytes": 267374,
+    "method_runs": 21
+  },
+  {
+    "clients": 100,
+    "repetition": 1,
+    "seed": 3704,
+    "wall_ms": 473.55270000116434,
+    "cpu_ms": 468.75,
+    "peak_bytes": 452430,
+    "compression_application_bytes": 267800,
+    "method_runs": 21
+  },
+  {
+    "clients": 100,
+    "repetition": 2,
+    "seed": 3705,
+    "wall_ms": 495.0370999868028,
+    "cpu_ms": 500.0,
+    "peak_bytes": 452430,
+    "compression_application_bytes": 267782,
+    "method_runs": 21
+  },
+  {
+    "clients": 100,
+    "repetition": 3,
+    "seed": 3706,
+    "wall_ms": 773.173499997938,
+    "cpu_ms": 750.0,
+    "peak_bytes": 452430,
+    "compression_application_bytes": 267378,
+    "method_runs": 21
+  },
+  {
+    "clients": 100,
+    "repetition": 4,
+    "seed": 3707,
+    "wall_ms": 1205.7084999978542,
+    "cpu_ms": 1171.875,
+    "peak_bytes": 452430,
+    "compression_application_bytes": 267372,
+    "method_runs": 21
+  },
+  {
+    "clients": 500,
+    "repetition": 0,
+    "seed": 10503,
+    "wall_ms": 15175.007600002573,
+    "cpu_ms": 15109.375,
+    "peak_bytes": 1060095,
+    "compression_application_bytes": 1346060,
+    "method_runs": 21
+  },
+  {
+    "clients": 500,
+    "repetition": 1,
+    "seed": 10504,
+    "wall_ms": 14924.651299996185,
+    "cpu_ms": 14843.75,
+    "peak_bytes": 1060095,
+    "compression_application_bytes": 1346448,
+    "method_runs": 21
+  },
+  {
+    "clients": 500,
+    "repetition": 2,
+    "seed": 10505,
+    "wall_ms": 15425.892100000056,
+    "cpu_ms": 15343.75,
+    "peak_bytes": 1060095,
+    "compression_application_bytes": 1345626,
+    "method_runs": 21
+  },
+  {
+    "clients": 500,
+    "repetition": 3,
+    "seed": 10506,
+    "wall_ms": 15902.038200001698,
+    "cpu_ms": 15812.5,
+    "peak_bytes": 1060095,
+    "compression_application_bytes": 1346064,
+    "method_runs": 21
+  },
+  {
+    "clients": 500,
+    "repetition": 4,
+    "seed": 10507,
+    "wall_ms": 14467.622100011795,
+    "cpu_ms": 14328.125,
+    "peak_bytes": 1060095,
+    "compression_application_bytes": 1346060,
+    "method_runs": 21
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "scope": "one synchronous threshold trial per size; wall time, not percentile or multi-host evidence",
+  "rows": [
+    {
+      "clients": 10,
+      "wall_ms": 16.71,
+      "bytes": 14364,
+      "actions": 8,
+      "decision": "accept"
+    },
+    {
+      "clients": 50,
+      "wall_ms": 263.59,
+      "bytes": 70378,
+      "actions": 38,
+      "decision": "accept"
+    },
+    {
+      "clients": 100,
+      "wall_ms": 1052.42,
+      "bytes": 140796,
+      "actions": 76,
+      "decision": "accept"
+    },
+    {
+      "clients": 500,
+      "wall_ms": 68411.85,
+      "bytes": 702078,
+      "actions": 376,
+      "decision": "accept"
+    }
+  ]
+}

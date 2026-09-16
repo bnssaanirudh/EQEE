@@ -1,0 +1,50 @@
+{
+  "summary": [
+    {
+      "clients": 10,
+      "runs": 5,
+      "wall_p50_ms": 34.24740000627935,
+      "wall_p95_ms": 34.5854200044414,
+      "wall_p99_ms": 34.620764005812816,
+      "cpu_mean_ms": 34.375,
+      "peak_ram_max_bytes": 332163,
+      "application_bytes_mean": 26979.2
+    },
+    {
+      "clients": 50,
+      "runs": 5,
+      "wall_p50_ms": 161.21439999551512,
+      "wall_p95_ms": 165.63723999715876,
+      "wall_p99_ms": 165.76064799621236,
+      "cpu_mean_ms": 162.5,
+      "peak_ram_max_bytes": 402834,
+      "application_bytes_mean": 133888.8
+    },
+    {
+      "clients": 100,
+      "runs": 5,
+      "wall_p50_ms": 320.06520000868477,
+      "wall_p95_ms": 323.26825999480207,
+      "wall_p99_ms": 323.32621199369896,
+      "cpu_mean_ms": 312.5,
+      "peak_ram_max_bytes": 452966,
+      "application_bytes_mean": 267541.2
+    },
+    {
+      "clients": 500,
+      "runs": 5,
+      "wall_p50_ms": 4386.1861000041245,
+      "wall_p95_ms": 5015.977280001971,
+      "wall_p99_ms": 5037.249536001473,
+      "cpu_mean_ms": 4478.125,
+      "peak_ram_max_bytes": 1060119,
+      "application_bytes_mean": 1346051.6
+    }
+  ],
+  "scope": "single-process synthetic benchmark matrix",
+  "limitations": [
+    "tracemalloc measures Python allocations, not total process RSS",
+    "no network, transport framing, trained model, or GPU",
+    "detection delay is not defined for this synchronous fixture"
+  ]
+}

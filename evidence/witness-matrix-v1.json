@@ -1,0 +1,49 @@
+{
+  "seeds": 100,
+  "confusion": {
+    "tp": 400,
+    "tn": 100,
+    "fp": 0,
+    "fn": 0
+  },
+  "true_positive_rate": 1.0,
+  "false_positive_rate": 0.0,
+  "by_fault": {
+    "numeric_mode": {
+      "detected": 100,
+      "total": 100,
+      "rate": 1.0
+    },
+    "preprocessing": {
+      "detected": 100,
+      "total": 100,
+      "rate": 1.0
+    },
+    "operator_order": {
+      "detected": 100,
+      "total": 100,
+      "rate": 1.0
+    },
+    "seed": {
+      "detected": 100,
+      "total": 100,
+      "rate": 1.0
+    }
+  },
+  "localization_counts": {
+    "numeric_mode:numeric_mode": 100,
+    "numeric_mode:operator_order": 100,
+    "numeric_mode:preprocessing": 100,
+    "numeric_mode:reduction": 100,
+    "operator_order:operator_order": 100,
+    "preprocessing:numeric_mode": 100,
+    "preprocessing:operator_order": 100,
+    "preprocessing:preprocessing": 100,
+    "preprocessing:reduction": 100,
+    "seed:numeric_mode": 100,
+    "seed:operator_order": 100,
+    "seed:preprocessing": 100,
+    "seed:reduction": 100
+  },
+  "scope": "deterministic synthetic arithmetic probes"
+}

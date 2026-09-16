@@ -1,0 +1,15 @@
+{
+  "commit": "cab8e36f43cad80f14e1108808d61ab1e07f6110",
+  "dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sources_sha256": {
+    "codec.py": "ada44859b7b8db1a6958c1839a7ea53ad589d2debe5f08a7f80e91a3c2852da5",
+    "demo.py": "f58e311e67368eb67cc3222e9dc188a0bf5ab477426eb57d4878ea39a3dc18cc",
+    "evidence.py": "109ecf4553051d2531a4daed4b2cd5012acb2cae8aa25e3cd08b3ae46c217933",
+    "recovery.py": "4e38cc92c1a63065ad1d3441dd5aa49d282bed84c9778437f7fe8e75570ae6c7",
+    "__init__.py": "0842f5fdeb9cae4f8eeed2f425d3c93f6a43f2ffd39f41b3034fc316bba41570"
+  },
+  "config_sha256": "ef2af019470beadb30df875b8bcf6665c5e9dbcba800f97a97a15b1e1613c07f",
+  "scope": "synthetic smoke; application bytes; no network or trained model"
+}

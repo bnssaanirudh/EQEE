@@ -1,0 +1,78 @@
+{
+  "summary": [
+    {
+      "clients": 10,
+      "runs": 5,
+      "delivery_rate_mean": 0.905,
+      "delay_p50_mean_ms": 19.9515714,
+      "delay_p95_mean_ms": 24.30849067,
+      "delay_p99_mean_ms": 24.641970914,
+      "missing_messages_mean": 7.6,
+      "fault_detection_delay_rounds": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "application_bytes_mean": 40960
+    },
+    {
+      "clients": 50,
+      "runs": 5,
+      "delivery_rate_mean": 0.909,
+      "delay_p50_mean_ms": 19.9909519,
+      "delay_p95_mean_ms": 24.523317629999998,
+      "delay_p99_mean_ms": 24.90552242,
+      "missing_messages_mean": 36.4,
+      "fault_detection_delay_rounds": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "application_bytes_mean": 204800
+    },
+    {
+      "clients": 100,
+      "runs": 5,
+      "delivery_rate_mean": 0.9077500000000001,
+      "delay_p50_mean_ms": 19.9966537,
+      "delay_p95_mean_ms": 24.48526522,
+      "delay_p99_mean_ms": 24.878530448,
+      "missing_messages_mean": 73.8,
+      "fault_detection_delay_rounds": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "application_bytes_mean": 409600
+    },
+    {
+      "clients": 500,
+      "runs": 5,
+      "delivery_rate_mean": 0.9129499999999999,
+      "delay_p50_mean_ms": 20.0353874,
+      "delay_p95_mean_ms": 24.501376259999997,
+      "delay_p99_mean_ms": 24.889630114000003,
+      "missing_messages_mean": 348.2,
+      "fault_detection_delay_rounds": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "application_bytes_mean": 2048000
+    }
+  ],
+  "scope": "single-process seeded link model; fixed 512-byte application messages",
+  "limitations": [
+    "no wall-clock sleeps, queues, retries or process RSS",
+    "dropout/delay signal is transport-observable and is not a controller detection claim",
+    "fault nodes are synthetic and do not represent heterogeneous hosts"
+  ]
+}

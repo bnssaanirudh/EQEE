@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "round_id": 1,
+  "client_count": 4,
+  "samples_per_client": 10,
+  "witness_seed": 9,
+  "minimum_coverage": 0.75,
+  "max_payload_bytes": 100000,
+  "decision": {
+    "metric": "accuracy",
+    "comparator": "ge",
+    "threshold": 0.65
+  }
+}

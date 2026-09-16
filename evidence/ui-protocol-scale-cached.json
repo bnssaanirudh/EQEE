@@ -1,0 +1,33 @@
+{
+  "scope": "single threshold trial per size; warm OS conditions may differ; not a percentile or multi-host study",
+  "rows": [
+    {
+      "clients": 10,
+      "wall_ms": 6.65,
+      "bytes": 14364,
+      "actions": 8,
+      "decision": "accept"
+    },
+    {
+      "clients": 50,
+      "wall_ms": 43.19,
+      "bytes": 70378,
+      "actions": 38,
+      "decision": "accept"
+    },
+    {
+      "clients": 100,
+      "wall_ms": 132.04,
+      "bytes": 140796,
+      "actions": 76,
+      "decision": "accept"
+    },
+    {
+      "clients": 500,
+      "wall_ms": 2006.68,
+      "bytes": 702078,
+      "actions": 376,
+      "decision": "accept"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "config": true,
+  "sources": true,
+  "csv_hashes": true,
+  "archived_replay_exact": true
+}

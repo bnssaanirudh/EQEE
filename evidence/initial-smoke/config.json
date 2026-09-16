@@ -1,0 +1,24 @@
+{
+  "clients": 20,
+  "seeds": [
+    7,
+    11,
+    19,
+    23,
+    31
+  ],
+  "scenarios": [
+    "healthy",
+    "threshold",
+    "stale",
+    "witness_fault",
+    "replay",
+    "dropout"
+  ],
+  "modes": [
+    "full",
+    "fp16",
+    "coupled"
+  ],
+  "budget_bytes": 200000
+}

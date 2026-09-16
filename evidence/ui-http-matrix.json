@@ -1,0 +1,1542 @@
+{
+  "runs": 128,
+  "checks": "HTTP 200; valid decision; hard budget and byte accounting; upper seed bound; four scenarios and eight feature configurations",
+  "rows": [
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 6.595
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 28.123
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 3.255
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 12390,
+      "wall_ms": 28.104
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 21.296
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8070,
+      "wall_ms": 28.042
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 21.448
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 23.837
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 26.43
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 26.712
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 23.717
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 26.549
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 18.278
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 31.524
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 20.191
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "healthy",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8198,
+      "wall_ms": 27.052
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 22.071
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14482,
+      "wall_ms": 42.476
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 28.091
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 21998,
+      "wall_ms": 17.513
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 2.979
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14266,
+      "wall_ms": 29.114
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 16.274
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14482,
+      "wall_ms": 40.557
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 26.745
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14482,
+      "wall_ms": 26.773
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 23.911
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 8234,
+      "wall_ms": 22.608
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 26.782
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14746,
+      "wall_ms": 41.815
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 3.87
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "threshold",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14482,
+      "wall_ms": 41.301
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 13.018
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 9752,
+      "wall_ms": 28.379
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 21.617
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 14792,
+      "wall_ms": 27.595
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 20.356
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 9592,
+      "wall_ms": 12.983
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 19.086
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "reject",
+      "bytes": 8198,
+      "wall_ms": 14.397
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 18.003
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 9752,
+      "wall_ms": 18.597
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 3.212
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 8198,
+      "wall_ms": 27.996
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 19.688
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 9810,
+      "wall_ms": 28.575
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 2.348
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "runtime_fault",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 9752,
+      "wall_ms": 32.851
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 20.14
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8210,
+      "wall_ms": 27.319
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 20.793
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 12402,
+      "wall_ms": 25.804
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 14.367
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8082,
+      "wall_ms": 39.082
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 21.992
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8210,
+      "wall_ms": 29.097
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 21.723
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 8210,
+      "wall_ms": 26.986
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 22.431
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8210,
+      "wall_ms": 25.669
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 14.608
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8210,
+      "wall_ms": 37.437
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 19.124
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 10,
+        "scenario": "low_evidence_majority",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 8210,
+      "wall_ms": 30.29
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 32.109
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 119.41
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 35.03
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 123990,
+      "wall_ms": 129.21
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 39.201
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 80790,
+      "wall_ms": 120.673
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 29.279
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 145.724
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 22.24
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 140.343
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 13.797
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 129.638
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 31.928
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 151.106
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 17.042
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "healthy",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82046,
+      "wall_ms": 131.572
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 16.955
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 142024,
+      "wall_ms": 448.123
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 15.733
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 215400,
+      "wall_ms": 485.182
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 34.144
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 139896,
+      "wall_ms": 461.23
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 38.818
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 142024,
+      "wall_ms": 445.674
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 15.81
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 142024,
+      "wall_ms": 427.312
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 26.929
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 82534,
+      "wall_ms": 126.96
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 32.987
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 144532,
+      "wall_ms": 475.437
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 14.73
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "threshold",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 142024,
+      "wall_ms": 370.653
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 16.455
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 97598,
+      "wall_ms": 114.911
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 35.438
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 148030,
+      "wall_ms": 114.035
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 27.754
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 96038,
+      "wall_ms": 141.722
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 32.736
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "reject",
+      "bytes": 82038,
+      "wall_ms": 126.357
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 31.405
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 97598,
+      "wall_ms": 143.132
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 25.088
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 82038,
+      "wall_ms": 121.245
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 27.878
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 98186,
+      "wall_ms": 130.797
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 12.592
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "runtime_fault",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 97598,
+      "wall_ms": 143.45
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": null,
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 14.795
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": null,
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82166,
+      "wall_ms": 117.55
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A0",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 15.225
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A0",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 124110,
+      "wall_ms": 100.897
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A1",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 19.404
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A1",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 80910,
+      "wall_ms": 102.619
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A2",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 10.838
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A2",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82166,
+      "wall_ms": 108.747
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A3",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 41.856
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A3",
+        "budget_bytes": 1000000
+      },
+      "decision": "abstain",
+      "bytes": 82166,
+      "wall_ms": 98.633
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A4",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 34.63
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A4",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82166,
+      "wall_ms": 113.38
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A5",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 32.598
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A5",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82166,
+      "wall_ms": 125.733
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A6",
+        "budget_bytes": 1
+      },
+      "decision": "abstain",
+      "bytes": 0,
+      "wall_ms": 27.195
+    },
+    {
+      "request": {
+        "seed": 4294967295,
+        "clients": 100,
+        "scenario": "low_evidence_majority",
+        "ablation": "A6",
+        "budget_bytes": 1000000
+      },
+      "decision": "accept",
+      "bytes": 82166,
+      "wall_ms": 154.271
+    }
+  ]
+}

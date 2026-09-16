@@ -1,0 +1,2 @@
+{"config": "C:\\Users\\aniru\\Documents\\EQEE\\configs\\reference.json", "schema_version": 1, "status": "valid"}
+{"admitted_nodes": ["node-0", "node-1", "node-2", "node-3"], "coverage": 1.0, "decision": "accept", "metric_error_bound": 5.329070518200751e-15, "metric_name": "accuracy", "metric_value": 0.7, "reason": "bounded_metric", "rejected_nodes": []}
