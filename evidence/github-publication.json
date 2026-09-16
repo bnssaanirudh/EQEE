@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/bnssaanirudh/EQEE",
+  "visibility": "public",
+  "snapshot_commit": "c64ca57f76a8d81ee7dd6a65766f53019337c097",
+  "snapshot_files": 345,
+  "all_snapshot_git_blob_hashes_match": true,
+  "workflow_run_url": "https://github.com/bnssaanirudh/EQEE/actions/runs/35126189768",
+  "workflow_conclusion": "success",
+  "jobs": [
+    {
+      "name": "Python 3.11 / ubuntu-latest",
+      "conclusion": "success",
+      "url": "https://github.com/bnssaanirudh/EQEE/actions/runs/35126189768/job/104895687754"
+    },
+    {
+      "name": "Python 3.11 / windows-latest",
+      "conclusion": "success",
+      "url": "https://github.com/bnssaanirudh/EQEE/actions/runs/35126189768/job/104895688076"
+    },
+    {
+      "name": "Python 3.12 / windows-latest",
+      "conclusion": "success",
+      "url": "https://github.com/bnssaanirudh/EQEE/actions/runs/35126189768/job/104895688164"
+    },
+    {
+      "name": "Python 3.12 / ubuntu-latest",
+      "conclusion": "success",
+      "url": "https://github.com/bnssaanirudh/EQEE/actions/runs/35126189768/job/104895688181"
+    }
+  ],
+  "verification_scope": "All snapshot file paths and Git blob hashes compared to local bytes; CI verified tests, evidence hashes, package build and UI assets. Local Git index/worktree permission issue is separate."
+}

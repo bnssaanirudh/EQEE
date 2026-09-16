@@ -14,6 +14,11 @@ Scope authority: user's project-creation request. Technical source: supplied 18-
 
 ## Completed foundation
 
+- [x] GH-01 Publish the complete reference snapshot to the user-supplied
+  `bnssaanirudh/EQEE` repository; all 345 remote file hashes matched the local
+  inventory at commit `c64ca57f76a8d81ee7dd6a65766f53019337c097`.
+  Local Git/worktree permissions remain a separate open item.
+
 - [x] UI-01 Local console: scenario/ablation controls, validated API, results,
   trace, session history and JSON export. Evidence: 118-test log and
   `evidence/ui-http-matrix-v2.json` (128 HTTP trials).
@@ -24,7 +29,9 @@ Scope authority: user's project-creation request. Technical source: supplied 18-
   retaining per-evaluation admission. Same 500-client trace: 68.4 s to 2.0 s
   in single local measurements. Worst-case repeated admission remains quadratic.
 - [ ] RELEASE-01 Git commit/linked worktree and wheel build remain blocked by
-  filesystem permission failures; source execution is verified.
+  local filesystem permission failures; source execution is verified. Remote
+  commits and wheel builds are now verified on all four GitHub CI jobs; only
+  the local Git/worktree and local build restrictions remain in this item.
 
 - [x] P0-01 Read all 18 source pages; hash source and visually inspect key architecture/TRL pages. Evidence: `evidence/source_manifest.json`.
 - [ ] P0-02 Standalone repository exists; the historical linked worktree was in the original Codex location. Verify and complete a committed linked worktree in Documents. Evidence: `WORKTREE.md`, current `git worktree list`.

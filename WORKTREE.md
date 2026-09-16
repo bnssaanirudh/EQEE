@@ -1,5 +1,17 @@
 # Working tree
 
+## GitHub publication
+
+The project is published at https://github.com/bnssaanirudh/EQEE on `main`.
+Full snapshot commit: `c64ca57f76a8d81ee7dd6a65766f53019337c097`.
+All 345 snapshot files were verified against their local Git blob hashes.
+The GitHub connector created the remote commits; this Documents checkout's
+local `.git` remains unborn and permission-blocked. No local remote/tracking
+configuration or linked worktree is claimed. Once local Git access is repaired,
+reconcile it with the published history before committing further changes.
+
+The following entries describe the local checkout and earlier blocked attempts.
+
 2026-09-16 release 0.4.0 recheck: project write access and a separate `.git` /
 `.worktrees` grant were both obtained, but `git add README.md` still failed
 creating `.git/index.lock`. The Documents repository still has no committed

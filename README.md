@@ -4,9 +4,23 @@ A research project for communication-efficient, evidence-aware federated evaluat
 
 ## Start here
 
+### Get the project
+
+```sh
+git clone https://github.com/bnssaanirudh/EQEE.git
+cd EQEE
+python -m pip install -e ".[security]"
+python -m unittest discover -s tests -v
+python -m eqee.web
+```
+
+Python 3.11 or newer is required. Open http://127.0.0.1:8765 after starting
+the console. The security extra enables Ed25519 and the complete test suite.
+The repository includes GitHub CI for Python 3.11/3.12 on Windows and Linux.
+
 ### Open the local UI
 
-From `C:\Users\aniru\Documents\EQEE`, run:
+From the project root on Windows, run:
 
 ```powershell
 .\Start-EQEE.ps1

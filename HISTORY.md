@@ -140,3 +140,26 @@ source is archived in `protocol-study-v8`; prior v7 is retained as a snapshot.
 - Local preflight passed 118 tests in 7.250 s and validated 199 archived hashes.
   Log: `evidence/verification-github-preflight.txt`. Repository creation/push is
   still pending browser sign-in; no remote success is claimed.
+# 2026-09-16 — Upload to the user-supplied GitHub repository
+
+- User explicitly supplied `https://github.com/bnssaanirudh/EQEE.git` and
+  requested all project files there. The destination was an empty public
+  repository; its visibility was preserved as supplied.
+- Created initial README commit `16f3cea022dc7178c8fb6616eb923a74fc7960e8`,
+  then full snapshot `c64ca57f76a8d81ee7dd6a65766f53019337c097`, using the
+  authenticated GitHub connector because local Git metadata writes remain
+  blocked. Advanced `main` without force.
+- Compared the remote recursive tree against the local inventory: **all 345
+  file paths and Git blob hashes matched exactly**. Included source, UI, tests,
+  CI, task sheet, history and historical research evidence. Excluded ignored
+  environments, caches, temporary databases, build outputs and credentials.
+- Immediately before upload, 118 local tests passed in 12.087 s, with
+  compilation and CLI checks successful. CI run `35126189768` started for the
+  full snapshot; final remote results are recorded separately after completion.
+- Remote publication does not certify the remaining research/TRL requirements
+  or repair the local Git index/worktree permissions.
+- CI run `35126189768` subsequently completed successfully in all four jobs:
+  Python 3.11/3.12 on Windows and Linux. Tests, compilation, CLI checks, archived
+  evidence hashes, source/wheel builds and packaged UI asset checks all passed.
+  Evidence: `evidence/github-publication.json`. Package building is therefore
+  verified on GitHub runners, despite the local temporary-directory restriction.

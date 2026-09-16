@@ -2,6 +2,13 @@
 
 Date: 2026-09-16. Location: `C:\Users\aniru\Documents\EQEE`.
 
+Publication update: the complete project is now on GitHub at
+https://github.com/bnssaanirudh/EQEE. All 345 original snapshot blobs matched
+local bytes. CI run 35126189768 passed on Python 3.11/3.12 and Windows/Linux,
+including source/wheel builds and exact packaged UI asset checks. See
+`github-publication.json`. The local Git and temporary-directory restrictions
+reported below remain local environment limitations, not remote build failures.
+
 ## Working deliverable
 
 The local console executes the existing synthetic evaluation protocol. It has
