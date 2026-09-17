@@ -3,6 +3,8 @@ const byId = id => document.getElementById(id);
 const history = [];
 let current = null;
 const descriptions = {
+  unacceptable: 'The original model loss fails the decision threshold; the correct result is rejection.',
+  threshold_reject: 'A genuinely failing model lies close to the threshold and may require precision recovery.',
   healthy: 'All clients use the same healthy arithmetic path.',
   threshold: 'A close decision exercises interval-based precision upgrades.',
   runtime_fault: 'One fifth of clients report corrupted loss sums; witnesses can trigger re-execution.',

@@ -27,7 +27,7 @@ From the project root on Windows, run:
 ```
 
 Open **http://127.0.0.1:8765**. Alternatively use `python -m eqee.web`.
-The console provides four scenarios, seven mechanism ablations, client/seed/byte
+The console provides six scenarios, seven mechanism ablations, client/seed/byte
 controls, decision and recovery traces, session history and JSON export.
 It binds only to the local computer. Stop it with Ctrl+C; choose another port
 with `python -m eqee.web --port 8766` if 8765 is occupied.
@@ -53,6 +53,13 @@ See `docs/UI_DESIGN.md` and `evidence/RELEASE_0_4_REVIEW.md` for the tested scop
 - `docs/INVENTION_DISCLOSURE_DRAFT.md`: technical disclosure map for human/counsel review.
 - `docs/OPERATIONS.md`: installation, commands, persistence and failure handling.
 - `SECURITY.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`: project maintenance contracts.
+
+## Current enhancement status
+
+The 17 September update adds contract-bound population decisions, ingestion limits,
+rejection scenarios, and tested incremental/planning/recovery components.
+See [TRL 4 progress](docs/TRL4_PROGRESS.md) for implemented work, evidence and
+remaining gates. TRL 4 has **not** yet been achieved.
 
 ## Scope
 

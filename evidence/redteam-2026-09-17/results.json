@@ -1,0 +1,69 @@
+{
+  "scope": "Local deterministic boundary demonstrations, not load tests or a cryptographic break.",
+  "authorized_fabrication": {
+    "reported_mean": 0.1,
+    "hypothetical_unobserved_true_mean": 0.9,
+    "result": {
+      "decision": "accept",
+      "reason": "bounded_metric",
+      "metric_name": "mean_loss",
+      "metric_value": 0.1,
+      "coverage": 1.0,
+      "admitted_nodes": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "rejected_nodes": [],
+      "metric_error_bound": 6.661338147750939e-16
+    },
+    "interpretation": "Authentication proves sender identity, not the unobserved data or encoder honesty."
+  },
+  "decode_before_authentication": {
+    "decoder_calls": 4,
+    "rejected_reports": 4
+  },
+  "missing_population": {
+    "result": {
+      "decision": "accept",
+      "reason": "bounded_metric",
+      "metric_name": "accuracy",
+      "metric_value": 1.0,
+      "coverage": 0.75,
+      "admitted_nodes": [
+        "0",
+        "1",
+        "2"
+      ],
+      "rejected_nodes": [],
+      "metric_error_bound": 8.881784197001252e-15
+    },
+    "full_population_accuracy_if_missing_client_all_wrong": 0.75,
+    "full_population_identification_interval": [
+      0.75,
+      1.0
+    ],
+    "interpretation": "Current admitted-population contract is satisfied; a full-population claim would not be justified."
+  },
+  "protocol": {
+    "rows": 80,
+    "reference_decisions": {
+      "accept": 80
+    }
+  },
+  "ablations": {
+    "rows": 560,
+    "reference_decisions": {
+      "accept": 560
+    }
+  },
+  "source_sha256": {
+    "eqee/pipeline.py": "42f88022f79b661374386ba72aeb8cd2e84b38eeecbe546be9dc2e1afc72e343",
+    "eqee/signing.py": "386bdd792318869cc524e231d69049d8e855fd5ccff399c958c52d970ca2f837",
+    "eqee/protocol_study.py": "85b56131d53b5132b5f2f7c1589b24c2599c3c13fab86ecab44f4dc33ea003a9",
+    "tests/test_pipeline.py": "c87feb6baf3fc6c6b465a4db159d97e67b9f4930b7b3d34f05af9cf94edb4cff",
+    "evidence/protocol-study-v8/protocol.csv": "eee9420e0de045d217a6ee17cf660d4b5b0f668c9354b62ca9e1c497675b58c3",
+    "evidence/protocol-study-v8/ablations.csv": "8fc111054d64451f28e66dfb7dda85e463c56b47c5a8c534cb89ddb8f9a9f16d"
+  }
+}

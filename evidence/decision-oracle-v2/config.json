@@ -1,0 +1,15 @@
+{
+  "budgets": [
+    1,
+    100000
+  ],
+  "clients": 10,
+  "modes": [
+    "f16",
+    "f64"
+  ],
+  "population": "admitted",
+  "schema_version": 1,
+  "scope": "one-round codec/controller validation; no recovery or efficiency claim",
+  "source_type": "synthetic original loss examples"
+}

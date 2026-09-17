@@ -23,7 +23,8 @@ from .state import EvaluationState
 from .transport import pack_transport, metric_error_bound
 
 
-SCENARIOS = ('healthy', 'threshold', 'runtime_fault', 'low_evidence_majority')
+SCENARIOS = ('healthy', 'threshold', 'runtime_fault', 'low_evidence_majority',
+             'unacceptable', 'threshold_reject')
 ABLATION_FLAGS = {
     'A0': 'entropy', 'A1': 'sensitivity', 'A2': 'witness', 'A3': 'evidence',
     'A4': 'feedback', 'A5': 'locality', 'A6': 'reversible',
@@ -76,7 +77,8 @@ def run_protocol_trial(*, seed, clients, budget_bytes, scenario='threshold', abl
         flags[ABLATION_FLAGS[ablation]] = False
     rng = random.Random(seed)
     threshold = 0.499999999
-    target = 0.499999998 if scenario == 'threshold' else 0.49
+    target = {'threshold': 0.499999998, 'threshold_reject': 0.500000001,
+              'unacceptable': 0.51}.get(scenario, 0.49)
     rows = []
     reference = witness(seed)
     for index in range(clients):

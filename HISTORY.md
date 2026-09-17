@@ -163,3 +163,30 @@ source is archived in `protocol-study-v8`; prior v7 is retained as a snapshot.
   evidence hashes, source/wheel builds and packaged UI asset checks all passed.
   Evidence: `evidence/github-publication.json`. Package building is therefore
   verified on GitHub runners, despite the local temporary-directory restriction.
+
+## 2026-09-17 — Red-team assessment and enhancement plan
+
+- Audited decision validity, trust, stability, scaling, server load, bandwidth,
+  security, privacy, impact and research novelty. New report:
+  `docs/RED_TEAM_ASSESSMENT_2026-09-17.md`.
+- Ran deterministic probes in `evidence/redteam-2026-09-17/probes.py` and
+  saved results with source hashes. Confirmed all 80 control and 560 ablation
+  references in v8 accept; four unsigned reports decode before rejection;
+  validly signed fabricated statistics pass the honest-source trust boundary;
+  and admitted-population acceptance can differ from registered-population truth.
+- Wrote enhanced design and a 12-task implementation plan under
+  `docs/superpowers/specs/` and `docs/superpowers/plans/`. These are proposed
+  changes, not completed features. No production source or historical evidence
+  was modified. No new load/capacity, patentability or distributed-readiness
+  claim is made. New audit artifacts have not been uploaded to GitHub.
+
+## 2026-09-17 — Implement and verify red-team foundations
+
+- Added immutable contract, uncertainty and receipt modules and a synchronous authenticated controller adapter; missing registered population can now force abstention.
+- Moved required authentication before hashing/decoding; bounded report count, capsule metadata and aggregate bytes.
+- Added separately tested incremental reduction and deterministic action planning components. They are not yet wired into the study control loop.
+- Added a SQLite transactional report/version/budget/outbox component. A real subprocess exit during reservation leaves no partial spend after restart.
+- Added unacceptable and near-threshold rejection scenarios to the protocol and UI. Independent original-example oracle studies preserve abstentions and negative byte findings.
+- Final local suite: 156 tests passed in 10.019 seconds. Compilation, quickstart and 283 archived source/artifact hash checks passed. Evidence: `evidence/trl4-progress/tests.txt`, `evidence/decision-oracle-v2/`.
+- Flower/qualification dependency installation failed on pip metadata filesystem permissions after granted project access. No framework or real-workload execution is claimed. TRL 4 remains open.
+- User requested publication of all updates; preparing a fast-forward GitHub commit through the authenticated connector, preserving remote history and excluding ignored runtime/environment files.

@@ -44,8 +44,9 @@ class BenchmarkHarnessTests(unittest.TestCase):
         bundle = run_matrix(seeds=(101, 103), clients=10, budget_bytes=50_000)
         self.assertEqual(len(bundle["compression"]), 16)
         self.assertEqual(len(bundle["aggregation"]), 12)
-        self.assertEqual(len(bundle["ablations"]), 56)
-        self.assertEqual(len(bundle["protocol"]), 8)
+        self.assertEqual(len(bundle["ablations"]), 84)
+        self.assertEqual(len(bundle["protocol"]), 12)
+        self.assertEqual({r['reference_decision'] for r in bundle['protocol']}, {'accept', 'reject'})
         controls = {(r['seed'], r['scenario']): r for r in bundle['protocol']}
         for row in bundle['ablations']:
             control = controls[row['seed'], row['scenario']]

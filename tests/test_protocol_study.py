@@ -4,6 +4,13 @@ from eqee.protocol_study import run_protocol_trial
 
 
 class ProtocolStudyTests(unittest.TestCase):
+    def test_genuinely_unacceptable_models_reject(self):
+        for scenario in ('unacceptable', 'threshold_reject'):
+            result = self.trial(scenario)
+            self.assertEqual(result['reference_decision'], 'reject')
+            self.assertEqual(result['decision'], 'reject')
+            self.assertEqual(result['wrong'], 0)
+
     def trial(self, scenario='threshold', ablation=None, budget=100_000):
         return run_protocol_trial(seed=401, clients=10, budget_bytes=budget,
                                   scenario=scenario, ablation=ablation)

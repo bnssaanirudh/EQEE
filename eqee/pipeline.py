@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from collections import OrderedDict
 import math
 import sys
+import json
+from dataclasses import asdict
 from typing import Iterable
 
 from .evidence import Capsule, Gate, quorum
@@ -56,6 +58,8 @@ class RoundController:
         replay_window: SQLiteReplayWindow | None = None,
         key_registry: KeyRegistry | None = None,
         require_signature: bool = False,
+        max_reports: int = 10000,
+        max_round_bytes: int = 64 * 1024 * 1024,
     ) -> None:
         if type(decision_rule) is not DecisionRule or decision_rule.metric not in METRICS:
             raise ValueError("decision rule uses an unsupported metric")
@@ -75,6 +79,9 @@ class RoundController:
             raise ValueError("key_registry must be a KeyRegistry")
         if type(require_signature) is not bool:
             raise ValueError("require_signature must be boolean")
+        for name, value in (("max_reports", max_reports), ("max_round_bytes", max_round_bytes)):
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
         if require_signature and key_registry is None:
             raise ValueError("required signatures need a key registry")
         self.round_id = round_id
@@ -88,6 +95,8 @@ class RoundController:
         self.replay_window = replay_window
         self.key_registry = key_registry
         self.require_signature = require_signature
+        self.max_reports = max_reports
+        self.max_round_bytes = max_round_bytes
         # Cache immutable decoded content only, never admission decisions.
         # Identity, signatures, freshness and replay are checked on every use.
         self._decode_cache = OrderedDict()
@@ -131,7 +140,39 @@ class RoundController:
     ) -> RoundResult:
         if type(expected_total_support) is not int or expected_total_support <= 0:
             raise ValueError("expected_total_support must be a positive integer")
-        reports = tuple(submissions)
+        reports = []
+        metadata_valid = []
+        round_bytes = 0
+        for report in submissions:
+            if len(reports) >= self.max_reports:
+                raise ValueError("report limit exceeded")
+            if type(report) is not Submission:
+                raise ValueError("all reports must be Submission instances")
+            capsule = report.capsule
+            for field in ('node', 'group', 'challenge', 'model', 'config', 'payload_digest', 'key_id', 'signature'):
+                value = getattr(capsule, field)
+                if type(value) is str and len(value) > 256:
+                    raise ValueError('capsule string limit exceeded')
+            if isinstance(capsule.witness, (tuple, list)) and len(capsule.witness) > 1024:
+                raise ValueError('capsule witness limit exceeded')
+            # Only flat, bounded metadata is serialized for accounting. Invalid
+            # types are rejected by admission below, without canonicalizing them.
+            flat = (all(type(getattr(capsule, f)) is str for f in
+                    ('node','group','challenge','model','config','payload_digest','key_id','signature'))
+                    and type(capsule.valid) is bool
+                    and all(type(getattr(capsule, f)) is int and abs(getattr(capsule, f)) < 2**64
+                            for f in ('round_id','seq','support'))
+                    and all(type(getattr(capsule,f)) in (int,float) and abs(getattr(capsule,f)) <= sys.float_info.max
+                            for f in ('timestamp','quality'))
+                    and isinstance(capsule.witness,(tuple,list))
+                    and all(type(v) in (int,float) and abs(v) <= sys.float_info.max for v in capsule.witness))
+            metadata_bytes = len(json.dumps(asdict(capsule), allow_nan=False).encode()) if flat else 0
+            round_bytes += len(report.payload) + metadata_bytes
+            if round_bytes > self.max_round_bytes:
+                raise ValueError("round byte limit exceeded")
+            reports.append(report)
+            metadata_valid.append(flat)
+        self.last_round_bytes = round_bytes
         gate = Gate(
             self.round_id,
             self.challenge,
@@ -144,18 +185,16 @@ class RoundController:
         errors = []
         admitted_nodes = []
         rejected_nodes = []
-        for report in reports:
+        for report, flat in zip(reports, metadata_valid):
             if type(report) is not Submission:
                 raise ValueError("all reports must be Submission instances")
             capsule = report.capsule
+            if not flat:
+                rejected_nodes.append(capsule.node)
+                continue
             gate_admitted = False
             try:
-                integrity_ok = len(report.payload) <= self.max_payload_bytes and bool(capsule.payload_digest) and verify_payload(
-                    report.payload, capsule.payload_digest
-                )
                 state, error = None, 0.0
-                if integrity_ok:
-                    state, error = self._decode_payload(report.payload)
                 if capsule.signature:
                     signature_ok = (
                         self.key_registry is not None
@@ -163,6 +202,11 @@ class RoundController:
                     )
                 else:
                     signature_ok = not self.require_signature
+                integrity_ok = signature_ok and len(report.payload) <= self.max_payload_bytes and bool(capsule.payload_digest) and verify_payload(
+                    report.payload, capsule.payload_digest
+                )
+                if integrity_ok and signature_ok:
+                    state, error = self._decode_payload(report.payload)
                 admissible = (
                     state is not None
                     and state.sample_count == capsule.support

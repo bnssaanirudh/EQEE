@@ -94,3 +94,34 @@ Estimates are planning ranges in focused engineer-days, exclude dataset access a
 ## Decisions still requiring external information
 
 Patent jurisdiction; actual human inventors and their dated contributions; available GPU/compute budget; dataset access/licensing; institutional deployment partners. These do not block local reference development. No identity, ownership or filing-date facts have been invented.
+
+## Planned enhancement phase — 2026-09-17 red-team review
+
+Assessment: `docs/RED_TEAM_ASSESSMENT_2026-09-17.md`.
+Design: `docs/superpowers/specs/2026-09-17-eqee-enhanced-design.md`.
+Execution detail: `docs/superpowers/plans/2026-09-17-eqee-enhancement-plan.md`.
+
+- [x] Perform source-level red-team assessment and reproducible boundary probes.
+- [x] Write enhanced design, risk register and staged implementation plan.
+- [x] Add independent acceptable/unacceptable decision oracles; 48-case source-hashed boundary study.
+- [ ] Implement explicit population contracts and separate uncertainty bounds.
+- [ ] Authenticate before decoding and enforce aggregate resource caps.
+- [ ] Implement incremental versioned reductions and transactional round recovery.
+- [ ] Implement resource-costed actions and complete wire accounting.
+- [ ] Pass research gate A against strong baselines on real prediction fixtures.
+- [ ] Build bounded service, real federated adapters and receipt-based UI.
+- [ ] Qualify network faults, adversarial clients, load, retention and subgroup impact.
+- [ ] Review research claims and release only within the measured operating envelope.
+
+### 2026-09-17 implementation slice
+
+- [x] Contract, uncertainty and receipt APIs plus synchronous controller adapter tested.
+- [x] Authentication before decode, bounded capsules, report count and aggregate byte caps tested.
+- [x] Standalone incremental contribution tree: 1,000 replacements compared to batch reference.
+- [x] Standalone deterministic resource/cause/version-aware action planner tested.
+- [x] Transactional report/version/reservation/outbox store with real process-exit rollback tested.
+- [x] UI and coupled benchmark include genuinely unacceptable model scenarios.
+- [ ] Integrate incremental/planner/store components into the full authenticated recovery loop.
+- [ ] Install and execute real federated framework, datasets and qualification suite; local package installation denied.
+
+Full status and remaining TRL gates: `docs/TRL4_PROGRESS.md`.

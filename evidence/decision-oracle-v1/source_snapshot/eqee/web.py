@@ -1,0 +1,171 @@
+"""Bounded loopback research console; not a public deployment server."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from importlib.resources import files
+import json
+import logging
+import threading
+from urllib.parse import urlsplit
+
+from .protocol_study import ABLATION_FLAGS, SCENARIOS, run_protocol_trial
+from .schema import _reject_constant, _unique_object
+
+ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
+          '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
+          '/style.css': ('style.css', 'text/css; charset=utf-8')}
+
+
+def validate_trial(value):
+    expected = {'seed', 'clients', 'budget_bytes', 'scenario', 'ablation'}
+    if type(value) is not dict or set(value) != expected:
+        raise ValueError('Provide exactly seed, clients, budget_bytes, scenario and ablation.')
+    for key, low, high in (('seed', 0, 2**32-1), ('clients', 10, 100), ('budget_bytes', 1, 10_000_000)):
+        if type(value[key]) is not int or not low <= value[key] <= high:
+            raise ValueError(f'{key} must be an integer from {low} to {high}.')
+    if type(value['scenario']) is not str or value['scenario'] not in SCENARIOS:
+        raise ValueError('Unknown scenario.')
+    if value['ablation'] is not None and (type(value['ablation']) is not str or value['ablation'] not in ABLATION_FLAGS):
+        raise ValueError('Unknown ablation.')
+    return value
+
+
+class ConsoleServer(HTTPServer):
+    def __init__(self, port):
+        super().__init__(('127.0.0.1', port), Handler)
+        self.trial_lock = threading.Lock()
+        self.slots = threading.BoundedSemaphore(8)
+        self.pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix='eqee-http')
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        self.pool.submit(self.handle_connection, request, client_address)
+
+    def handle_connection(self, request, client_address):
+        try:
+            request.settimeout(10)
+            self.finish_request(request, client_address)
+        except (OSError, TimeoutError):
+            pass
+        except Exception:
+            self.handle_error(request, client_address)
+        finally:
+            self.shutdown_request(request)
+            self.slots.release()
+
+    def server_close(self):
+        super().server_close()
+        self.pool.shutdown(wait=True)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = 'EQEE'
+    sys_version = ''
+
+    def log_message(self, format, *args):
+        # Request paths may contain attacker-controlled terminal sequences.
+        pass
+
+    def respond(self, status, value, content_type='application/json; charset=utf-8'):
+        body = value if isinstance(value, bytes) else json.dumps(value, allow_nan=False).encode()
+        self.send_response(status)
+        self.send_header('Content-Type', content_type)
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        self.send_header('Connection', 'close')
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
+    def trusted_request(self):
+        port = self.server.server_port
+        hosts = {f'127.0.0.1:{port}', f'localhost:{port}'}
+        if len(self.headers.get_all('Host', [])) != 1 or self.headers.get('Host') not in hosts:
+            self.respond(403, {'error':'Unrecognized local host.'})
+            return False
+        origins = self.headers.get_all('Origin', [])
+        if origins and (len(origins) != 1 or origins[0] != 'http://' + self.headers['Host']):
+            self.respond(403, {'error':'Cross-origin requests are not allowed.'})
+            return False
+        return True
+
+    def do_GET(self):
+        if not self.trusted_request():
+            return
+        path = urlsplit(self.path).path
+        if path == '/api/health':
+            self.respond(200, {'status':'ready', 'scope':'local synthetic research'})
+        elif path in ASSETS:
+            name, content_type = ASSETS[path]
+            self.respond(200, files('eqee').joinpath('static', name).read_bytes(), content_type)
+        else:
+            self.respond(404, {'error':'Route not found.'})
+
+    def do_POST(self):
+        if not self.trusted_request():
+            return
+        if self.path != '/api/trial':
+            self.respond(404, {'error':'Route not found.'})
+            return
+        if self.headers.get_content_type() != 'application/json':
+            self.respond(415, {'error':'Use application/json.'})
+            return
+        lengths = self.headers.get_all('Content-Length', [])
+        if self.headers.get('Transfer-Encoding') or len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
+            self.respond(400, {'error':'A single valid Content-Length is required.'})
+            return
+        if len(lengths[0]) > 5 or int(lengths[0]) > 8192:
+            self.respond(413, {'error':'Request exceeds 8192 bytes.'})
+            return
+        try:
+            data = self.rfile.read(int(lengths[0]))
+            if len(data) != int(lengths[0]):
+                raise ValueError('Incomplete request body.')
+            value = json.loads(data.decode('utf-8'), parse_constant=_reject_constant, object_pairs_hook=_unique_object)
+            options = validate_trial(value)
+        except (ValueError, RecursionError) as exc:
+            self.respond(400, {'error':str(exc)[:300]})
+            return
+        if not self.server.trial_lock.acquire(blocking=False):
+            self.respond(409, {'error':'A trial is already running. Try again when it completes.'})
+            return
+        try:
+            result = run_protocol_trial(**options)
+            result['request'] = options
+            self.respond(200, result)
+        except (ValueError, OverflowError):
+            logging.exception('Protocol trial rejected')
+            self.respond(422, {'error':'The protocol could not evaluate this configuration.'})
+        except Exception:
+            logging.exception('Protocol trial failed')
+            self.respond(500, {'error':'Trial failed. See the local server log.'})
+        finally:
+            self.server.trial_lock.release()
+
+
+def make_server(port=8765):
+    if type(port) is not int or not 0 <= port <= 65535:
+        raise ValueError('port must be an integer from 0 to 65535')
+    return ConsoleServer(port)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port', type=int, default=8765)
+    args = parser.parse_args(argv)
+    with make_server(args.port) as server:
+        print(f'EQEE console: http://127.0.0.1:{server.server_port} (Ctrl+C to stop)', flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

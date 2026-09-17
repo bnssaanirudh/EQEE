@@ -17,7 +17,7 @@ def main():
         parser.error('output already exists; choose a new snapshot name')
     selected = []
     extensions = {'.py', '.md', '.json', '.csv', '.txt', '.html', '.css', '.js', '.toml', '.ps1', '.yml', '.yaml'}
-    for directory in ('eqee', 'tests', 'configs', 'docs', 'scripts', 'evidence', '.github'):
+    for directory in ('eqee', 'tests', 'configs', 'docs', 'scripts', 'experiments', 'evidence', '.github'):
         for path in (ROOT/directory).rglob('*'):
             relative = path.relative_to(ROOT)
             if path.is_file() and path.suffix in extensions and not {'__pycache__', 'runtime'} & set(relative.parts):

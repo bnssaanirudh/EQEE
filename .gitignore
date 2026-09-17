@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-trl4/
 .worktrees/
 runs/
 *.egg-info/
