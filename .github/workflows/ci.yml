@@ -31,8 +31,10 @@ jobs:
         run: python -m pip install -e ".[security]" build
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Exercise signed 100-client crash recovery
+        run: python experiments/durable_recovery_study.py --clients 100 --out runs/ci-durable-recovery
       - name: Compile source and utilities
-        run: python -m compileall -q eqee scripts examples
+        run: python -m compileall -q eqee scripts examples experiments
       - name: Validate configuration
         run: python -m eqee validate-config --config configs/reference.json
       - name: Run reference round

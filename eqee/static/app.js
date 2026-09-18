@@ -76,3 +76,21 @@ byId('download').addEventListener('click', () => {
   link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 fetch('/api/health').then(response => {if (!response.ok) throw new Error(); byId('connection').textContent = '● Local server ready';}).catch(() => {byId('connection').textContent = 'Server unavailable';});
+
+byId('refresh-receipts').addEventListener('click', async () => {
+  const button = byId('refresh-receipts'); button.disabled = true;
+  const status = byId('receipt-status'); const target = byId('receipts'); target.replaceChildren();
+  try {
+    const response = await fetch('/api/receipts', {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Unable to read ledger.');
+    status.textContent = !data.configured ? 'No ledger selected. Start the console with --ledger followed by your database path.' : data.receipts.length ? 'Latest saved decisions (up to 20).' : 'No saved receipts found.';
+    for (const receipt of data.receipts) {
+      const row = document.createElement('p');
+      const interval = receipt.interval ? `[${receipt.interval.lower.toPrecision(6)}, ${receipt.interval.upper.toPrecision(6)}]` : 'unavailable';
+      row.textContent = `${receipt.decision.toUpperCase()} · ${receipt.population} population · ${receipt.admitted_support}/${receipt.expected_support} examples · interval ${interval} · ${receipt.actual_bytes.toLocaleString()} application bytes · ${receipt.reason} · ${receipt.contract_hash.slice(0,12)}`;
+      target.append(row);
+    }
+  } catch (error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+});

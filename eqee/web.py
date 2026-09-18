@@ -5,11 +5,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from importlib.resources import files
 import json
 import logging
+from pathlib import Path
+import sqlite3
 import threading
 from urllib.parse import urlsplit
 
 from .protocol_study import ABLATION_FLAGS, SCENARIOS, run_protocol_trial
 from .schema import _reject_constant, _unique_object
+from .receipt_view import read_receipts
 
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
           '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
@@ -31,9 +34,10 @@ def validate_trial(value):
 
 
 class ConsoleServer(HTTPServer):
-    def __init__(self, port):
+    def __init__(self, port, ledger=None):
         super().__init__(('127.0.0.1', port), Handler)
         self.trial_lock = threading.Lock()
+        self.ledger = ledger
         self.slots = threading.BoundedSemaphore(8)
         self.pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix='eqee-http')
 
@@ -100,6 +104,14 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == '/api/health':
             self.respond(200, {'status':'ready', 'scope':'local synthetic research'})
+        elif path == '/api/receipts':
+            if self.server.ledger is None:
+                self.respond(200, {'configured':False,'receipts':[]})
+            else:
+                try:
+                    self.respond(200, {'configured':True,'receipts':read_receipts(self.server.ledger)})
+                except (ValueError, sqlite3.Error, RecursionError):
+                    self.respond(503, {'error':'The selected local ledger could not be read.'})
         elif path in ASSETS:
             name, content_type = ASSETS[path]
             self.respond(200, files('eqee').joinpath('static', name).read_bytes(), content_type)
@@ -148,17 +160,21 @@ class Handler(BaseHTTPRequestHandler):
             self.server.trial_lock.release()
 
 
-def make_server(port=8765):
+def make_server(port=8765, ledger=None):
     if type(port) is not int or not 0 <= port <= 65535:
         raise ValueError('port must be an integer from 0 to 65535')
-    return ConsoleServer(port)
+    if ledger is not None:
+        ledger=Path(ledger).resolve()
+        if not ledger.is_file(): raise ValueError('ledger must be an existing database file')
+    return ConsoleServer(port,ledger)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--ledger',type=Path,help='Existing local database to inspect read-only')
     args = parser.parse_args(argv)
-    with make_server(args.port) as server:
+    with make_server(args.port,args.ledger) as server:
         print(f'EQEE console: http://127.0.0.1:{server.server_port} (Ctrl+C to stop)', flush=True)
         try:
             server.serve_forever()

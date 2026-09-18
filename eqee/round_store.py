@@ -28,6 +28,8 @@ class RoundStore:
         CREATE TABLE IF NOT EXISTS rounds(contract TEXT PRIMARY KEY,budget INTEGER NOT NULL,spent INTEGER NOT NULL,closed INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS reports(contract TEXT,node TEXT,version INTEGER,payload BLOB,PRIMARY KEY(contract,node));
         CREATE TABLE IF NOT EXISTS actions(contract TEXT,id TEXT,fingerprint TEXT,payload BLOB,delivered INTEGER,PRIMARY KEY(contract,id));
+        CREATE TABLE IF NOT EXISTS contexts(contract TEXT PRIMARY KEY,payload BLOB NOT NULL);
+        CREATE TABLE IF NOT EXISTS receipts(contract TEXT PRIMARY KEY,payload BLOB NOT NULL);
         ''')
 
     def __enter__(self): return self
@@ -89,7 +91,55 @@ class RoundStore:
 
     def pending(self,contract):
         identifier(contract)
-        return self.db.execute('SELECT id,payload FROM actions WHERE contract=? AND delivered=0 ORDER BY id',(contract,)).fetchall()
+        return self.db.execute('SELECT a.id,a.payload FROM actions a JOIN rounds r ON r.contract=a.contract WHERE a.contract=? AND a.delivered=0 AND r.closed=0 ORDER BY a.id',(contract,)).fetchall()
+
+    def bind_context(self,contract,payload):
+        identifier(contract)
+        if type(payload) is not bytes or len(payload)>1_000_000:
+            raise ValueError('context must be bounded bytes')
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            if self.db.execute('SELECT 1 FROM rounds WHERE contract=?',(contract,)).fetchone() is None:
+                raise ValueError('unknown contract')
+            old=self.db.execute('SELECT payload FROM contexts WHERE contract=?',(contract,)).fetchone()
+            if old is not None and old[0]!=payload:
+                raise ValueError('runtime context conflict')
+            self.db.execute('INSERT OR IGNORE INTO contexts VALUES(?,?)',(contract,payload))
+            self.db.execute('COMMIT')
+        except BaseException:
+            if self.db.in_transaction: self.db.execute('ROLLBACK')
+            raise
+
+    def contributions(self,contract):
+        identifier(contract)
+        return self.db.execute('SELECT node,version,payload FROM reports WHERE contract=? ORDER BY node',(contract,)).fetchall()
+
+    def receipt(self,contract):
+        identifier(contract)
+        row=self.db.execute('SELECT payload FROM receipts WHERE contract=?',(contract,)).fetchone()
+        return None if row is None else row[0]
+
+    def finalize(self,contract,payload,expected_versions):
+        identifier(contract)
+        if type(payload) is not bytes or len(payload)>1_000_000:
+            raise ValueError('receipt must be bounded bytes')
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            old=self.receipt(contract)
+            if old is not None:
+                self.db.execute('COMMIT'); return old
+            status=self.snapshot(contract)
+            if status['closed']: raise ValueError('closed without receipt')
+            current={node:version for node,version,_ in self.contributions(contract)}
+            if current!=expected_versions: raise ValueError('contributions changed during evaluation')
+            self.db.execute('INSERT INTO receipts VALUES(?,?)',(contract,payload))
+            self.db.execute('UPDATE rounds SET closed=1 WHERE contract=?',(contract,))
+            self.checkpoint('finalized')
+            self.db.execute('COMMIT')
+            return payload
+        except BaseException:
+            if self.db.in_transaction: self.db.execute('ROLLBACK')
+            raise
 
     def delivered(self,contract,action_id):
         identifier(contract); identifier(action_id)

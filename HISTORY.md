@@ -190,3 +190,14 @@ source is archived in `protocol-study-v8`; prior v7 is retained as a snapshot.
 - Final local suite: 156 tests passed in 10.019 seconds. Compilation, quickstart and 283 archived source/artifact hash checks passed. Evidence: `evidence/trl4-progress/tests.txt`, `evidence/decision-oracle-v2/`.
 - Flower/qualification dependency installation failed on pip metadata filesystem permissions after granted project access. No framework or real-workload execution is claimed. TRL 4 remains open.
 - User requested publication of all updates; preparing a fast-forward GitHub commit through the authenticated connector, preserving remote history and excluding ignored runtime/environment files.
+
+## 2026-09-18 — Authenticated durable laboratory rounds
+
+- Continued from published commit e6121f5152ab01d6d73f2baaa9b001a6728a5c80, whose four CI jobs passed.
+- Used the existing enhancement plan; local Git metadata remains blocked, so changes stay in the requested Documents project and are published through the authorized GitHub connector.
+- Implemented signed ingestion with persistent report versions, bounded application-byte reservation, immutable runtime context, restart evaluation and immutable terminal receipts. Added checks for unsupported bounded-loss contracts and orchestration integer domains before durable writes.
+- Independent review found a pending-acknowledgment replay gap after commit; fixed it and exercised it with a real post-commit process exit and identical retry.
+- Ran 100 signed synthetic clients through reserved/versioned/outbox/committed process exits. All four recovered without double-spending, at 111,980 application bytes each, and preserved identical receipts across restart. Public-key-only fixture and exact source snapshots are archived; private keys and runtime databases are excluded.
+- Added read-only ledger summaries to the local console. Browser Refresh ledger displayed registered population, 1,600/1,600 support, saved decision, interval and byte count.
+- 165 tests passed in 24.593 seconds; 329 archived evidence hashes passed. CI now also executes the 100-client recovery experiment.
+- Normal Flower installation was retried after session permission was granted; pip metadata writes still failed with Errno 13. TRL 4 remains incomplete, as documented in docs/TRL4_PROGRESS.md. No synthetic-to-real workload substitution was made.

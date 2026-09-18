@@ -41,6 +41,11 @@ class WebTests(unittest.TestCase):
         self.assertEqual(self.request(path='/../../README.md')[0], 404)
         self.assertEqual(self.request(path='/eqee/pipeline.py')[0], 404)
 
+    def test_receipts_endpoint_requires_explicit_local_configuration(self):
+        status,_,body=self.request(path='/api/receipts?ledger=../../private.db')
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(body),{'configured':False,'receipts':[]})
+
     def test_trial_executes_real_protocol(self):
         status, _, body = self.post(dict(seed=1, clients=10, budget_bytes=100000, scenario='runtime_fault', ablation=None))
         self.assertEqual(status, 200, body)

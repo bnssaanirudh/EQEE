@@ -56,10 +56,21 @@ See `docs/UI_DESIGN.md` and `evidence/RELEASE_0_4_REVIEW.md` for the tested scop
 
 ## Current enhancement status
 
-The 17 September update adds contract-bound population decisions, ingestion limits,
+The September updates add contract-bound population decisions, ingestion limits,
 rejection scenarios, and tested incremental/planning/recovery components.
 See [TRL 4 progress](docs/TRL4_PROGRESS.md) for implemented work, evidence and
 remaining gates. TRL 4 has **not** yet been achieved.
+
+### Durable laboratory rounds
+
+```sh
+python experiments/durable_recovery_study.py --clients 100 --out runs/new-recovery-study
+python -m eqee.web --port 8767 --ledger runs/new-recovery-study/committed.db
+```
+
+This tests signed synthetic clients, actual process crashes and persistent receipts.
+The console's **Refresh ledger** button shows saved decisions read-only.
+Use a fresh output directory. This does not replace the required real-data Flower experiments.
 
 ## Scope
 
@@ -86,7 +97,7 @@ eqee-demo --config configs/smoke.json --out runs/smoke-installed
 
 The standard-library reference path needs no model downloads, GPU, API keys or paid services. Signature tests additionally require the `security` extra (`python -m pip install -e '.[security]'`). Real model evaluation, Flower integration and complete compression baselines remain in `tasksheet.md`.
 
-Numeric payloads now travel through bounded raw/zlib frames and contribute their error bounds to the coordinator decision. The protocol study executes seven feature-removal variants over four synthetic scenarios; it is distinct from the older scalar compression proxies.
+Numeric payloads now travel through bounded raw/zlib frames and contribute their error bounds to the coordinator decision. The protocol study executes seven feature-removal variants over six synthetic scenarios; it is distinct from the older scalar compression proxies.
 
 The local network harness (`eqee.network` and `scripts/run_network_sweep.py`)
 records one bounded message outcome per client and round, p50/p95/p99 delivery

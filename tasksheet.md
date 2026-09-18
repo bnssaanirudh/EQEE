@@ -125,3 +125,12 @@ Execution detail: `docs/superpowers/plans/2026-09-17-eqee-enhancement-plan.md`.
 - [ ] Install and execute real federated framework, datasets and qualification suite; local package installation denied.
 
 Full status and remaining TRL gates: `docs/TRL4_PROGRESS.md`.
+
+### 2026-09-18 authenticated recovery integration
+
+- [x] Integrate authenticated ingestion with signed sequence versions, durable byte reservations, context binding and immutable final receipts.
+- [x] Execute four real process-crash boundaries with 100 signed logical clients; preserve source/fixture/receipt hashes in `evidence/durable-recovery-v1/`.
+- [x] Add read-only persisted receipt summaries to the console; browser interaction verified.
+- [x] Verify 165 tests and 329 archived evidence hashes locally.
+- [ ] Connect the incremental reducer, action planner and actual remote selective reevaluation to this durable round lifecycle.
+- [ ] Complete original real-workload, baseline and figure requirements; do not mark TRL 4 complete from the recovery experiment.
