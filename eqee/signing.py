@@ -105,6 +105,26 @@ class KeyRegistry:
             return False
         return True
 
+    def verify_bytes(
+        self, key_id: str, node: str, group: str, message: bytes, signature_hex: str
+    ) -> bool:
+        """Verify an Ed25519 signature over arbitrary domain-separated bytes."""
+        if any(type(value) is not str or not value for value in (key_id, node, group, signature_hex)):
+            return False
+        if type(message) is not bytes or key_id in self._retired or len(signature_hex) != 128:
+            return False
+        registered = self._keys.get(key_id)
+        if registered is None:
+            return False
+        key, reg_node, reg_group = registered
+        if node != reg_node or group != reg_group:
+            return False
+        try:
+            key.verify(bytes.fromhex(signature_hex), message)
+        except (ValueError, TypeError, InvalidSignature):
+            return False
+        return True
+
 
 class SQLiteKeyRegistry(KeyRegistry):
     """Persist administrator-provisioned keys and retirement state locally.

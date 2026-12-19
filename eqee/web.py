@@ -34,10 +34,11 @@ def validate_trial(value):
 
 
 class ConsoleServer(HTTPServer):
-    def __init__(self, port, ledger=None):
+    def __init__(self, port, ledger=None, aegis_db=None):
         super().__init__(('127.0.0.1', port), Handler)
         self.trial_lock = threading.Lock()
         self.ledger = ledger
+        self.aegis_db = aegis_db
         self.slots = threading.BoundedSemaphore(8)
         self.pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix='eqee-http')
 
@@ -112,6 +113,15 @@ class Handler(BaseHTTPRequestHandler):
                     self.respond(200, {'configured':True,'receipts':read_receipts(self.server.ledger)})
                 except (ValueError, sqlite3.Error, RecursionError):
                     self.respond(503, {'error':'The selected local ledger could not be read.'})
+        elif path == '/api/aegis/receipts':
+            if self.server.aegis_db is None:
+                self.respond(200, {'configured':False,'receipts':[]})
+            else:
+                try:
+                    from .aegis_store import read_receipts_ro
+                    self.respond(200, {'configured':True,'receipts':read_receipts_ro(self.server.aegis_db, limit=20)})
+                except (ValueError, sqlite3.Error, RecursionError):
+                    self.respond(503, {'error':'The selected local Aegis database could not be read.'})
         elif path in ASSETS:
             name, content_type = ASSETS[path]
             self.respond(200, files('eqee').joinpath('static', name).read_bytes(), content_type)
@@ -160,21 +170,25 @@ class Handler(BaseHTTPRequestHandler):
             self.server.trial_lock.release()
 
 
-def make_server(port=8765, ledger=None):
+def make_server(port=8765, ledger=None, aegis_db=None):
     if type(port) is not int or not 0 <= port <= 65535:
         raise ValueError('port must be an integer from 0 to 65535')
     if ledger is not None:
         ledger=Path(ledger).resolve()
         if not ledger.is_file(): raise ValueError('ledger must be an existing database file')
-    return ConsoleServer(port,ledger)
+    if aegis_db is not None:
+        aegis_db=Path(aegis_db).resolve()
+        if not aegis_db.is_file(): raise ValueError('aegis_db must be an existing database file')
+    return ConsoleServer(port,ledger,aegis_db)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--ledger',type=Path,help='Existing local database to inspect read-only')
+    parser.add_argument('--aegis-db',type=Path,help='Existing local Aegis database to inspect read-only')
     args = parser.parse_args(argv)
-    with make_server(args.port,args.ledger) as server:
+    with make_server(args.port,args.ledger,args.aegis_db) as server:
         print(f'EQEE console: http://127.0.0.1:{server.server_port} (Ctrl+C to stop)', flush=True)
         try:
             server.serve_forever()

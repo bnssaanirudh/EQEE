@@ -88,9 +88,35 @@ byId('refresh-receipts').addEventListener('click', async () => {
     for (const receipt of data.receipts) {
       const row = document.createElement('p');
       const interval = receipt.interval ? `[${receipt.interval.lower.toPrecision(6)}, ${receipt.interval.upper.toPrecision(6)}]` : 'unavailable';
-      row.textContent = `${receipt.decision.toUpperCase()} · ${receipt.population} population · ${receipt.admitted_support}/${receipt.expected_support} examples · interval ${interval} · ${receipt.actual_bytes.toLocaleString()} application bytes · ${receipt.reason} · ${receipt.contract_hash.slice(0,12)}`;
+      const rounding = receipt.uncertainty && receipt.uncertainty.rounding ? `±${receipt.uncertainty.rounding.upper.toExponential(1)} rnd` : '';
+      const actions = receipt.recovery_actions && receipt.recovery_actions.total
+        ? ` · ${receipt.recovery_actions.completed}/${receipt.recovery_actions.total} actions (${receipt.recovery_actions.precision_upgrades} P, ${receipt.recovery_actions.reevaluations} R)`
+        : '';
+      const excluded = receipt.exclusion_count ? ` · ${receipt.exclusion_count} excluded` : '';
+      row.textContent = `${receipt.decision.toUpperCase()} (${receipt.round_state || 'DECIDED'}) · ${receipt.tenant_id}/${receipt.round_id} e${receipt.coordinator_epoch} · ${receipt.population} population · ${receipt.admitted_support}/${receipt.expected_support} examples${excluded} · interval ${interval}${rounding ? ' ' + rounding : ''} · ${receipt.actual_bytes.toLocaleString()} B · ${receipt.cpu_seconds.toFixed(3)} s${actions} · ${receipt.reason} · ${receipt.contract_hash.slice(0,12)}`;
       target.append(row);
     }
   } catch (error) { status.textContent = error.message; }
   finally { button.disabled = false; }
 });
+
+const refreshAegis = byId('refresh-aegis');
+if (refreshAegis) {
+  refreshAegis.addEventListener('click', async () => {
+    refreshAegis.disabled = true;
+    const status = byId('aegis-status'); const target = byId('aegis-receipts'); target.replaceChildren();
+    try {
+      const response = await fetch('/api/aegis/receipts', {cache: 'no-store'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to read Aegis DB.');
+      status.textContent = !data.configured ? 'No Aegis DB selected. Start the console with --aegis-db followed by your database path.' : data.receipts.length ? 'Latest Aegis receipts (up to 20).' : 'No saved Aegis receipts found.';
+      for (const receipt of data.receipts) {
+        const row = document.createElement('p');
+        const tag = receipt.is_current_head ? 'CURRENT' : 'HISTORICAL';
+        row.textContent = `${tag} gen ${receipt.generation} · robust ${receipt.robust_status} · nominal ${receipt.nominal_status} · k=${receipt.k_reserve} · bounds ${JSON.stringify(receipt.robust_bounds)} · ${receipt.trust_mode} · deploy=${receipt.deploy_authorized} · ${receipt.receipt_hash.slice(0,12)}`;
+        target.append(row);
+      }
+    } catch (error) { status.textContent = error.message; }
+    finally { refreshAegis.disabled = false; }
+  });
+}
