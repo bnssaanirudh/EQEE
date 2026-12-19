@@ -65,12 +65,17 @@ remaining gates. TRL 4 has **not** yet been achieved.
 
 ```sh
 python experiments/durable_recovery_study.py --clients 100 --out runs/new-recovery-study
+python experiments/decision_frontier.py --clients 10 --out runs/new-frontier-study
 python -m eqee.web --port 8767 --ledger runs/new-recovery-study/committed.db
 ```
 
-This tests signed synthetic clients, actual process crashes and persistent receipts.
-The console's **Refresh ledger** button shows saved decisions read-only.
-Use a fresh output directory. This does not replace the required real-data Flower experiments.
+This tests signed synthetic clients, actual process crashes, persistent receipts,
+and the integrated `ContributionTree` + `planner.choose()` recovery loop.
+The `decision_frontier.py` pilot evaluates frozen local `scikit-learn` predictions
+(`breast_cancer`, `digits`, zero download) — archived under `evidence/decision-frontier-v1/`.
+The console's **Refresh ledger** button shows saved decisions, uncertainty components,
+and recovery action counts read-only. Use a fresh output directory. Neither script
+replaces the required real-data Flower workloads (`FEMNIST`, `CIFAR-10`, `Shakespeare`).
 
 ## Scope
 

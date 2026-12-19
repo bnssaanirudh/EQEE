@@ -201,3 +201,20 @@ source is archived in `protocol-study-v8`; prior v7 is retained as a snapshot.
 - Added read-only ledger summaries to the local console. Browser Refresh ledger displayed registered population, 1,600/1,600 support, saved decision, interval and byte count.
 - 165 tests passed in 24.593 seconds; 329 archived evidence hashes passed. CI now also executes the 100-client recovery experiment.
 - Normal Flower installation was retried after session permission was granted; pip metadata writes still failed with Errno 13. TRL 4 remains incomplete, as documented in docs/TRL4_PROGRESS.md. No synthetic-to-real workload substitution was made.
+
+## 2026-12-19 — Integrated incremental/planner durable recovery and Gate A pilot
+
+- Cloned repository cleanly to `feat/integrated-recovery-and-frontier` from `a0071f5`.
+- Fixed shadowed test imports in `tests/test_admission_security.py` and `tests/test_transport.py` (`from tests.test_pipeline` -> `from test_pipeline`), resolving conflicts when another package installs a top-level `tests` package in site-packages.
+- Extended `eqee/incremental.py` (`ContributionTree`) with outward-rounded per-node codec error bound propagation and binary64 rounding bounds across all four metrics (`accuracy`, `mean_loss`, `brier_score`, `expected_calibration_error`).
+- Extended `eqee/round_store.py` with additive `round_meta` and `action_meta` tables (keeping legacy v1 DB compatibility), O(1) `contribution(contract, node)` lookup, `schedule_action`, `complete_action_report` (with unused byte reservation refund and idempotency), `cancel_round`, and two new crash checkpoints (`action_reserved`, `action_completed`).
+- Integrated `ContributionTree`, `FailureLocalityGraph`, and `eqee/planner.py` (`choose`) into `eqee/orchestrator.py` (`DurableRound`): O(1) duplicate/version lookup in `ingest()`, witness-mismatch quarantine option, `plan_recovery()` for `PRECISION_UPGRADE` and `REEVALUATE_FIELDS` (refusing missingness-only rounds), `apply_recovery_response()`, `cancel()`, and `evaluate_current()`.
+- Enriched `eqee/receipt_view.py` and `eqee/static/app.js` with tenant/round/epoch provenance, round state, exclusion count (without leaking client identifiers), uncertainty components, CPU seconds, and recovery action counts, preserving legacy v1 schema compatibility.
+- Added `data/manifests/sklearn_local_v1.json`, `experiments/decision_frontier.py`, and `tests/test_real_prediction_fixture.py` for the CPU-local Research Gate A pilot on bundled BSD-3-Clause `scikit-learn` datasets (`breast_cancer`, `digits`; zero network download; explicitly NOT a substitute for TRL 4 Flower workloads).
+- Archived 300-trial 5-seed pilot in `evidence/decision-frontier-v1/` and extended `scripts/check_evidence.py` to verify `decision-frontier-v*`:
+  - Zero false accepts and zero false rejects across all 3 policies (`60` acceptable, `40` unacceptable per policy).
+  - `eqee_selective`: `100%` decision coverage (`0` abstentions), `12,690.69` mean bytes (**+8.55%** vs `full_f64_zlib` at `11,691.18` B; **-4.78%** vs `fixed_f16_uniform` at `13,328.25` B).
+  - Near-threshold (`near_accept` / `near_reject`): `eqee_selective` cut bytes by **26.3%** / **20.1%** vs `fixed_f16_uniform` (`0.6` / `0.55` vs `5.0` / `3.5` upgrades), but remained **+4.4%** / **+4.1%** above `full_f64_zlib` due to per-action framing overhead.
+  - Runtime fault (`good_runtime_fault`): `eqee_selective` achieved `100%` coverage (`20/20` recovered with `2.0` `REEVALUATE_FIELDS` actions, `14,427.1` B) vs `0%` coverage (`20/20` abstained) for both non-recovering baselines.
+- Re-ran `experiments/durable_recovery_study.py --clients 100 --out runs/verify-recovery-v2`: all four crash boundaries (`reserved`, `versioned`, `outbox`, `committed`) passed in `0.57–0.83 s` each with `111,980` bytes and identical restart receipts.
+- Final verification: `173` tests passed in `34.279 s`, `compileall`, `validate-config`, `quickstart`, and `373` archived evidence hashes passed. TRL 4 remains open (Flower not installed; FEMNIST/CIFAR-10/Shakespeare, multi-host tests, and matched-cost large-state studies remain open).

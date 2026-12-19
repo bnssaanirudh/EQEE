@@ -132,5 +132,16 @@ Full status and remaining TRL gates: `docs/TRL4_PROGRESS.md`.
 - [x] Execute four real process-crash boundaries with 100 signed logical clients; preserve source/fixture/receipt hashes in `evidence/durable-recovery-v1/`.
 - [x] Add read-only persisted receipt summaries to the console; browser interaction verified.
 - [x] Verify 165 tests and 329 archived evidence hashes locally.
-- [ ] Connect the incremental reducer, action planner and actual remote selective reevaluation to this durable round lifecycle.
+- [ ] Connect the incremental reducer, action planner and actual remote selective reevaluation to this durable round lifecycle. (Update 2026-12-19: incremental reducer, action planner, durable action scheduling/reconciliation, and local witness-quarantine `REEVALUATE_FIELDS` are now integrated in `DurableRound`; remote networked worker execution remains open.)
 - [ ] Complete original real-workload, baseline and figure requirements; do not mark TRL 4 complete from the recovery experiment.
+
+### 2026-12-19 integrated durable recovery and Gate A pilot
+
+- [x] Fix shadowed `tests.test_pipeline` imports in two test modules so discovery succeeds alongside site-packages `tests`.
+- [x] Integrate outward-rounded codec error bounds and all-metric rounding bounds into `ContributionTree` (`eqee/incremental.py`).
+- [x] Add O(1) `contribution()`, additive `round_meta`/`action_meta`, `schedule_action()`, `complete_action_report()`, `cancel_round()`, and `action_reserved`/`action_completed` crash tests to `RoundStore`.
+- [x] Integrate `ContributionTree`, `FailureLocalityGraph`, and `planner.choose()` into `DurableRound` (`eqee/orchestrator.py`) with restart recovery and byte refund reconciliation.
+- [x] Enrich read-only persisted receipt summaries in `eqee/receipt_view.py` and `eqee/static/app.js` (keeping v1 ledger compatibility).
+- [x] Execute 300-trial 5-seed local Research Gate A real-prediction pilot (`experiments/decision_frontier.py`, `evidence/decision-frontier-v1/`) preserving negative byte findings vs `full_f64_zlib` (`+8.55%` overall) alongside selective gains vs `fixed_f16_uniform` (`-4.78%` overall; `-26.3%` / `-20.1%` near-threshold) and `100%` vs `0%` availability on runtime faults.
+- [x] Verify `173` tests, `373` archived evidence hashes, CLI checks, and 100-client crash recovery (`runs/verify-recovery-v2`).
+- [ ] Remote worker execution, Flower integration, FEMNIST/CIFAR-10/Shakespeare workloads, large-state compression regimes where numeric bytes dominate framing, and publication-ready figure bundles remain open.

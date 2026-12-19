@@ -50,7 +50,22 @@ Resume framework work in an environment where normal Python package installation
 
 ```powershell
 python experiments/durable_recovery_study.py --clients 100 --out runs/my-new-recovery-run
+python experiments/decision_frontier.py --clients 10 --out runs/my-new-frontier-run
 python -m eqee.web --port 8767 --ledger runs/my-new-recovery-run/committed.db
 ```
 
 Choose a new output directory for every run. Evidence with exact source snapshots and public-key-only fixtures: `evidence/durable-recovery-v1/`. CPU limits in the synchronous adapter are soft per-evaluation checks; this is not a cumulative hard-budget service. The original TRL 4 workload/baseline criteria remain open.
+
+## 19 December integration and Gate A pilot
+
+- `eqee/incremental.py` now propagates outward-rounded codec error bounds alongside exact counts and binary64 sums, with metric-specific rounding bounds for `accuracy`, `mean_loss`, `brier_score`, and `expected_calibration_error`.
+- `eqee/round_store.py` adds O(1) `contribution()` lookups, additive `round_meta` and `action_meta` tables (backwards-compatible with v1 ledgers), `schedule_action()`, `complete_action_report()` (reconciling/refunding unused reserved bytes atomically), `cancel_round()`, and two new crash-rollback checkpoints (`action_reserved`, `action_completed`).
+- `eqee/orchestrator.py` (`DurableRound`) now hydrates and updates `ContributionTree`, replaces O(N) per-ingest DB scans with O(1) lookup, integrates `planner.choose()` and `FailureLocalityGraph` via `plan_recovery()` / `apply_recovery_response()`, quarantines witness mismatches when opted in, and records `DECIDED`/`ABSTAINED`/`CANCELLED` lifecycle states. Remote worker transport remains open.
+- `eqee/receipt_view.py` and `eqee/static/app.js` surface tenant/round/epoch, round state, exclusion count, separate uncertainty components, CPU seconds, and recovery action counts read-only.
+- Research Gate A CPU-local pilot (`evidence/decision-frontier-v1/`, bundled BSD-3-Clause `scikit-learn` `breast_cancer` and `digits`, 300 trials, 5 seeds, IID + Dirichlet α=0.3, zero network download) recorded:
+  - Zero false accepts and zero false rejects across `full_f64_zlib`, `fixed_f16_uniform`, and `eqee_selective`.
+  - Overall mean total bytes: `full_f64_zlib` `11,691.18`, `eqee_selective` `12,690.69` (**+8.55%** vs `f64`), `fixed_f16_uniform` `13,328.25` (**-4.78%** for `eqee_selective`).
+  - Near-threshold (`near_accept` / `near_reject`): `eqee_selective` saved **26.3%** / **20.1%** bytes vs `fixed_f16_uniform` (`0.6` / `0.55` vs `5.0` / `3.5` upgrades) yet spent **+4.4%** / **+4.1%** more than `full_f64_zlib` because per-action JSON/Ed25519 framing exceeded scalar `f16` vs `f64` savings.
+  - Runtime fault (`good_runtime_fault`): `eqee_selective` recovered `20/20` (`100%` coverage, `2.0` `REEVALUATE_FIELDS` actions, `14,427.1` B) while both non-recovering baselines abstained `20/20` (`0%` coverage).
+  - **Decision interpretation:** For small-state scalar evaluation, witness-coupled recovery improves availability while precision switching alone does not beat compressed `f64` after framing costs. Testing larger lossy state payloads or batched delta recovery without full-capsule resends is a justified next experiment before claiming bandwidth savings over `full_f64_zlib`.
+- `173` tests passed (`34.279 s`), `373` archived evidence hashes verified, and `experiments/durable_recovery_study.py --clients 100` passed all four crash boundaries (`0.57–0.83 s` each, `111,980` B). `flwr` is not installed in this environment; TRL 4 remains **not yet achieved**.

@@ -13,7 +13,7 @@ from eqee.precision import EXACT_FIELDS, FieldPolicy, decode_state, encode_state
 from eqee.schema import payload_digest
 from eqee.transport import (encode_transport, pack_transport, unpack_transport,
                             metric_error_bound)
-from tests.test_pipeline import state, submission
+from test_pipeline import state, submission
 
 
 def policies():

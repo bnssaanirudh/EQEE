@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "manifest_id": "sklearn-local-gate-a-v1",
+  "purpose": "CPU-local Research Gate A pilot on bundled real-data predictions (NOT a substitute for TRL 4 Flower workloads FEMNIST/CIFAR-10/Shakespeare)",
+  "source": "scikit-learn bundled datasets (zero network download)",
+  "license": "BSD-3-Clause (scikit-learn)",
+  "datasets": [
+    {
+      "name": "breast_cancer",
+      "loader": "sklearn.datasets.load_breast_cancer",
+      "task": "binary_classification",
+      "classes": 2,
+      "calibration_bins": 10,
+      "partitions": ["iid", "dirichlet_0.3"]
+    },
+    {
+      "name": "digits",
+      "loader": "sklearn.datasets.load_digits",
+      "task": "multiclass_classification",
+      "classes": 10,
+      "calibration_bins": 15,
+      "partitions": ["iid", "dirichlet_0.3"]
+    }
+  ],
+  "excluded_trl4_workloads": ["FEMNIST", "CIFAR-10", "Shakespeare"],
+  "note": "Exact dataset and model digests are recorded per run inside evidence/decision-frontier-v*/manifest.json."
+}

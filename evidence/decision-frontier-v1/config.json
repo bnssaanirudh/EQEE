@@ -1,0 +1,24 @@
+{
+  "clients": 10,
+  "datasets": [
+    "breast_cancer",
+    "digits"
+  ],
+  "partitions": [
+    "iid",
+    "dirichlet_0.3"
+  ],
+  "policies": [
+    "full_f64_zlib",
+    "fixed_f16_uniform",
+    "eqee_selective"
+  ],
+  "schema_version": 1,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

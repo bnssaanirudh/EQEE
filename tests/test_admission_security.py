@@ -11,7 +11,7 @@ from eqee.pipeline import RoundController, Submission
 from eqee.replay import SQLiteReplayWindow
 from eqee.signing import (KeyRegistry, SQLiteKeyRegistry, generate_private_key,
                            sign_capsule)
-from tests.test_pipeline import submission
+from test_pipeline import submission
 
 
 class IdentityTests(unittest.TestCase):
