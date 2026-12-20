@@ -5,6 +5,7 @@ contradiction/equivocation detection (no convenient witness selection),
 path/epoch-bound Ed25519 frames, and untrusted fixture recompute labeling.
 """
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Mapping, Sequence
 
 from .aegis_canonical import canonical_bytes, digest, is_sha256_hex
@@ -29,6 +30,9 @@ class EvidencePath:
     audit_ids: tuple[str, ...] = ()
     expires_at: int = 10**9
     trust_mode: str = 'research_fixture'
+    evidence_kind: str = 'deterministic'
+    alpha_allocation: Fraction = Fraction(0)
+    risk_event_id: str | None = None
 
     def __post_init__(self) -> None:
         validate_id(self.path_id, name='path_id')
@@ -54,6 +58,21 @@ class EvidencePath:
             raise ValueError('expires_at must be positive strict int')
         if self.trust_mode not in ('research_fixture', 'authenticated'):
             raise ValueError('invalid trust_mode')
+        if self.evidence_kind not in ('deterministic', 'statistical'):
+            raise ValueError('invalid evidence_kind')
+        if type(self.alpha_allocation) is not Fraction:
+            raise ValueError('alpha_allocation must be an exact Fraction')
+        if self.evidence_kind == 'deterministic':
+            if self.alpha_allocation != Fraction(0):
+                raise ValueError('deterministic path must have zero alpha_allocation')
+            if self.risk_event_id is not None:
+                validate_id(self.risk_event_id, name='risk_event_id')
+        else:
+            if not (Fraction(0) < self.alpha_allocation < Fraction(1)):
+                raise ValueError('statistical path requires alpha_allocation strictly in (0, 1)')
+            if self.risk_event_id is None:
+                raise ValueError('statistical path requires explicit risk_event_id')
+            validate_id(self.risk_event_id, name='risk_event_id')
         object.__setattr__(self, 'cells', dict(sorted(self.cells.items())))
         object.__setattr__(self, 'audit_ids', tuple(sorted(set(self.audit_ids))))
 

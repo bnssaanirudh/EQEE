@@ -1,9 +1,9 @@
 # EQEE-X Aegis Private Task Register
 
-Status: **PRIVATE — DO NOT PUSH TO PUBLIC nssaanirudh/EQEE**.  
-Assigned scope: **Phases 01–05 (C01–C100)**. C91–C94 **BLOCKED** (lwr/datasets absent); C95–C99 **PARTIAL** (local fixtures only); C101–C140 **OPEN**.  
-Base HEAD: 0071f5ac1c40b6666b275a0b23c42315aef638f · Branch: private/eqee-aegis-phase05.
-Historical T01–T21 tickets in 	asksheet.md are preserved untouched.
+Status: **PRIVATE — DO NOT PUSH TO PUBLIC `bnssaanirudh/EQEE`**.  
+Assigned scope: **Phases 01–07 + Authorized TRL-4 Flower Loopback Lab (C01–C140)**. C94, C98, C123, C124, C134 **PARTIAL**; 0 **BLOCKED**; 0 **OPEN**.  
+Base HEAD: `d097426684a8d5ca57be7dc9ac28e536d131342e` · Branch: `private/eqee-aegis-phase07`.  
+Historical T01–T21 tickets in `tasksheet.md` are preserved untouched.
 
 | ID | Status | Phase | Deliverable / Evidence |
 |---|---|---|---|
@@ -97,53 +97,53 @@ Historical T01–T21 tickets in 	asksheet.md are preserved untouched.
 | C88 | DONE | 05 | test_aegis_c88.py 300-case brute-force oracle (70 feasible, 230 infeasible, 0 mismatches) |
 | C89 | DONE | 05 | aegis_paired.py evaluate_paired_release_gate separate gates (test_aegis_c86.py OK) |
 | C90 | DONE | 05 | aegis_paired.py transfer_margin_same_argmax margin>2*epsilon (test_aegis_c86.py OK) |
-| C91 | BLOCKED | 05 | Live probe: flwr=None (not installed); torch=2.11.0+cpu, sklearn=1.7.2, cryptography=42.0.8 |
-| C92 | BLOCKED | 05 | Blocked on flwr installation (C91) |
-| C93 | BLOCKED | 05 | FEMNIST/CIFAR-10 downloads require explicit user approval |
-| C94 | BLOCKED | 05 | Shakespeare & >=100 real Flower clients blocked on C91/C93 |
-| C95 | PARTIAL | 05 | Local CPU fault harness run (experiments/aegis_phase05_study.py); real network harness open |
-| C96 | PARTIAL | 05 | Local constructed single_path vs x_multipath comparison; real Flower baselines blocked |
-| C97 | PARTIAL | 05 | k=0/1/2 sweep recorded in runs/aegis-phase05/study_results.json (negative k=2 retained) |
-| C98 | PARTIAL | 05 | Paired vs marginal comparison recorded (width 8/4 vs 80; loose [0,40] width 70) |
-| C99 | PARTIAL | 05 | runs/aegis-phase05/study_results.json & manifest SHA-256; real-dataset figures open |
+| C91 | DONE | 05 | .venv-trl4 verified: flwr=1.47.0, torch=2.11.0+cpu, torchvision=0.26.0+cpu, cryptography=50.0.2 |
+| C92 | DONE | 05 | experiments/aegis_flower_trl4.py real loopback Flower gRPC + Ed25519 BinaryScoreReports OK |
+| C93 | DONE | 05 | data/manifests/femnist_v1.json & cifar10_v1.json SHA-256 verified, disjoint held-out splits |
+| C94 | PARTIAL | 05 | 100 real Flower FEMNIST writers + 20 Shakespeare roles on single-host loopback; multi-host lab open |
+| C95 | DONE | 05 | Loopback Flower harness with real bytes, CPU timing, k=1 vs k=2, and tamper rejection |
+| C96 | DONE | 05 | Real full-ref vs Aegis cohort audit across 3 datasets (13.43x CIFAR-10 CPU speedup) + prior baselines |
+| C97 | DONE | 05 | baseline_sgd vs trained_adam, k=2 negative ABSTAIN, FEMNIST 4% & 54.9x report bytes retained |
+| C98 | PARTIAL | 05 | Local paired vs marginal complete (Phase 05); real multi-round Flower paired delta pending |
+| C99 | DONE | 05 | runs/aegis-trl4/ & runs/aegis-trl4-trained/ JSON + SHA256SUMS + verified dataset manifests |
 | C100 | DONE | 05 | docs/AEGIS_PHASE05_REPORT.md honest MET/PARTIAL/BLOCKED gate; TRL 4 NOT claimed |
-| C101 | OPEN | 06 | Planned master-plan ticket C101 (out of Phase 01-04 scope) |
-| C102 | OPEN | 06 | Planned master-plan ticket C102 (out of Phase 01-04 scope) |
-| C103 | OPEN | 06 | Planned master-plan ticket C103 (out of Phase 01-04 scope) |
-| C104 | OPEN | 06 | Planned master-plan ticket C104 (out of Phase 01-04 scope) |
-| C105 | OPEN | 06 | Planned master-plan ticket C105 (out of Phase 01-04 scope) |
-| C106 | OPEN | 06 | Planned master-plan ticket C106 (out of Phase 01-04 scope) |
-| C107 | OPEN | 06 | Planned master-plan ticket C107 (out of Phase 01-04 scope) |
-| C108 | OPEN | 06 | Planned master-plan ticket C108 (out of Phase 01-04 scope) |
-| C109 | OPEN | 06 | Planned master-plan ticket C109 (out of Phase 01-04 scope) |
-| C110 | OPEN | 06 | Planned master-plan ticket C110 (out of Phase 01-04 scope) |
-| C111 | OPEN | 06 | Planned master-plan ticket C111 (out of Phase 01-04 scope) |
-| C112 | OPEN | 06 | Planned master-plan ticket C112 (out of Phase 01-04 scope) |
-| C113 | OPEN | 06 | Planned master-plan ticket C113 (out of Phase 01-04 scope) |
-| C114 | OPEN | 06 | Planned master-plan ticket C114 (out of Phase 01-04 scope) |
-| C115 | OPEN | 06 | Planned master-plan ticket C115 (out of Phase 01-04 scope) |
-| C116 | OPEN | 06 | Planned master-plan ticket C116 (out of Phase 01-04 scope) |
-| C117 | OPEN | 06 | Planned master-plan ticket C117 (out of Phase 01-04 scope) |
-| C118 | OPEN | 06 | Planned master-plan ticket C118 (out of Phase 01-04 scope) |
-| C119 | OPEN | 06 | Planned master-plan ticket C119 (out of Phase 01-04 scope) |
-| C120 | OPEN | 06 | Planned master-plan ticket C120 (out of Phase 01-04 scope) |
-| C121 | OPEN | 07 | Planned master-plan ticket C121 (out of Phase 01-04 scope) |
-| C122 | OPEN | 07 | Planned master-plan ticket C122 (out of Phase 01-04 scope) |
-| C123 | OPEN | 07 | Planned master-plan ticket C123 (out of Phase 01-04 scope) |
-| C124 | OPEN | 07 | Planned master-plan ticket C124 (out of Phase 01-04 scope) |
-| C125 | OPEN | 07 | Planned master-plan ticket C125 (out of Phase 01-04 scope) |
-| C126 | OPEN | 07 | Planned master-plan ticket C126 (out of Phase 01-04 scope) |
-| C127 | OPEN | 07 | Planned master-plan ticket C127 (out of Phase 01-04 scope) |
-| C128 | OPEN | 07 | Planned master-plan ticket C128 (out of Phase 01-04 scope) |
-| C129 | OPEN | 07 | Planned master-plan ticket C129 (out of Phase 01-04 scope) |
-| C130 | OPEN | 07 | Planned master-plan ticket C130 (out of Phase 01-04 scope) |
-| C131 | OPEN | 07 | Planned master-plan ticket C131 (out of Phase 01-04 scope) |
-| C132 | OPEN | 07 | Planned master-plan ticket C132 (out of Phase 01-04 scope) |
-| C133 | OPEN | 07 | Planned master-plan ticket C133 (out of Phase 01-04 scope) |
-| C134 | OPEN | 07 | Planned master-plan ticket C134 (out of Phase 01-04 scope) |
-| C135 | OPEN | 07 | Planned master-plan ticket C135 (out of Phase 01-04 scope) |
-| C136 | OPEN | 07 | Planned master-plan ticket C136 (out of Phase 01-04 scope) |
-| C137 | OPEN | 07 | Planned master-plan ticket C137 (out of Phase 01-04 scope) |
-| C138 | OPEN | 07 | Planned master-plan ticket C138 (out of Phase 01-04 scope) |
-| C139 | OPEN | 07 | Planned master-plan ticket C139 (out of Phase 01-04 scope) |
-| C140 | OPEN | 07 | Planned master-plan ticket C140 (out of Phase 01-04 scope) |
+| C101 | DONE | 06 | aegis_report.py members_digest, BinaryScoreReport, full-vector commitment (test_aegis_c101.py OK) |
+| C102 | DONE | 06 | aegis_report.py build_binary_score_report, verify_report_consistency (test_aegis_c101.py OK) |
+| C103 | DONE | 06 | aegis_report.py sign_report, verify_report_signature, no ZK sum-proof claims (test_aegis_c101.py OK) |
+| C104 | DONE | 06 | aegis_report.py evaluate_audit_eligibility runtime vs integrity separation (test_aegis_c101.py OK) |
+| C105 | DONE | 06 | aegis_report.py canonical AuditSpec binding & validation (test_aegis_c101.py OK) |
+| C106 | DONE | 06 | aegis_audit.py hypergeom_cdf, upper_disagreements, exact N=1000/m=100/x=0 -> U=34 (test_aegis_c106.py OK) |
+| C107 | DONE | 06 | aegis_challenge.py reserve-before-draw CSPRNG vs fixture RNG separation (test_aegis_c106.py OK) |
+| C108 | DONE | 06 | aegis_audit.py direction-sensitive audit_interval [886,954] & [876,944], max_work abstain (test_aegis_c106.py OK) |
+| C109 | DONE | 06 | aegis_challenge.py verify_challenge_responses omission/dup/tamper/replay checks (test_aegis_c106.py OK) |
+| C110 | DONE | 06 | test_aegis_c110.py exhaustive oracle: 5,352 coverage cases & 36,392 containment checks OK |
+| C111 | DONE | 06 | aegis_risk.py SQLite WAL RiskLedger schema_version=1 & exact rational TEXT pairs (test_aegis_c111.py OK) |
+| C112 | DONE | 06 | aegis_risk.py immutable horizon, 2x 1/40 OK / 3rd reject, generation continuity (test_aegis_c111.py OK) |
+| C113 | DONE | 06 | aegis_risk.py irrevocable INVALIDATED/EXPIRED/FAILED/DISCARDED states (test_aegis_c111.py OK) |
+| C114 | DONE | 06 | aegis_risk.py idempotent retry vs adaptive parameter change rejection (test_aegis_c111.py OK) |
+| C115 | DONE | 06 | test_aegis_c115.py real subprocess os._exit(23) crashes & 4-process 2-of-4 race OK |
+| C116 | DONE | 06 | aegis_domains.py + aegis_paths.py + aegis_promotion.py typed statistical deps (test_aegis_c116.py OK) |
+| C117 | DONE | 06 | aegis_promotion.py evaluate_joint_risk_scenarios dedup risk & [1762,1898] (test_aegis_c116.py OK) |
+| C118 | DONE | 06 | aegis_promotion.py unified_plan_action & exact fallback, fail-closed (test_aegis_c116.py OK) |
+| C119 | DONE | 06 | aegis_promotion.py AuditReceipt Ed25519 sign/verify & replay_audit_receipt (test_aegis_c116.py OK) |
+| C120 | DONE | 06 | aegis_cli.py aegis-demo, web.py /api/aegis/audits, Phase-06 study & report (deploy_authorized=false) |
+| C121 | DONE | 07 | aegis_verification.py FixtureMockProvider & select_provider_route (test_aegis_c121.py OK) |
+| C122 | DONE | 07 | aegis_verification.py LocalExactReferenceExecutor local binary oracle (test_aegis_c121.py OK) |
+| C123 | PARTIAL | 07 | aegis_verification.py fail-closed AttestationVerifier adapter; real hardware TEE root absent |
+| C124 | PARTIAL | 07 | aegis_verification.py fail-closed UnavailableProofBackend; real ZK/SNARK backend absent |
+| C125 | DONE | 07 | aegis_verification.py PrivacyPolicy & evaluate_disclosure, dp_enabled=False (test_aegis_c121.py OK) |
+| C126 | DONE | 07 | aegis_admission.py AdmissionToken, issue/verify strict non-fixture PASS gates (test_aegis_c126.py OK) |
+| C127 | DONE | 07 | aegis_admission.py RegistryController dry-run default & local release pointer (test_aegis_c126.py OK) |
+| C128 | DONE | 07 | aegis_admission.py AdmissionStore WAL CAS, consumed_transcripts, invalidation (test_aegis_c126.py OK) |
+| C129 | DONE | 07 | aegis_admission.py evaluate_repair_and_issue successor/rollback policy (test_aegis_c126.py OK) |
+| C130 | DONE | 07 | test_aegis_c130.py os._exit(23) crashes & 4-process transcript/revocation races OK |
+| C131 | DONE | 07 | Real Flower 1.47.0 gRPC runs on 3 datasets + full regression suite (.venv-trl4) |
+| C132 | DONE | 07 | runs/aegis-phase07/study_results.json matched-risk comparison incl. negatives |
+| C133 | DONE | 07 | test_aegis_c133.py adversarial fault suite (all fail closed) |
+| C134 | PARTIAL | 07 | 3 real workloads + 100 real Flower clients on single-host loopback; multi-host cluster open |
+| C135 | DONE | 07 | runs/aegis-phase07/study_results.json 5x500 predeclared calibration vs exact prob |
+| C136 | DONE | 07 | runs/aegis-phase07/ p50/p95/p99 latency, tracemalloc peak, env & SHA256SUMS |
+| C137 | DONE | 07 | runs/aegis-phase07/pareto_table.csv Pareto frontier & savings vs full revalidation |
+| C138 | DONE | 07 | aegis_verifier.py, verify-receipt CLI, AEGIS_SUPPORT_AND_THREATS.md, wheel smoke |
+| C139 | DONE | 07 | docs/AEGIS_CLAIM_EVIDENCE_MATRIX.md private counsel-review draft (no patent claim) |
+| C140 | DONE | 07 | docs/AEGIS_PHASE07_REPORT.md final private readiness report (TRL/IP separated) |

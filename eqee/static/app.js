@@ -120,3 +120,25 @@ if (refreshAegis) {
     finally { refreshAegis.disabled = false; }
   });
 }
+
+const refreshAudits = byId('refresh-audits');
+if (refreshAudits) {
+  refreshAudits.addEventListener('click', async () => {
+    refreshAudits.disabled = true;
+    const status = byId('audit-status'); const target = byId('aegis-audits'); target.replaceChildren();
+    try {
+      const response = await fetch('/api/aegis/audits', {cache: 'no-store'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to read Aegis audit DB.');
+      status.textContent = !data.configured ? 'No Aegis audit DB selected. Start the console with --aegis-audit-db followed by your database path.' : data.audits.length ? 'Latest Aegis audit receipts (up to 20).' : 'No saved Aegis audit receipts found.';
+      for (const audit of data.audits) {
+        const row = document.createElement('p');
+        const spent = Array.isArray(audit.total_risk_spent) ? `${audit.total_risk_spent[0]}/${audit.total_risk_spent[1]}` : 'unknown';
+        const lim = Array.isArray(audit.risk_limit) ? `${audit.risk_limit[0]}/${audit.risk_limit[1]}` : 'unknown';
+        row.textContent = `${audit.decision} · ${audit.evidence_basis} · N=${audit.registered_denominator} · k=${audit.k_failures} · before ${JSON.stringify(audit.before_bounds)} · after ${JSON.stringify(audit.after_bounds)} · risk ${spent}/${lim} · ${audit.trust_mode} · deploy=${audit.deploy_authorized} · ${String(audit.receipt_hash || '').slice(0,12)}`;
+        target.append(row);
+      }
+    } catch (error) { status.textContent = error.message; }
+    finally { refreshAudits.disabled = false; }
+  });
+}

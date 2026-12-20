@@ -1,0 +1,103 @@
+{
+  "schema": "eqee-trl4-datasets-plan/1",
+  "phase": "phase06_reassessment",
+  "status": "BLOCKED_NOT_DOWNLOADED_APPROVAL_REQUIRED",
+  "note": "No datasets were downloaded and no Flower/PyTorch extras were installed without explicit authorization. Placeholder hashes are intentionally null rather than fabricated.",
+  "dependencies": {
+    "required_for_c91_c94": {
+      "flwr": {
+        "pyproject_constraint": "flwr>=1.13",
+        "local_status": "MISSING",
+        "install_command_when_authorized": "python -m pip install -e \".[security,federated]\""
+      },
+      "torch": {
+        "pyproject_constraint": "torch>=2.4",
+        "local_status": "INSTALLED_CPU_2.11.0+cpu",
+        "note": "CPU-only build observed; GPU not allocated."
+      },
+      "torchvision": {
+        "pyproject_constraint": "torchvision (not yet pinned in pyproject.toml)",
+        "local_status": "INSTALLED_CPU_0.26.0+cpu"
+      },
+      "cryptography": {
+        "pyproject_constraint": "cryptography>=43",
+        "local_status": "INSTALLED_42.0.8_BELOW_PIN",
+        "note": "Functional for Ed25519 signing/verification in local tests; below pyproject >=43 pin."
+      }
+    },
+    "optional_for_ci_sklearn_pilot": {
+      "scikit-learn": {
+        "local_status": "INSTALLED_1.7.2",
+        "ci_status": "NOT_INSTALLED_IN_CI_WORKFLOW",
+        "effect": "tests/test_real_prediction_fixture.py skips in .github/workflows/ci.yml"
+      },
+      "numpy": {
+        "local_status": "INSTALLED_2.4.6",
+        "ci_status": "NOT_INSTALLED_IN_CI_WORKFLOW"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "name": "FEMNIST",
+      "tasks": ["C91", "C92", "C93", "C94", "C95"],
+      "status": "NOT_DOWNLOADED_APPROVAL_REQUIRED",
+      "local_path": null,
+      "verified_sha256": null,
+      "source_upstream": "LEAF benchmark (https://github.com/TalwalkarLab/leaf) or flwr-datasets flwrlabs/femnist",
+      "license_review": "NIST Special Database 19 derived via LEAF/EMNIST; confirm redistribution/terms before downloading or caching.",
+      "approximate_size": "~1-2 GB raw/preprocessed (depends on subset/writer count)",
+      "acquisition_steps": [
+        "1. Obtain explicit authorization for external download and disk allocation.",
+        "2. Clone LEAF or use flwr-datasets in an isolated data directory outside git tracking.",
+        "3. Generate deterministic writer-partitioned train/eval JSON shards with fixed seed and record exact SHA-256 of every archive/split.",
+        "4. Populate a verified dataset manifest under data/manifests/femnist_v1.json (never commit raw data)."
+      ],
+      "reproducible_command_template": "python experiments/federated_pilot.py --dataset femnist --manifest data/manifests/femnist_v1.json --clients 20 --rounds 5 --seed 42 --out runs/c92-femnist"
+    },
+    {
+      "name": "CIFAR-10",
+      "tasks": ["C91", "C92", "C93", "C94", "C96"],
+      "status": "NOT_DOWNLOADED_APPROVAL_REQUIRED",
+      "local_path": null,
+      "verified_sha256": null,
+      "source_upstream": "https://www.cs.toronto.edu/~kriz/cifar.html (cifar-10-python.tar.gz via torchvision.datasets.CIFAR10)",
+      "license_review": "Research/academic use with citation to Krizhevsky (2009); confirm suitability before redistribution.",
+      "approximate_size": "~170 MB compressed archive, ~185 MB extracted",
+      "acquisition_steps": [
+        "1. Obtain explicit authorization for external download.",
+        "2. Fetch cifar-10-python.tar.gz into an ignored local cache (e.g., data/raw/cifar10/).",
+        "3. Compute and verify SHA-256 against the upstream archive digest.",
+        "4. Create deterministic non-IID Dirichlet client splits and record manifest hashes under data/manifests/cifar10_v1.json."
+      ],
+      "reproducible_command_template": "python experiments/federated_pilot.py --dataset cifar10 --manifest data/manifests/cifar10_v1.json --clients 20 --rounds 5 --seed 42 --out runs/c93-cifar10"
+    },
+    {
+      "name": "Shakespeare",
+      "tasks": ["C91", "C92", "C93", "C94", "C97"],
+      "status": "NOT_DOWNLOADED_APPROVAL_REQUIRED",
+      "local_path": null,
+      "verified_sha256": null,
+      "source_upstream": "LEAF benchmark (https://github.com/TalwalkarLab/leaf/tree/master/data/shakespeare) sourced from Project Gutenberg Complete Works of William Shakespeare",
+      "license_review": "Public domain source text via Project Gutenberg / LEAF preprocessing scripts; verify notice obligations.",
+      "approximate_size": "~5-20 MB raw text, larger once tokenized into role-partitioned sequences",
+      "acquisition_steps": [
+        "1. Obtain explicit authorization for external download.",
+        "2. Run LEAF shakespeare preprocessing into ignored local directory data/raw/shakespeare/.",
+        "3. Hash raw source and generated per-character/per-role split files into data/manifests/shakespeare_v1.json."
+      ],
+      "reproducible_command_template": "python experiments/federated_pilot.py --dataset shakespeare --manifest data/manifests/shakespeare_v1.json --clients 20 --rounds 5 --seed 42 --out runs/c94-shakespeare"
+    }
+  ],
+  "local_existing_fixture": {
+    "manifest": "data/manifests/sklearn_local_v1.json",
+    "note": "Local scikit-learn synthetic/pilot fixture only; does NOT satisfy C91-C94 real Flower/FEMNIST/CIFAR-10/Shakespeare requirements."
+  },
+  "blocked_summary": {
+    "C91": "BLOCKED (flwr missing; no Flower runtime installed)",
+    "C92": "BLOCKED (flwr + FEMNIST dataset missing)",
+    "C93": "BLOCKED (flwr + CIFAR-10 dataset missing)",
+    "C94": "BLOCKED (flwr + Shakespeare dataset missing)",
+    "C95_C99": "PARTIAL (local harness/metrics/protocols present; pending real federated datasets for TRL-4 qualification)"
+  }
+}

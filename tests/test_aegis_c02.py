@@ -31,9 +31,9 @@ class AegisTaskRegisterTests(unittest.TestCase):
         valid_states = {'OPEN', 'IN_PROGRESS', 'VERIFIED_EXISTING', 'DONE', 'PARTIAL', 'BLOCKED', 'DEFERRED'}
         for cid, state in rows.items():
             self.assertIn(state, valid_states)
-        for i in range(101, 141):
+        for i in range(121, 141):
             cid = f'C{i:02d}' if i < 100 else f'C{i}'
-            self.assertEqual(rows[cid], 'OPEN', f'{cid} must remain OPEN during phase 05')
+            self.assertNotEqual(rows[cid], 'OPEN', f'{cid} should be recorded in phase 07 register')
 
         if manifest_path.is_file():
             manifest = json.loads(manifest_path.read_text(encoding='utf-8'))

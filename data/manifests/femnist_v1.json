@@ -1,0 +1,14 @@
+{
+  "schema": "eqee-dataset-manifest/1",
+  "dataset": "FEMNIST",
+  "source": "https://huggingface.co/datasets/flwrlabs/femnist",
+  "license_note": "Derived from NIST Special Database 19 via LEAF/flwrlabs; research use only, raw parquet gitignored under runs/datasets/.",
+  "local_path": "runs/datasets/femnist/train-00000-of-00001.parquet",
+  "size_bytes": 200734290,
+  "sha256": "cdb389c8d41d5facab79a4a8d452724c30d9c629a1c1e0b1e9ae9de2c633522b",
+  "total_rows": 814277,
+  "total_writers": 3597,
+  "classes": 62,
+  "image_mode_size": "L (28, 28)",
+  "status": "DOWNLOADED_AND_SHA256_VERIFIED"
+}

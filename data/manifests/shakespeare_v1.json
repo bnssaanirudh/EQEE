@@ -1,0 +1,12 @@
+{
+  "schema": "eqee-dataset-manifest/1",
+  "dataset": "Shakespeare",
+  "source": "https://www.gutenberg.org/cache/epub/100/pg100.txt",
+  "license_note": "Project Gutenberg Complete Works of William Shakespeare (public domain source text); raw file gitignored under runs/datasets/.",
+  "local_path": "runs/datasets/shakespeare/pg100.txt",
+  "size_bytes": 5638481,
+  "sha256": "eb61e33cab23dbe712ad57091ded6c7292ba91ac3bb2764f51a3223ec0068fe5",
+  "parsed_speaker_roles": 950,
+  "roles_ge_1000_chars": 523,
+  "status": "DOWNLOADED_AND_SHA256_VERIFIED"
+}

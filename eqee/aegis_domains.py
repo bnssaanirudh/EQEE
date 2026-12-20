@@ -9,7 +9,10 @@ from typing import Mapping, Sequence
 from .aegis_canonical import is_sha256_hex
 from .aegis_types import validate_id
 
-VALID_DOMAIN_KINDS = frozenset({'runtime', 'hardware', 'auditor', 'data', 'key', 'rng', 'proof_verifier'})
+VALID_DOMAIN_KINDS = frozenset({
+    'runtime', 'hardware', 'auditor', 'data', 'key', 'rng',
+    'proof_verifier', 'reference_evaluator', 'commitment', 'manifest',
+})
 VALID_FAILURE_POLICIES = frozenset({'revocable', 'global_trust', 'monotone_removal'})
 
 
