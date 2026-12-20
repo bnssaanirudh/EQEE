@@ -11,7 +11,7 @@
 | ID | Prior | Now | Rationale |
 |---|---|---|---|
 | `C94` | `PARTIAL` | **`PARTIAL`** | 100 real Flower NIST SD19 writers + 20 Shakespeare roles run on single-host loopback gRPC; **physical multi-host cluster unavailable**. |
-| `C98` | `PARTIAL` | **`DONE`** | Genuine multi-round Flower paired checkpoint certification (Round 4 → Round 8) executed across FEMNIST, CIFAR-10, and Shakespeare (`runs/aegis-phase08/fl_improved_and_paired.json`). |
+| `C98` | `PARTIAL` | **`DONE`** | Genuine multi-round Flower paired checkpoint certification (Round 4 → Round 8) executed across FEMNIST, CIFAR-10, and Shakespeare (`evidence/aegis-phase08/fl_improved_and_paired.json`). |
 | `C123` | `PARTIAL` | **`PARTIAL`** | Expanded TDX/SEV-SNP/CCA policy & replay engine (`eqee/aegis_attestation.py`, `C151`) fails closed; **no physical TEE root-of-trust hardware present**. |
 | `C124` | `PARTIAL` | **`DONE`** | Genuine NIST P-256 Pedersen + CDS94 1-out-of-2 HVZK binary-sum proof backend implemented, tamper-tested, and benchmarked vs raw packed bits (`eqee/aegis_zk_sum.py`, `test_aegis_c152.py`). |
 | `C134` | `PARTIAL` | **`PARTIAL`** | All 3 real workloads + 100 real Flower clients improved & verified on single-host loopback; **multi-host physical network cluster unavailable**. |
@@ -22,7 +22,7 @@
 
 ## 2. Key Quantitative Results
 
-### A. Communication Efficiency (`runs/aegis-phase08/comm_benchmark.json`, actual encoded)
+### A. Communication Efficiency (`evidence/aegis-phase08/comm_benchmark.json`, actual encoded)
 | Clients | Total Records | Aegis JSON Signed (B) | `AEG2` Ind w/ Ctx (B) | `AGB2` Batched Shared Ctx (B) | Saving vs JSON | 2% Repair Delta (B) |
 |---:|---:|---:|---:|---:|---:|---:|
 | 10 | 1,000 | 9,710 | 2,090 | **401** | **95.87%** | 465 |
@@ -32,7 +32,7 @@
 
 *Negative finding retained:* synthetic constant-pattern `full_f64_zlib` compresses aggressively; real continuous floats compress poorly. `aegis_hierarchy.py` uses Merkle-bound Ed25519 attestations (`is_cryptographic_aggregate_signature=False`), **not** BLS aggregate signatures.
 
-### B. Real Improved Flower FL & Paired Certification (`runs/aegis-phase08/fl_improved_and_paired.json`, `sha256: 25f2625f...578`)
+### B. Real Improved Flower FL & Paired Certification (`evidence/aegis-phase08/fl_improved_and_paired.json`, `sha256: 25f2625f...578`)
 - **FEMNIST (100 real NIST SD19 writers, 62 classes, polarity-inverted `1-x` + train-only standardization + CNN):**
   - `FedAvg`: `4.04%` (prior MLP) → **`54.86%`** (`240.95 s`, `854,520 B` model)
   - `FedProx (mu=0.01)`: **`54.97%`** (`200.36 s`)
@@ -76,4 +76,4 @@ git checkout private/eqee-aegis-phase08
 .venv-trl4/Scripts/python.exe experiments/aegis_fl_improved.py --out runs/aegis-phase08
 .venv-trl4/Scripts/python.exe scripts/build_notebooks.py
 ```
-*(Final full-suite exit codes and counts are recorded in `runs/aegis-phase08/validation_summary.json` and `runs/aegis-phase08/phase08_manifest.json`.)*
+*(Final full-suite exit codes and counts are archived in `evidence/aegis-phase08/validation_summary.json` and `evidence/aegis-phase08/phase08_manifest.json`; local re-runs write to `runs/aegis-phase08/`.)*

@@ -1,0 +1,36 @@
+{
+  "base_head": "d097426684a8d5ca57be7dc9ac28e536d131342e",
+  "branch": "private/eqee-aegis-phase07",
+  "phase": "07",
+  "register_counts": {
+    "BLOCKED": 5,
+    "DONE": 127,
+    "PARTIAL": 8
+  },
+  "scope": "C121-C140",
+  "sha256": {
+    "configs/aegis_phase07.json": "628c19903314a5e75a6c7db0317b905e5aaf27263406bfa0ce02619472bdd18b",
+    "docs/AEGIS_CLAIM_EVIDENCE_MATRIX.md": "78d810de1a1e6ae98965b33f6bcc5c3f6211570a5e9fd91931dcc7d90f34b5d1",
+    "docs/AEGIS_HISTORY.md": "089f6c857a3a1389b0344af37b402fc03d2a3b69e021fdb3fe31739b06e828d6",
+    "docs/AEGIS_PHASE07_REPORT.md": "dedd91e0475e48d737d37875f47b284c211b370638ba016af1525d1388afcd86",
+    "docs/AEGIS_SUPPORT_AND_THREATS.md": "25706814ad108b0c471b9de5aa61465816010bd27251c9f091b8c309112ecca1",
+    "docs/AEGIS_TASK_REGISTER.md": "29be6de2a39d51207df1ae872eb3bc21646b5b5dbb3d6fc75a06e0bb90568ef4",
+    "eqee/aegis_admission.py": "15615883672be834cfa984b032622b3f5ba611e6911451e58d023ed4a0ed53b1",
+    "eqee/aegis_cli.py": "4e55dc83ff23efb8bc5536bd5eb1760084253af1010e3563ef1b06723087965b",
+    "eqee/aegis_verification.py": "c84fd47ef326837570462e5861096d777f161a1b69a387cf26843a940800edda",
+    "eqee/aegis_verifier.py": "a0565b73ae16fe92049738feca2df75b8d5f5a1a750fc0c7648512c4e3f1a493",
+    "experiments/aegis_phase07_study.py": "4c37b8b43475545a1c0fede7b3b11023767970ea2aa72d3b94c4735e233060e9",
+    "runs/aegis-phase07/SHA256SUMS": "5852cb26924880d68f0f2bed967917fe857529a4f970e59df81cfcb3bc4b28d9",
+    "runs/aegis-phase07/environment.json": "7c817ff9727df50b20bbaba0ba0b70e401904a876d09cdfdfac19620f3851c63",
+    "runs/aegis-phase07/pareto_table.csv": "043df3101988b8ebcb2825c850b302599f29b96599c35748d996943a3929000f",
+    "runs/aegis-phase07/study_results.json": "a8cfc258198461b608e806daab5d99f9af0d3159303a00f2eba7684793f6c915",
+    "runs/aegis-phase07/validation_summary.json": "24683b06cddaacffe0f7c7cf641e60def30143b40dc11d08b06f3de240eee848",
+    "runs/aegis-phase07/wheels/eqee-0.4.0-py3-none-any.whl": "5c4556313d396786a1c45ce379d80599f693791b32742dc38457b90403df542e",
+    "tests/test_aegis_c02.py": "9e54299ac4a9376b8c5f93b2f4f2f1b7afb982ed23d84c25585fca4ec64471cd",
+    "tests/test_aegis_c121.py": "bff8276d258a250a44df3e7aa51108c06aab27404dc8a31568a27c0b750c6b5c",
+    "tests/test_aegis_c126.py": "f2d9cea0530bd028b11e95cf2d0647b8ed6f8c1a883e63db4c7abacac7f79f33",
+    "tests/test_aegis_c130.py": "56f120d6a84685fb09860e31b5407b5d7cf06f72a093cf4c79b9bdf899b4598f",
+    "tests/test_aegis_c133.py": "228b323dcb1eb13838306d40483b0e9cbb5b542be549b602b6362cc4517a21b7",
+    "tests/test_aegis_c138.py": "da8db304722a6311eb789dc55d7a2877b6557c5f088d9c833de62c9ffdd62dc0"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "cryptography_version": "50.0.2",
+  "flwr_version": "1.47.0",
+  "is_multi_host_cluster": false,
+  "lab_scope": "single_host_loopback_flwr_grpc_real_datasets",
+  "schema": "eqee-aegis-flower-trl4/1",
+  "torch_version": "2.11.0+cpu",
+  "total_wall_s": 107.681,
+  "workloads": {
+    "cifar10_20": {
+      "after_bounds_k1": [
+        932,
+        1068
+      ],
+      "audit_ref_eval_ms": 199.768,
+      "before_bounds_k1": [
+        0,
+        10000
+      ],
+      "challenge_plus_response_bytes": 27748,
+      "cohorts": [
+        {
+          "N": 5000,
+          "U": 34,
+          "accuracy": 0.0968,
+          "audit_ref_ms": 95.202,
+          "claimed_correct": 484,
+          "cohort": "A",
+          "disagreements": 0,
+          "full_ref_ms": 1499.838,
+          "interval": [
+            450,
+            518
+          ],
+          "m_audited": 500
+        },
+        {
+          "N": 5000,
+          "U": 34,
+          "accuracy": 0.1032,
+          "audit_ref_ms": 104.566,
+          "claimed_correct": 516,
+          "cohort": "B",
+          "disagreements": 0,
+          "full_ref_ms": 971.58,
+          "interval": [
+            482,
+            550
+          ],
+          "m_audited": 500
+        }
+      ],
+      "dataset_meta": {
+        "classes": 10,
+        "dataset": "CIFAR-10 (uoft-cs/cifar10)",
+        "n_clients": 20,
+        "partition_mode": "dirichlet_0.5_train_disjoint_full_10k_test",
+        "test_file": "runs/datasets/cifar10/test-00000-of-00001.parquet",
+        "test_sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+        "total_eval": 10000,
+        "total_train": 10000,
+        "train_file": "runs/datasets/cifar10/train-00000-of-00001.parquet",
+        "train_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+      },
+      "decision_k1": "FAIL",
+      "decision_k2_negative": "ABSTAIN",
+      "deploy_authorized": false,
+      "execution_mode": "real_flwr_grpc_loopback_single_host",
+      "flwr_version": "1.47.0",
+      "flwr_wall_s": 5.764,
+      "full_ref_eval_ms": 2471.417,
+      "global_accuracy": 0.1,
+      "is_multi_host_cluster": false,
+      "n_clients_connected": 20,
+      "num_rounds": 2,
+      "observed_disagreements": 0,
+      "predeclared_threshold": "3/10",
+      "receipt_hash": "7cff923de2469e1875ee175b2e00a3a5209f20a3d61374e95d7c92f2f9928670",
+      "record_savings_pct": 90.0,
+      "records_audited": 1000,
+      "records_full_rerun": 10000,
+      "registered_unique_N": 10000,
+      "risk_spent": "1/20",
+      "standalone_receipt_verified": true,
+      "tampered_real_report_rejected": true,
+      "threshold_count": 3000,
+      "torch_version": "2.11.0+cpu",
+      "total_correct": 1000,
+      "total_fit_participations": 20,
+      "total_packed_bits_bytes": 1260,
+      "total_signed_report_bytes": 13120,
+      "workload": "cifar10"
+    },
+    "femnist_100": {
+      "after_bounds_k1": [
+        208,
+        344
+      ],
+      "audit_ref_eval_ms": 74.257,
+      "before_bounds_k1": [
+        0,
+        7681
+      ],
+      "challenge_plus_response_bytes": 21238,
+      "cohorts": [
+        {
+          "N": 4835,
+          "U": 34,
+          "accuracy": 0.0445,
+          "audit_ref_ms": 68.456,
+          "claimed_correct": 215,
+          "cohort": "A",
+          "disagreements": 0,
+          "full_ref_ms": 46.872,
+          "interval": [
+            181,
+            249
+          ],
+          "m_audited": 483
+        },
+        {
+          "N": 2846,
+          "U": 34,
+          "accuracy": 0.0214,
+          "audit_ref_ms": 5.801,
+          "claimed_correct": 61,
+          "cohort": "B",
+          "disagreements": 0,
+          "full_ref_ms": 41.007,
+          "interval": [
+            27,
+            95
+          ],
+          "m_audited": 284
+        }
+      ],
+      "dataset_meta": {
+        "classes": 62,
+        "dataset": "FEMNIST (flwrlabs/femnist, NIST SD19 real writer_id)",
+        "file": "runs/datasets/femnist/train-00000-of-00001.parquet",
+        "n_clients": 100,
+        "partition_mode": "natural_writer_id_70_30_disjoint",
+        "sha256": "cdb389c8d41d5facab79a4a8d452724c30d9c629a1c1e0b1e9ae9de2c633522b",
+        "total_eval": 7681,
+        "total_train": 17759
+      },
+      "decision_k1": "FAIL",
+      "decision_k2_negative": "ABSTAIN",
+      "deploy_authorized": false,
+      "execution_mode": "real_flwr_grpc_loopback_single_host",
+      "flwr_version": "1.47.0",
+      "flwr_wall_s": 22.109,
+      "full_ref_eval_ms": 87.879,
+      "global_accuracy": 0.0359,
+      "is_multi_host_cluster": false,
+      "n_clients_connected": 100,
+      "num_rounds": 2,
+      "observed_disagreements": 0,
+      "predeclared_threshold": "1/2",
+      "receipt_hash": "57256fb0b70e5cfacacb3b19c3c8d34f216d287edda95f40dc47715e29096ea3",
+      "record_savings_pct": 90.01,
+      "records_audited": 767,
+      "records_full_rerun": 7681,
+      "registered_unique_N": 7681,
+      "risk_spent": "1/20",
+      "standalone_receipt_verified": true,
+      "tampered_real_report_rejected": true,
+      "threshold_count": 3841,
+      "torch_version": "2.11.0+cpu",
+      "total_correct": 276,
+      "total_fit_participations": 50,
+      "total_packed_bits_bytes": 1000,
+      "total_signed_report_bytes": 54907,
+      "workload": "femnist"
+    },
+    "shakespeare_20": {
+      "after_bounds_k1": [
+        402,
+        538
+      ],
+      "audit_ref_eval_ms": 11.413,
+      "before_bounds_k1": [
+        0,
+        2400
+      ],
+      "challenge_plus_response_bytes": 6430,
+      "cohorts": [
+        {
+          "N": 1200,
+          "U": 34,
+          "accuracy": 0.2083,
+          "audit_ref_ms": 6.346,
+          "claimed_correct": 250,
+          "cohort": "A",
+          "disagreements": 0,
+          "full_ref_ms": 50.986,
+          "interval": [
+            216,
+            284
+          ],
+          "m_audited": 120
+        },
+        {
+          "N": 1200,
+          "U": 34,
+          "accuracy": 0.1833,
+          "audit_ref_ms": 5.066,
+          "claimed_correct": 220,
+          "cohort": "B",
+          "disagreements": 0,
+          "full_ref_ms": 46.773,
+          "interval": [
+            186,
+            254
+          ],
+          "m_audited": 120
+        }
+      ],
+      "dataset_meta": {
+        "dataset": "Shakespeare (Project Gutenberg pg100.txt, real speaker roles)",
+        "file": "runs/datasets/shakespeare/pg100.txt",
+        "n_clients": 20,
+        "partition_mode": "speaker_role_70_30_contiguous_disjoint",
+        "seq_len": 20,
+        "sha256": "eb61e33cab23dbe712ad57091ded6c7292ba91ac3bb2764f51a3223ec0068fe5",
+        "total_eval": 2400,
+        "total_train": 5600,
+        "vocab_size": 78
+      },
+      "decision_k1": "FAIL",
+      "decision_k2_negative": "ABSTAIN",
+      "deploy_authorized": false,
+      "execution_mode": "real_flwr_grpc_loopback_single_host",
+      "flwr_version": "1.47.0",
+      "flwr_wall_s": 3.087,
+      "full_ref_eval_ms": 97.76,
+      "global_accuracy": 0.1958,
+      "is_multi_host_cluster": false,
+      "n_clients_connected": 20,
+      "num_rounds": 2,
+      "observed_disagreements": 0,
+      "predeclared_threshold": "1/4",
+      "receipt_hash": "2cac7efe342b0930bd495b77c5908e45ac0d7b1a83929f16fdcf1204c5d66d3b",
+      "record_savings_pct": 90.0,
+      "records_audited": 240,
+      "records_full_rerun": 2400,
+      "registered_unique_N": 2400,
+      "risk_spent": "1/20",
+      "standalone_receipt_verified": true,
+      "tampered_real_report_rejected": true,
+      "threshold_count": 600,
+      "torch_version": "2.11.0+cpu",
+      "total_correct": 470,
+      "total_fit_participations": 20,
+      "total_packed_bits_bytes": 300,
+      "total_signed_report_bytes": 11280,
+      "workload": "shakespeare"
+    }
+  }
+}

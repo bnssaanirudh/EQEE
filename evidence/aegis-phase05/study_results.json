@@ -1,0 +1,154 @@
+{
+  "blocked_tickets": [
+    "C91",
+    "C92",
+    "C93",
+    "C94"
+  ],
+  "environment_probe": {
+    "cryptography": "42.0.8",
+    "flwr": null,
+    "numpy": "2.4.6",
+    "sklearn": "1.7.2",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu"
+  },
+  "k_sweep": [
+    {
+      "critical_scenario_count": 0,
+      "k": 0,
+      "policy": "single_path",
+      "robust_count_interval": [
+        279,
+        285
+      ],
+      "scenarios_evaluated": 1,
+      "status_thr_180": "PASS"
+    },
+    {
+      "critical_scenario_count": 1,
+      "k": 1,
+      "policy": "single_path",
+      "robust_count_interval": [
+        94,
+        296
+      ],
+      "scenarios_evaluated": 4,
+      "status_thr_180": "ABSTAIN"
+    },
+    {
+      "critical_scenario_count": 3,
+      "k": 2,
+      "policy": "single_path",
+      "robust_count_interval": [
+        0,
+        300
+      ],
+      "scenarios_evaluated": 7,
+      "status_thr_180": "ABSTAIN"
+    },
+    {
+      "critical_scenario_count": 0,
+      "k": 0,
+      "policy": "x_multipath",
+      "robust_count_interval": [
+        279,
+        285
+      ],
+      "scenarios_evaluated": 1,
+      "status_thr_180": "PASS"
+    },
+    {
+      "critical_scenario_count": 0,
+      "k": 1,
+      "policy": "x_multipath",
+      "robust_count_interval": [
+        185,
+        291
+      ],
+      "scenarios_evaluated": 4,
+      "status_thr_180": "PASS"
+    },
+    {
+      "critical_scenario_count": 2,
+      "k": 2,
+      "policy": "x_multipath",
+      "robust_count_interval": [
+        91,
+        296
+      ],
+      "scenarios_evaluated": 7,
+      "status_thr_180": "ABSTAIN"
+    }
+  ],
+  "negative_findings": [
+    "At k=2, even adding backup A/W fails threshold 180 because {R, Q} invalidates B and C simultaneously.",
+    "When transition bounds are loose ([0,40]/[0,40]), paired delta provides no tightening over marginal bounds."
+  ],
+  "paired_vs_marginal": [
+    {
+      "improved": [
+        24,
+        28
+      ],
+      "marginal_delta": [
+        -30,
+        50
+      ],
+      "marginal_width": 80,
+      "paired_delta": [
+        4,
+        12
+      ],
+      "paired_width": 8,
+      "regressed": [
+        16,
+        20
+      ]
+    },
+    {
+      "improved": [
+        0,
+        40
+      ],
+      "marginal_delta": [
+        -30,
+        50
+      ],
+      "marginal_width": 80,
+      "paired_delta": [
+        -30,
+        40
+      ],
+      "paired_width": 70,
+      "regressed": [
+        0,
+        40
+      ]
+    },
+    {
+      "improved": [
+        10,
+        12
+      ],
+      "marginal_delta": [
+        -30,
+        50
+      ],
+      "marginal_width": 80,
+      "paired_delta": [
+        6,
+        10
+      ],
+      "paired_width": 4,
+      "regressed": [
+        2,
+        4
+      ]
+    }
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1",
+  "schema_version": 1,
+  "scope": "CPU-local constructed EQEE-X comparison (C95-C99). NOT Flower/FEMNIST/CIFAR-10/Shakespeare (C91-C94 BLOCKED)."
+}

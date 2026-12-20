@@ -202,6 +202,8 @@ def verify_binary_sum(
     t0 = time.perf_counter_ns()
     if type(proof) is not BinarySumProof:
         return False, 'invalid_proof_type', (time.perf_counter_ns() - t0) / 1e6
+    if proof.scheme != 'nistp256_pedersen_cds94_hvzk':
+        return False, 'unsupported_proof_scheme', (time.perf_counter_ns() - t0) / 1e6
     if (
         proof.contract_id != expected_contract_id
         or proof.model_digest != expected_model_digest
@@ -247,3 +249,170 @@ def verify_binary_sum(
     except ValueError as exc:
         return False, f'ec_decode_fail:{exc}', (time.perf_counter_ns() - t0) / 1e6
     return True, 'verified_hvzk_pedersen_cds94', (time.perf_counter_ns() - t0) / 1e6
+
+
+def prove_binary_sum_for_report(
+    bits: Sequence[int],
+    *,
+    shard_id: str,
+    members: Sequence[str],
+    contract_id: str,
+    model_digest: str,
+    dataset_manifest_digest: str,
+    evaluator_digest: str,
+    preprocessing_digest: str,
+    generation: int,
+    runtime_domain: str,
+    commitment_domain: str,
+    manifest_domain: str,
+    private_key=None,
+    key_id: str = '',
+    node: str = '',
+    group: str = '',
+):
+    """Commit to bits FIRST, bind commitments_root INTO report_root & Ed25519 signature, then prove.
+
+    Closes the vector-substitution attack: a prover cannot reuse an honest
+    report_root with a CDS94 proof over a different bit vector because the
+    signed report_root itself commits directly to commitments_root.
+    """
+    from .aegis_report import build_zk_bound_report, sign_report
+
+    t0 = time.perf_counter_ns()
+    if not bits or len(bits) != len(members):
+        raise ValueError('bits must be nonempty and match members length')
+    n_len = len(bits)
+    commitments: list[bytes] = []
+    blindings: list[int] = []
+    bit_vals: list[int] = []
+    for b in bits:
+        if type(b) is not int or b not in (0, 1):
+            raise ValueError('bit must be strict int 0 or 1')
+        r = _rand_scalar()
+        blindings.append(r)
+        bit_vals.append(b)
+        c_pt = (r * _H) if b == 0 else (_G + r * _H)
+        commitments.append(_point_to_compressed(c_pt))
+    total_r = sum(bit_vals)
+    commits_root = digest(_TAG_ROOT, b''.join(commitments))
+
+    report = build_zk_bound_report(
+        shard_id=shard_id, members=members, sample_count=n_len, claimed_correct=total_r,
+        commitments_root=commits_root, contract_id=contract_id, model_digest=model_digest,
+        dataset_manifest_digest=dataset_manifest_digest, evaluator_digest=evaluator_digest,
+        preprocessing_digest=preprocessing_digest, generation=generation,
+        runtime_domain=runtime_domain, commitment_domain=commitment_domain,
+        manifest_domain=manifest_domain,
+    )
+    if private_key is not None:
+        report = sign_report(report, private_key, key_id=key_id, node=node, group=group)
+
+    ctx_b = bytes.fromhex(contract_id) + bytes.fromhex(model_digest) + bytes.fromhex(report.report_root)
+    bit_proofs: list[tuple[bytes, bytes, int, int, int]] = []
+    r_sum = 0
+    for idx, (b, r, c_raw) in enumerate(zip(bit_vals, blindings, commitments)):
+        r_sum = (r_sum + r) % _N
+        c_pt = _compressed_to_point(c_raw)
+        idx_b = idx.to_bytes(4, 'big')
+        if b == 0:
+            e1 = _rand_scalar()
+            s1 = _rand_scalar()
+            a1_pt = s1 * _H + ((-e1) % _N) * (c_pt + (-1) * _G)
+            k0 = _rand_scalar()
+            a0_raw = _point_to_compressed(k0 * _H)
+            a1_raw = _point_to_compressed(a1_pt)
+            e = _hash_scalar(_TAG_BIT_CH, ctx_b, idx_b, c_raw, a0_raw, a1_raw)
+            e0 = (e - e1) % _N
+            s0 = (k0 + e0 * r) % _N
+        else:
+            e0 = _rand_scalar()
+            s0 = _rand_scalar()
+            a0_pt = s0 * _H + ((-e0) % _N) * c_pt
+            k1 = _rand_scalar()
+            a0_raw = _point_to_compressed(a0_pt)
+            a1_raw = _point_to_compressed(k1 * _H)
+            e = _hash_scalar(_TAG_BIT_CH, ctx_b, idx_b, c_raw, a0_raw, a1_raw)
+            e1 = (e - e0) % _N
+            s1 = (k1 + e1 * r) % _N
+        bit_proofs.append((a0_raw, a1_raw, e0, s0, s1))
+
+    k_sum = _rand_scalar()
+    sum_a_raw = _point_to_compressed(k_sum * _H)
+    e_sum = _hash_scalar(
+        _TAG_SUM_CH, ctx_b, n_len.to_bytes(4, 'big'), total_r.to_bytes(4, 'big'),
+        bytes.fromhex(commits_root), sum_a_raw,
+    )
+    sum_s = (k_sum + e_sum * r_sum) % _N
+    gen_ms = (time.perf_counter_ns() - t0) / 1e6
+    proof = BinarySumProof(
+        contract_id=contract_id, model_digest=model_digest, report_root=report.report_root,
+        sample_count=n_len, claimed_correct=total_r, commitments_root=commits_root,
+        commitments=tuple(commitments), bit_proofs=tuple(bit_proofs),
+        sum_A=sum_a_raw, sum_s=sum_s,
+    )
+    return proof, report, tuple(blindings), gen_ms
+
+
+def verify_binary_sum_against_report(
+    proof: BinarySumProof,
+    report,
+    key_registry,
+    *,
+    expected_members: Sequence[str] | None = None,
+) -> tuple[bool, str, float]:
+    """Verify ZK proof is cryptographically bound to the EXACT signed report vector root."""
+    from .aegis_report import BinaryScoreReport, _compute_report_root, members_digest, verify_report_signature
+
+    t0 = time.perf_counter_ns()
+    if type(report) is not BinaryScoreReport:
+        return False, 'invalid_report_type', (time.perf_counter_ns() - t0) / 1e6
+    if not report.uses_zk_sum_proof or report.sum_proof_mode != 'nistp256_pedersen_cds94_hvzk':
+        return False, 'report_not_zk_bound', (time.perf_counter_ns() - t0) / 1e6
+    if report.packed_bits != b'':
+        return False, 'zk_report_must_not_embed_plaintext_bits', (time.perf_counter_ns() - t0) / 1e6
+    if proof.sample_count != report.sample_count:
+        return False, 'sample_count_mismatch', (time.perf_counter_ns() - t0) / 1e6
+    if not report.commitments_root or not is_sha256_hex(report.commitments_root):
+        return False, 'missing_commitments_root_binding', (time.perf_counter_ns() - t0) / 1e6
+    if expected_members is not None:
+        if len(expected_members) != report.sample_count or not hmac.compare_digest(members_digest(expected_members), report.members_hash):
+            return False, 'member_manifest_mismatch', (time.perf_counter_ns() - t0) / 1e6
+    if not verify_report_signature(report, key_registry):
+        return False, 'invalid_or_missing_report_signature', (time.perf_counter_ns() - t0) / 1e6
+    recomputed_root = _compute_report_root(
+        shard_id=report.shard_id, contract_id=report.contract_id,
+        model_digest=report.model_digest, dataset_manifest_digest=report.dataset_manifest_digest,
+        evaluator_digest=report.evaluator_digest, preprocessing_digest=report.preprocessing_digest,
+        generation=report.generation, sample_count=report.sample_count,
+        claimed_correct=report.claimed_correct, members_hash=report.members_hash,
+        packed_bits=report.packed_bits, runtime_domain=report.runtime_domain,
+        commitment_domain=report.commitment_domain, manifest_domain=report.manifest_domain,
+        commitments_root=report.commitments_root,
+    )
+    if not hmac.compare_digest(recomputed_root, report.report_root):
+        return False, 'report_root_commitments_mismatch', (time.perf_counter_ns() - t0) / 1e6
+    if not hmac.compare_digest(proof.commitments_root, report.commitments_root):
+        return False, 'proof_vector_not_bound_to_report_root', (time.perf_counter_ns() - t0) / 1e6
+    ok, rsn, _ = verify_binary_sum(
+        proof,
+        expected_contract_id=report.contract_id,
+        expected_model_digest=report.model_digest,
+        expected_report_root=report.report_root,
+        expected_claimed_correct=report.claimed_correct,
+    )
+    return ok, rsn, (time.perf_counter_ns() - t0) / 1e6
+
+
+def verify_vector_matches_commitments(
+    bits: Sequence[int], blindings: Sequence[int], proof: BinarySumProof
+) -> bool:
+    """Explicit opening check (for audit/debug; revealing blindings drops hiding)."""
+    if len(bits) != proof.sample_count or len(blindings) != proof.sample_count:
+        return False
+    for b, r, c_raw in zip(bits, blindings, proof.commitments):
+        if type(b) is not int or b not in (0, 1) or type(r) is not int:
+            return False
+        expected = _point_to_compressed((r * _H) if b == 0 else (_G + r * _H))
+        if not hmac.compare_digest(expected, c_raw):
+            return False
+    return True

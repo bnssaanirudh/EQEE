@@ -82,7 +82,7 @@
   - `36,392` covered-world interval containment checks (`N=1..5`, all `r,t in {0,1}^N`, all subsets `S`): every covered world satisfies `lo <= sum(t) <= hi`.
 - **Prior oracles preserved in full regression:** C19 (`400` trials / `9,084` points, `false_PASS=0`), C33 (`250` cases / `1,264` scenarios, `0` mismatches), C70 (`1,000` cases, `0` mismatches), C88 (`300` cases, `0` mismatches).
 
-## 5. Twelve-Experiment Summary (`runs/aegis-phase06/study_results.json`, `1.588 s`)
+## 5. Twelve-Experiment Summary (`evidence/aegis-phase06/study_results.json`, `1.588 s`)
 
 | # | Experiment | Key Observed Result | Negative Finding / Caveat |
 |---|---|---|---|
@@ -118,7 +118,7 @@
 
 ## 7. Remaining C91–C99 Blockers
 
-Fresh environment probe recorded in `runs/aegis-phase06/environment.json` and `data/manifests/trl4_datasets_plan.json` (no fake hashes, no silent downloads):
+Fresh environment probe recorded in `evidence/aegis-phase06/environment.json` and `data/manifests/trl4_datasets_plan.json` (no fake hashes, no silent downloads):
 - **Python:** `3.13.1` on `Windows-11-10.0.26300-SP0` (CI matrix covers `3.11`/`3.12`)
 - **`flwr`:** `null` (**missing** — blocks C91–C94)
 - **`torch`:** `2.11.0` (CPU); **`torchvision`:** `0.26.0` (not yet pinned in `pyproject.toml`)

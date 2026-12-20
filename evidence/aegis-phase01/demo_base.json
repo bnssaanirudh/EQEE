@@ -1,0 +1,32 @@
+{
+  "admitted_support": 1000,
+  "constraint_bounds": {
+    "acc_ge_4_5": [
+      -50,
+      -50
+    ]
+  },
+  "contract_id": "21b40491bed08a9057d6ba8a08392e7556c073d5d178a65ed13e654ef4978cc5",
+  "decision": "PASS",
+  "deploy_authorized": false,
+  "frame_bytes": 363,
+  "limitations": [
+    "Unsigned research fixture only; no Ed25519 trust or cryptographic proof of computation.",
+    "Does not authorize deployment, claim TRL 4, or replace real Flower workloads.",
+    "No progressive bit-plane commitments, failure-domain scenarios, or audit ledger in Phase 01."
+  ],
+  "missing_support": 0,
+  "payload_digest": "ea7f9e6c2463a4c498beea51b4ed275663cbe9d7c0e716dcca5e490cb1affc6c",
+  "protocol": "eqee-aegis/1",
+  "registered_denominator": 1000,
+  "scenario": "base",
+  "threshold_rational": [
+    4,
+    5
+  ],
+  "total_correct_interval": [
+    810,
+    810
+  ],
+  "trust_mode": "research_fixture"
+}

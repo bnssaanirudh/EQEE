@@ -1,0 +1,1006 @@
+{
+  "config": {
+    "adaptive_alpha": [
+      1,
+      20
+    ],
+    "adaptive_m": 20,
+    "adaptive_n": 100,
+    "adaptive_trials": 1000,
+    "adaptive_true_d": 45,
+    "alpha_sweep": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        40
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "claimed_correct_a": 920,
+    "claimed_correct_b": 910,
+    "concurrency_workers": [
+      4,
+      8
+    ],
+    "default_alpha": [
+      1,
+      40
+    ],
+    "discrepancy_sweep": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "joint_threshold": 1600,
+    "note": "Reproducible local synthetic/exact study for Phase 06 (C101-C120). Not a real federated benchmark or TRL-4 qualification.",
+    "population_n": 1000,
+    "rates_alpha": [
+      1,
+      40
+    ],
+    "rates_m_sweep": [
+      20,
+      40,
+      80,
+      120
+    ],
+    "rates_n": 200,
+    "rates_threshold": 160,
+    "risk_limit": [
+      1,
+      20
+    ],
+    "sample_size_sweep": [
+      0,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      700,
+      1000
+    ],
+    "schema": "eqee-aegis-phase06-config/1",
+    "seed": 20261219,
+    "single_shard_threshold": 800
+  },
+  "exp01_sample_size_sensitivity": {
+    "N": 1000,
+    "R": 920,
+    "alpha": "1/40",
+    "rows": [
+      {
+        "U": 1000,
+        "decision_vs_800": "ABSTAIN",
+        "elapsed_ms": 0.0384,
+        "interval": [
+          0,
+          1000
+        ],
+        "m": 0,
+        "sample_fraction": 0.0,
+        "width": 1000
+      },
+      {
+        "U": 307,
+        "decision_vs_800": "ABSTAIN",
+        "elapsed_ms": 0.041,
+        "interval": [
+          613,
+          1000
+        ],
+        "m": 10,
+        "sample_fraction": 0.01,
+        "width": 387
+      },
+      {
+        "U": 135,
+        "decision_vs_800": "ABSTAIN",
+        "elapsed_ms": 0.0326,
+        "interval": [
+          785,
+          1000
+        ],
+        "m": 25,
+        "sample_fraction": 0.025,
+        "width": 215
+      },
+      {
+        "U": 69,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.0444,
+        "interval": [
+          851,
+          989
+        ],
+        "m": 50,
+        "sample_fraction": 0.05,
+        "width": 138
+      },
+      {
+        "U": 34,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.0841,
+        "interval": [
+          886,
+          954
+        ],
+        "m": 100,
+        "sample_fraction": 0.1,
+        "width": 68
+      },
+      {
+        "U": 16,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.2046,
+        "interval": [
+          904,
+          936
+        ],
+        "m": 200,
+        "sample_fraction": 0.2,
+        "width": 32
+      },
+      {
+        "U": 7,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.4946,
+        "interval": [
+          913,
+          927
+        ],
+        "m": 400,
+        "sample_fraction": 0.4,
+        "width": 14
+      },
+      {
+        "U": 3,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.369,
+        "interval": [
+          917,
+          923
+        ],
+        "m": 700,
+        "sample_fraction": 0.7,
+        "width": 6
+      },
+      {
+        "U": 0,
+        "decision_vs_800": "PASS",
+        "elapsed_ms": 0.3301,
+        "interval": [
+          920,
+          920
+        ],
+        "m": 1000,
+        "sample_fraction": 1.0,
+        "width": 0
+      }
+    ],
+    "x": 0
+  },
+  "exp02_confidence_tightness": {
+    "N": 1000,
+    "m": 100,
+    "note": "Negative finding: for m=100, N=1000, alpha=1/100 even x=0 yields U=42 (4.2% of N).",
+    "rows": [
+      {
+        "alpha": "1/100",
+        "exact_fraction_of_N": 0.042,
+        "exact_hypergeom_U": 42,
+        "exact_tighter_by": 110,
+        "hoeffding_approx_D": 152,
+        "x": 0
+      },
+      {
+        "alpha": "1/40",
+        "exact_fraction_of_N": 0.034,
+        "exact_hypergeom_U": 34,
+        "exact_tighter_by": 102,
+        "hoeffding_approx_D": 136,
+        "x": 0
+      },
+      {
+        "alpha": "1/20",
+        "exact_fraction_of_N": 0.028,
+        "exact_hypergeom_U": 28,
+        "exact_tighter_by": 94,
+        "hoeffding_approx_D": 122,
+        "x": 0
+      },
+      {
+        "alpha": "1/10",
+        "exact_fraction_of_N": 0.021,
+        "exact_hypergeom_U": 21,
+        "exact_tighter_by": 86,
+        "hoeffding_approx_D": 107,
+        "x": 0
+      },
+      {
+        "alpha": "1/4",
+        "exact_fraction_of_N": 0.013,
+        "exact_hypergeom_U": 13,
+        "exact_tighter_by": 70,
+        "hoeffding_approx_D": 83,
+        "x": 0
+      },
+      {
+        "alpha": "1/100",
+        "exact_fraction_of_N": 0.061,
+        "exact_hypergeom_U": 61,
+        "exact_tighter_by": 101,
+        "hoeffding_approx_D": 162,
+        "x": 1
+      },
+      {
+        "alpha": "1/40",
+        "exact_fraction_of_N": 0.052,
+        "exact_hypergeom_U": 52,
+        "exact_tighter_by": 94,
+        "hoeffding_approx_D": 146,
+        "x": 1
+      },
+      {
+        "alpha": "1/20",
+        "exact_fraction_of_N": 0.044,
+        "exact_hypergeom_U": 44,
+        "exact_tighter_by": 88,
+        "hoeffding_approx_D": 132,
+        "x": 1
+      },
+      {
+        "alpha": "1/10",
+        "exact_fraction_of_N": 0.036,
+        "exact_hypergeom_U": 36,
+        "exact_tighter_by": 81,
+        "hoeffding_approx_D": 117,
+        "x": 1
+      },
+      {
+        "alpha": "1/4",
+        "exact_fraction_of_N": 0.025,
+        "exact_hypergeom_U": 25,
+        "exact_tighter_by": 68,
+        "hoeffding_approx_D": 93,
+        "x": 1
+      },
+      {
+        "alpha": "1/100",
+        "exact_fraction_of_N": 0.078,
+        "exact_hypergeom_U": 78,
+        "exact_tighter_by": 94,
+        "hoeffding_approx_D": 172,
+        "x": 2
+      },
+      {
+        "alpha": "1/40",
+        "exact_fraction_of_N": 0.067,
+        "exact_hypergeom_U": 67,
+        "exact_tighter_by": 89,
+        "hoeffding_approx_D": 156,
+        "x": 2
+      },
+      {
+        "alpha": "1/20",
+        "exact_fraction_of_N": 0.059,
+        "exact_hypergeom_U": 59,
+        "exact_tighter_by": 83,
+        "hoeffding_approx_D": 142,
+        "x": 2
+      },
+      {
+        "alpha": "1/10",
+        "exact_fraction_of_N": 0.05,
+        "exact_hypergeom_U": 50,
+        "exact_tighter_by": 77,
+        "hoeffding_approx_D": 127,
+        "x": 2
+      },
+      {
+        "alpha": "1/4",
+        "exact_fraction_of_N": 0.037,
+        "exact_hypergeom_U": 37,
+        "exact_tighter_by": 66,
+        "hoeffding_approx_D": 103,
+        "x": 2
+      },
+      {
+        "alpha": "1/100",
+        "exact_fraction_of_N": 0.122,
+        "exact_hypergeom_U": 122,
+        "exact_tighter_by": 80,
+        "hoeffding_approx_D": 202,
+        "x": 5
+      },
+      {
+        "alpha": "1/40",
+        "exact_fraction_of_N": 0.109,
+        "exact_hypergeom_U": 109,
+        "exact_tighter_by": 77,
+        "hoeffding_approx_D": 186,
+        "x": 5
+      },
+      {
+        "alpha": "1/20",
+        "exact_fraction_of_N": 0.099,
+        "exact_hypergeom_U": 99,
+        "exact_tighter_by": 73,
+        "hoeffding_approx_D": 172,
+        "x": 5
+      },
+      {
+        "alpha": "1/10",
+        "exact_fraction_of_N": 0.088,
+        "exact_hypergeom_U": 88,
+        "exact_tighter_by": 69,
+        "hoeffding_approx_D": 157,
+        "x": 5
+      },
+      {
+        "alpha": "1/4",
+        "exact_fraction_of_N": 0.072,
+        "exact_hypergeom_U": 72,
+        "exact_tighter_by": 61,
+        "hoeffding_approx_D": 133,
+        "x": 5
+      }
+    ]
+  },
+  "exp03_discrepancy_rates": {
+    "N": 1000,
+    "R": 920,
+    "adverse": [
+      {
+        "U": 34,
+        "corrected_point": 920,
+        "decision_vs_800": "PASS",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          886,
+          954
+        ],
+        "x": 0
+      },
+      {
+        "U": 52,
+        "corrected_point": 919,
+        "decision_vs_800": "PASS",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          868,
+          970
+        ],
+        "x": 1
+      },
+      {
+        "U": 67,
+        "corrected_point": 918,
+        "decision_vs_800": "PASS",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          853,
+          983
+        ],
+        "x": 2
+      },
+      {
+        "U": 109,
+        "corrected_point": 915,
+        "decision_vs_800": "PASS",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          811,
+          995
+        ],
+        "x": 5
+      },
+      {
+        "U": 172,
+        "corrected_point": 910,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          748,
+          990
+        ],
+        "x": 10
+      },
+      {
+        "U": 287,
+        "corrected_point": 900,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          633,
+          980
+        ],
+        "x": 20
+      },
+      {
+        "U": 497,
+        "corrected_point": 880,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "adverse_r1_t0",
+        "interval": [
+          423,
+          960
+        ],
+        "x": 40
+      }
+    ],
+    "alpha": "1/40",
+    "favorable": [
+      {
+        "U": 34,
+        "corrected_point": 920,
+        "decision_vs_800": "PASS",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          886,
+          954
+        ],
+        "x": 0
+      },
+      {
+        "U": 52,
+        "corrected_point": 921,
+        "decision_vs_800": "PASS",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          870,
+          972
+        ],
+        "x": 1
+      },
+      {
+        "U": 67,
+        "corrected_point": 922,
+        "decision_vs_800": "PASS",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          857,
+          987
+        ],
+        "x": 2
+      },
+      {
+        "U": 109,
+        "corrected_point": 925,
+        "decision_vs_800": "PASS",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          821,
+          1000
+        ],
+        "x": 5
+      },
+      {
+        "U": 172,
+        "corrected_point": 930,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          768,
+          1000
+        ],
+        "x": 10
+      },
+      {
+        "U": 287,
+        "corrected_point": 940,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          673,
+          1000
+        ],
+        "x": 20
+      },
+      {
+        "U": 497,
+        "corrected_point": 960,
+        "decision_vs_800": "ABSTAIN",
+        "direction": "favorable_r0_t1",
+        "interval": [
+          503,
+          1000
+        ],
+        "x": 40
+      }
+    ],
+    "m": 100
+  },
+  "exp04_correlated_failures": {
+    "independent_k1": {
+      "decision": "PASS",
+      "k": 1,
+      "risk_spent": "1/20",
+      "robust_bounds": [
+        1762,
+        1898
+      ],
+      "scenario_count": 8
+    },
+    "independent_k2": {
+      "decision": "ABSTAIN",
+      "k": 2,
+      "risk_spent": "1/20",
+      "robust_bounds": [
+        876,
+        1954
+      ],
+      "scenario_count": 29
+    },
+    "shared_runtime_R_k1": {
+      "decision": "ABSTAIN",
+      "k": 1,
+      "risk_spent": "1/20",
+      "robust_bounds": [
+        0,
+        2000
+      ],
+      "scenario_count": 8
+    }
+  },
+  "exp05_adaptive_selection_bias": {
+    "N": 100,
+    "U_when_x0": 12,
+    "alpha": "1/20",
+    "empirical_single_shot_miscoverage_count": 34,
+    "empirical_single_shot_rate": 0.034,
+    "empirical_single_shot_trials": 1000,
+    "exact_single_shot_miscoverage_prob": 0.037492,
+    "expected_blocked": 19,
+    "ledger_blocked_retries_after_discard": 19,
+    "m": 20,
+    "true_D": 45,
+    "unbudgeted_20_retry_episodes": 50,
+    "unbudgeted_20_retry_false_accepts": 23
+  },
+  "exp06_risk_budget_exhaustion": {
+    "events": [
+      {
+        "attempt": 0,
+        "spent": "1/40",
+        "status": "RESERVED_THEN_INVALIDATED"
+      },
+      {
+        "attempt": 1,
+        "spent": "1/20",
+        "status": "RESERVED"
+      },
+      {
+        "attempt": 2,
+        "error": "risk budget exhausted for h-exp06: 1/20 + 1/40 > 1/20",
+        "spent": "1/20",
+        "status": "REJECTED"
+      },
+      {
+        "attempt": 3,
+        "error": "risk budget exhausted for h-exp06: 1/20 + 1/40 > 1/20",
+        "spent": "1/20",
+        "status": "REJECTED"
+      }
+    ],
+    "per_audit_alpha": "1/40",
+    "planner_fallback": "EXACT_FALLBACK",
+    "planner_reason": "no_feasible_budgeted_action",
+    "remaining_alpha": "0",
+    "risk_limit": "1/20"
+  },
+  "exp07_crash_recovery": {
+    "rows": [
+      {
+        "aud0_status_after_recovery": null,
+        "elapsed_ms": 165.5,
+        "exit_code": 23,
+        "integrity_ok": true,
+        "spent_after_recovery": "0",
+        "stage": "risk_reserved"
+      },
+      {
+        "aud0_status_after_recovery": "RESERVED",
+        "elapsed_ms": 109.27,
+        "exit_code": 23,
+        "integrity_ok": true,
+        "spent_after_recovery": "1/40",
+        "stage": "risk_status_updated"
+      }
+    ]
+  },
+  "exp08_concurrent_requests": {
+    "rows": [
+      {
+        "elapsed_ms": 353.93,
+        "integrity_ok": true,
+        "limit": "1/20",
+        "per_worker_alpha": "1/40",
+        "rejects": 2,
+        "spent_final": "1/20",
+        "winners": 2,
+        "workers": 4
+      },
+      {
+        "elapsed_ms": 442.13,
+        "integrity_ok": true,
+        "limit": "1/20",
+        "per_worker_alpha": "1/40",
+        "rejects": 6,
+        "spent_final": "1/20",
+        "winners": 2,
+        "workers": 8
+      }
+    ]
+  },
+  "exp09_audit_vs_exact_recompute": {
+    "N": 1000,
+    "alpha": "1/40",
+    "note": "Negative finding: when margin is small (R=805, 815, 835 vs 800), m=100 x=0 yields ABSTAIN because U=34 leaves lower bound <=799 (or 801 for 835).",
+    "rows": [
+      {
+        "R": 920,
+        "audit_m100_decision": "PASS",
+        "audit_m100_interval": [
+          886,
+          954
+        ],
+        "audit_samples_saved_pct": 90.0,
+        "exact_m1000_decision": "PASS",
+        "exact_m1000_interval": [
+          920,
+          920
+        ],
+        "margin_above_800": 120
+      },
+      {
+        "R": 860,
+        "audit_m100_decision": "PASS",
+        "audit_m100_interval": [
+          826,
+          894
+        ],
+        "audit_samples_saved_pct": 90.0,
+        "exact_m1000_decision": "PASS",
+        "exact_m1000_interval": [
+          860,
+          860
+        ],
+        "margin_above_800": 60
+      },
+      {
+        "R": 835,
+        "audit_m100_decision": "PASS",
+        "audit_m100_interval": [
+          801,
+          869
+        ],
+        "audit_samples_saved_pct": 90.0,
+        "exact_m1000_decision": "PASS",
+        "exact_m1000_interval": [
+          835,
+          835
+        ],
+        "margin_above_800": 35
+      },
+      {
+        "R": 815,
+        "audit_m100_decision": "ABSTAIN",
+        "audit_m100_interval": [
+          781,
+          849
+        ],
+        "audit_samples_saved_pct": 90.0,
+        "exact_m1000_decision": "PASS",
+        "exact_m1000_interval": [
+          815,
+          815
+        ],
+        "margin_above_800": 15
+      },
+      {
+        "R": 805,
+        "audit_m100_decision": "ABSTAIN",
+        "audit_m100_interval": [
+          771,
+          839
+        ],
+        "audit_samples_saved_pct": 90.0,
+        "exact_m1000_decision": "PASS",
+        "exact_m1000_interval": [
+          805,
+          805
+        ],
+        "margin_above_800": 5
+      }
+    ],
+    "threshold": 800
+  },
+  "exp10_comm_overhead": {
+    "N": 1000,
+    "challenge_transcript_bytes": 588,
+    "demo_receipt_json_bytes": 1315,
+    "framed_report_bytes": 583,
+    "m": 100,
+    "note": "Negative finding: fixed cryptographic metadata, hex encoding, and signatures inflate small-N report size substantially over raw packed bits (125 B).",
+    "ratio_signed_report_to_raw_bits": 9.5,
+    "raw_packed_bits_bytes": 125,
+    "response_100_records_bytes": 2190,
+    "signed_binary_report_canonical_bytes": 1187,
+    "signed_envelope_canonical_bytes": 1448
+  },
+  "exp11_exact_rates": {
+    "N": 200,
+    "alpha": "1/40",
+    "exact_pmf": true,
+    "rows": [
+      {
+        "D": 0,
+        "R": 190,
+        "T": 190,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 20,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "good_honest_R190_T190"
+      },
+      {
+        "D": 0,
+        "R": 190,
+        "T": 190,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 40,
+        "p_abstain": 0.0,
+        "p_fail": 0.0,
+        "p_pass": 1.0,
+        "regime": "good_honest_R190_T190"
+      },
+      {
+        "D": 0,
+        "R": 190,
+        "T": 190,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 80,
+        "p_abstain": 0.0,
+        "p_fail": 0.0,
+        "p_pass": 1.0,
+        "regime": "good_honest_R190_T190"
+      },
+      {
+        "D": 0,
+        "R": 190,
+        "T": 190,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 120,
+        "p_abstain": 0.0,
+        "p_fail": 0.0,
+        "p_pass": 1.0,
+        "regime": "good_honest_R190_T190"
+      },
+      {
+        "D": 0,
+        "R": 165,
+        "T": 165,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 20,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "near_thr_honest_R165_T165"
+      },
+      {
+        "D": 0,
+        "R": 165,
+        "T": 165,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 40,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "near_thr_honest_R165_T165"
+      },
+      {
+        "D": 0,
+        "R": 165,
+        "T": 165,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 80,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "near_thr_honest_R165_T165"
+      },
+      {
+        "D": 0,
+        "R": 165,
+        "T": 165,
+        "is_false_accept_regime": false,
+        "is_false_reject_regime": true,
+        "m": 120,
+        "p_abstain": 0.0,
+        "p_fail": 0.0,
+        "p_pass": 1.0,
+        "regime": "near_thr_honest_R165_T165"
+      },
+      {
+        "D": 40,
+        "R": 190,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 20,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "bad_disguised_R190_T150"
+      },
+      {
+        "D": 40,
+        "R": 190,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 40,
+        "p_abstain": 0.999401,
+        "p_fail": 0.0,
+        "p_pass": 0.000599,
+        "regime": "bad_disguised_R190_T150"
+      },
+      {
+        "D": 40,
+        "R": 190,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 80,
+        "p_abstain": 0.999265,
+        "p_fail": 0.0,
+        "p_pass": 0.000735,
+        "regime": "bad_disguised_R190_T150"
+      },
+      {
+        "D": 40,
+        "R": 190,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 120,
+        "p_abstain": 0.999916,
+        "p_fail": 0.0,
+        "p_pass": 8.4e-05,
+        "regime": "bad_disguised_R190_T150"
+      },
+      {
+        "D": 0,
+        "R": 150,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 20,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "bad_honest_R150_T150"
+      },
+      {
+        "D": 0,
+        "R": 150,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 40,
+        "p_abstain": 1.0,
+        "p_fail": 0.0,
+        "p_pass": 0.0,
+        "regime": "bad_honest_R150_T150"
+      },
+      {
+        "D": 0,
+        "R": 150,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 80,
+        "p_abstain": 0.0,
+        "p_fail": 1.0,
+        "p_pass": 0.0,
+        "regime": "bad_honest_R150_T150"
+      },
+      {
+        "D": 0,
+        "R": 150,
+        "T": 150,
+        "is_false_accept_regime": true,
+        "is_false_reject_regime": false,
+        "m": 120,
+        "p_abstain": 0.0,
+        "p_fail": 1.0,
+        "p_pass": 0.0,
+        "regime": "bad_honest_R150_T150"
+      }
+    ],
+    "threshold": 160
+  },
+  "exp12_comparison": {
+    "EQEE_AEGIS": {
+      "after_bounds": [
+        1762,
+        1898
+      ],
+      "before_bounds": [
+        0,
+        2000
+      ],
+      "checkpoint": "C120_aegis_demo",
+      "deploy_authorized": false,
+      "evidence_kind": "hybrid_deterministic_statistical",
+      "failure_model": "k=1 among {R,AUD_A,REF_A,RNG_A,AUD_B,REF_B,RNG_B}",
+      "registered_N": 2000,
+      "risk_budget": "1/20",
+      "sampled_records": 200,
+      "statistical_risk_alpha": "1/20",
+      "status": "PASS"
+    },
+    "EQEE_CERT": {
+      "checkpoint": "C40_cert_demo",
+      "deploy_authorized": false,
+      "evidence_kind": "deterministic_bitplane",
+      "failure_model": "single_unit k=1",
+      "registered_N": 1000,
+      "robust_bounds": {
+        "acc_ge_4_5": [
+          -775,
+          0
+        ]
+      },
+      "statistical_risk_alpha": "0",
+      "status": "PASS"
+    },
+    "EQEE_X": {
+      "after_bounds": [
+        185,
+        291
+      ],
+      "before_bounds": [
+        94,
+        296
+      ],
+      "checkpoint": "C80_x_demo",
+      "deploy_authorized": false,
+      "evidence_kind": "deterministic_multipath",
+      "failure_model": "k=1 among {R,Q,W}",
+      "registered_N": 300,
+      "statistical_risk_alpha": "0",
+      "status": "PASS"
+    }
+  },
+  "schema": "eqee-aegis-phase06-study/1",
+  "total_elapsed_s": 1.588
+}

@@ -1,0 +1,138 @@
+{
+  "peak_python_alloc_bytes": 1943790,
+  "scales": [
+    {
+      "audit_response_10pct_json_vs_aeg2_bytes": [
+        2010,
+        900
+      ],
+      "encode_ms": {
+        "aegis_aeg2_batched": 0.352,
+        "aegis_json_single_x_n": 1.608,
+        "full_f64_zlib": 0.863
+      },
+      "measurement_mode": "actual_encoded",
+      "n_clients": 10,
+      "negative_note": "full_f64_zlib compresses constant-pattern synthetic arrays aggressively (smaller than Aegis JSON!); real continuous noisy floats compress far worse. AEG2 batched achieves major savings over JSON only by eliminating repeated digests/per-client sigs.",
+      "protocols_bytes": {
+        "1_full_f64_zlib": 79,
+        "2_fixed_f16": 2040,
+        "3_eqee_legacy_est": 1890,
+        "4_eqee_cert_est": 3400,
+        "5_eqee_x_est": 4300,
+        "6_aegis_json_signed": 9710,
+        "7a_aegis_aeg2_individual_ctx": 2090,
+        "7b_aegis_aeg2_batched_shared_ctx": 401,
+        "7c_aegis_delta_repair_2pct": 465
+      },
+      "records_total": 1000,
+      "reduction_aeg2_batched_vs_aegis_json_pct": 95.87,
+      "reduction_aeg2_ind_vs_aegis_json_pct": 78.48,
+      "residual_risk_alpha": {
+        "aegis_statistical": "1/20",
+        "eqee_cert_and_x": "0 (deterministic, k=1)",
+        "full_f64_zlib": "0 (non-robust)"
+      }
+    },
+    {
+      "audit_response_10pct_json_vs_aeg2_bytes": [
+        20100,
+        9000
+      ],
+      "encode_ms": {
+        "aegis_aeg2_batched": 0.986,
+        "aegis_json_single_x_n": 1.037,
+        "full_f64_zlib": 0.99
+      },
+      "measurement_mode": "actual_encoded",
+      "n_clients": 100,
+      "negative_note": "full_f64_zlib compresses constant-pattern synthetic arrays aggressively (smaller than Aegis JSON!); real continuous noisy floats compress far worse. AEG2 batched achieves major savings over JSON only by eliminating repeated digests/per-client sigs.",
+      "protocols_bytes": {
+        "1_full_f64_zlib": 495,
+        "2_fixed_f16": 20400,
+        "3_eqee_legacy_est": 18900,
+        "4_eqee_cert_est": 34000,
+        "5_eqee_x_est": 43000,
+        "6_aegis_json_signed": 97100,
+        "7a_aegis_aeg2_individual_ctx": 20900,
+        "7b_aegis_aeg2_batched_shared_ctx": 2831,
+        "7c_aegis_delta_repair_2pct": 615
+      },
+      "records_total": 10000,
+      "reduction_aeg2_batched_vs_aegis_json_pct": 97.08,
+      "reduction_aeg2_ind_vs_aegis_json_pct": 78.48,
+      "residual_risk_alpha": {
+        "aegis_statistical": "1/20",
+        "eqee_cert_and_x": "0 (deterministic, k=1)",
+        "full_f64_zlib": "0 (non-robust)"
+      }
+    },
+    {
+      "audit_response_10pct_json_vs_aeg2_bytes": [
+        100500,
+        45000
+      ],
+      "encode_ms": {
+        "aegis_aeg2_batched": 3.587,
+        "aegis_json_single_x_n": 1.024,
+        "full_f64_zlib": 3.822
+      },
+      "measurement_mode": "actual_encoded",
+      "n_clients": 500,
+      "negative_note": "full_f64_zlib compresses constant-pattern synthetic arrays aggressively (smaller than Aegis JSON!); real continuous noisy floats compress far worse. AEG2 batched achieves major savings over JSON only by eliminating repeated digests/per-client sigs.",
+      "protocols_bytes": {
+        "1_full_f64_zlib": 2345,
+        "2_fixed_f16": 102000,
+        "3_eqee_legacy_est": 94500,
+        "4_eqee_cert_est": 170000,
+        "5_eqee_x_est": 215000,
+        "6_aegis_json_signed": 485500,
+        "7a_aegis_aeg2_individual_ctx": 104500,
+        "7b_aegis_aeg2_batched_shared_ctx": 13631,
+        "7c_aegis_delta_repair_2pct": 1815
+      },
+      "records_total": 50000,
+      "reduction_aeg2_batched_vs_aegis_json_pct": 97.19,
+      "reduction_aeg2_ind_vs_aegis_json_pct": 78.48,
+      "residual_risk_alpha": {
+        "aegis_statistical": "1/20",
+        "eqee_cert_and_x": "0 (deterministic, k=1)",
+        "full_f64_zlib": "0 (non-robust)"
+      }
+    },
+    {
+      "audit_response_10pct_json_vs_aeg2_bytes": [
+        201000,
+        90000
+      ],
+      "encode_ms": {
+        "aegis_aeg2_batched": 10.461,
+        "aegis_json_single_x_n": 1.588,
+        "full_f64_zlib": 13.246
+      },
+      "measurement_mode": "actual_encoded",
+      "n_clients": 1000,
+      "negative_note": "full_f64_zlib compresses constant-pattern synthetic arrays aggressively (smaller than Aegis JSON!); real continuous noisy floats compress far worse. AEG2 batched achieves major savings over JSON only by eliminating repeated digests/per-client sigs.",
+      "protocols_bytes": {
+        "1_full_f64_zlib": 4658,
+        "2_fixed_f16": 204000,
+        "3_eqee_legacy_est": 189000,
+        "4_eqee_cert_est": 340000,
+        "5_eqee_x_est": 430000,
+        "6_aegis_json_signed": 971000,
+        "7a_aegis_aeg2_individual_ctx": 209000,
+        "7b_aegis_aeg2_batched_shared_ctx": 27131,
+        "7c_aegis_delta_repair_2pct": 3315
+      },
+      "records_total": 100000,
+      "reduction_aeg2_batched_vs_aegis_json_pct": 97.21,
+      "reduction_aeg2_ind_vs_aegis_json_pct": 78.48,
+      "residual_risk_alpha": {
+        "aegis_statistical": "1/20",
+        "eqee_cert_and_x": "0 (deterministic, k=1)",
+        "full_f64_zlib": "0 (non-robust)"
+      }
+    }
+  ],
+  "schema": "eqee-aegis-phase08-comm/1"
+}

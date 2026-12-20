@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "byte_ratio_prog_vs_full": 1.3197,
+      "full_batch_app_bytes": 11130,
+      "full_batch_ms": 9.484,
+      "full_batch_planes": 70,
+      "label": "clear_high_99",
+      "note": "Negative byte ratio >1.0 indicates per-plane request/response headers outweighed plane savings for 1-field blocks.",
+      "openings_performed": 18,
+      "per_client_correct": 99,
+      "progressive_app_bytes": 14688,
+      "progressive_ms": 45.702,
+      "robust_status": "PASS"
+    },
+    {
+      "byte_ratio_prog_vs_full": 3.1548,
+      "full_batch_app_bytes": 11130,
+      "full_batch_ms": 10.515,
+      "full_batch_planes": 70,
+      "label": "moderate_92",
+      "note": "Negative byte ratio >1.0 indicates per-plane request/response headers outweighed plane savings for 1-field blocks.",
+      "openings_performed": 43,
+      "per_client_correct": 92,
+      "progressive_app_bytes": 35113,
+      "progressive_ms": 113.652,
+      "robust_status": "PASS"
+    },
+    {
+      "byte_ratio_prog_vs_full": 5.0633,
+      "full_batch_app_bytes": 11130,
+      "full_batch_ms": 11.124,
+      "full_batch_planes": 70,
+      "label": "tight_abstain_89",
+      "note": "Negative byte ratio >1.0 indicates per-plane request/response headers outweighed plane savings for 1-field blocks.",
+      "openings_performed": 69,
+      "per_client_correct": 89,
+      "progressive_app_bytes": 56355,
+      "progressive_ms": 183.471,
+      "robust_status": "PASS"
+    }
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1",
+  "schema_version": 1,
+  "scope": "Constructed 10-client application-byte/timing fixture (NO network/TLS/wire/real-model claims)."
+}

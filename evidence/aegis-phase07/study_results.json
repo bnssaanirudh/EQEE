@@ -1,0 +1,282 @@
+{
+  "c131_real_framework_status": "BLOCKED_FLWR_AND_DATASETS_MISSING",
+  "c132_matched_risk_comparison": [
+    {
+      "alpha_spent": "0",
+      "app_bytes_est": 43782,
+      "note": "Exact ground-truth rerun eliminates statistical gap at 10x sample cost vs m=100 audit.",
+      "records_verified": 2000,
+      "risk_compliant": true,
+      "robust_bounds": [
+        1830,
+        1830
+      ],
+      "scope": "N=2000 disjoint, k=1",
+      "status": "PASS",
+      "system": "exact_signed_full_rerun"
+    },
+    {
+      "alpha_spent": "1/20",
+      "app_bytes_est": 4182,
+      "note": "Negative finding: omitting failure-domain separation misses shared-R collapse.",
+      "records_verified": 200,
+      "risk_compliant": false,
+      "robust_bounds": [
+        1762,
+        1898
+      ],
+      "scope": "N=2000 disjoint (ignores R correlation)",
+      "status": "PASS_UNCONDITIONAL_ASSUMPTION_WARNING",
+      "system": "fixed_audit_m100_no_domain_model"
+    },
+    {
+      "alpha_spent": "unbounded_gt_1_20",
+      "app_bytes_est": 4182,
+      "note": "Phase-06 Exp 5 showed 23/50 (46%) false under-bounds across 20 unbudgeted retries.",
+      "records_verified": 200,
+      "risk_compliant": false,
+      "robust_bounds": null,
+      "scope": "Repeated sampling without irrevocable ledger",
+      "status": "INVALID_RISK_ACCOUNTING",
+      "system": "adaptive_audit_unbudgeted_naive"
+    },
+    {
+      "alpha_spent": "0",
+      "app_bytes_est": 24467,
+      "note": "Deterministic bit-plane opening; single-field header overhead can exceed batch (Phase 03).",
+      "records_verified": 1000,
+      "risk_compliant": true,
+      "robust_bounds": [
+        -775,
+        0
+      ],
+      "scope": "N=1000, single_unit k=1",
+      "status": "PASS",
+      "system": "EQEE_CERT_det_fixture"
+    },
+    {
+      "alpha_spent": "0",
+      "app_bytes_est": null,
+      "note": "Deterministic alternate path; N unchanged at 300.",
+      "records_verified": 300,
+      "risk_compliant": true,
+      "robust_bounds": [
+        185,
+        291
+      ],
+      "scope": "N=300, k=1 among {R,Q,W}",
+      "status": "PASS",
+      "system": "EQEE_X_multipath_fixture"
+    },
+    {
+      "alpha_spent": "1/20",
+      "app_bytes_est": 5358,
+      "note": "Exact risk 1/20, threshold 1600, deploy_authorized=false in fixture mode.",
+      "records_verified": 200,
+      "risk_compliant": true,
+      "robust_bounds": [
+        1762,
+        1898
+      ],
+      "scope": "N=2000, k=1 (7 revocable domains)",
+      "status": "PASS",
+      "system": "EQEE_AEGIS_hybrid"
+    }
+  ],
+  "c134_multi_workload_status": "BLOCKED_NOT_DOWNLOADED_APPROVAL_REQUIRED",
+  "c135_sampling_calibration": {
+    "N": 200,
+    "alpha": "1/20",
+    "assumption": "Independent predeclared single-shot uniform draws without replacement",
+    "m": 40,
+    "rows": [
+      {
+        "alpha_limit": 0.05,
+        "empirical_miscover_rate": 0.0,
+        "exact_theoretical_prob": 0.0,
+        "miscover_count": 0,
+        "theoretical_within_alpha": true,
+        "trials": 500,
+        "true_D": 0
+      },
+      {
+        "alpha_limit": 0.05,
+        "empirical_miscover_rate": 0.0,
+        "exact_theoretical_prob": 0.0,
+        "miscover_count": 0,
+        "theoretical_within_alpha": true,
+        "trials": 500,
+        "true_D": 10
+      },
+      {
+        "alpha_limit": 0.05,
+        "empirical_miscover_rate": 0.008,
+        "exact_theoretical_prob": 0.008921,
+        "miscover_count": 4,
+        "theoretical_within_alpha": true,
+        "trials": 500,
+        "true_D": 20
+      },
+      {
+        "alpha_limit": 0.05,
+        "empirical_miscover_rate": 0.014,
+        "exact_theoretical_prob": 0.017663,
+        "miscover_count": 7,
+        "theoretical_within_alpha": true,
+        "trials": 500,
+        "true_D": 40
+      },
+      {
+        "alpha_limit": 0.05,
+        "empirical_miscover_rate": 0.026,
+        "exact_theoretical_prob": 0.02188,
+        "miscover_count": 13,
+        "theoretical_within_alpha": true,
+        "trials": 500,
+        "true_D": 80
+      }
+    ]
+  },
+  "c136_latency_and_memory": {
+    "audit_eval_ms": {
+      "p50": 0.8427,
+      "p95": 1.7129,
+      "p99": 2.3564
+    },
+    "ed25519_sign_report_ms": {
+      "p50": 0.1334,
+      "p95": 0.3224,
+      "p99": 0.3506
+    },
+    "ed25519_verify_report_ms": {
+      "p50": 0.1675,
+      "p95": 0.3669,
+      "p99": 5.5107
+    },
+    "iterations": 50,
+    "python_tracemalloc_peak_bytes": 108086
+  },
+  "c137_pareto_and_repair": [
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "ABSTAIN",
+      "joint_hi": 2000,
+      "joint_lo": 1560,
+      "joint_width": 440,
+      "pct_of_full_revalidation": 2.5,
+      "per_shard_m": 25,
+      "savings_vs_full_pct": 97.5,
+      "total_records_verified": 50
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1968,
+      "joint_lo": 1692,
+      "joint_width": 276,
+      "pct_of_full_revalidation": 5.0,
+      "per_shard_m": 50,
+      "savings_vs_full_pct": 95.0,
+      "total_records_verified": 100
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1898,
+      "joint_lo": 1762,
+      "joint_width": 136,
+      "pct_of_full_revalidation": 10.0,
+      "per_shard_m": 100,
+      "savings_vs_full_pct": 90.0,
+      "total_records_verified": 200
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1862,
+      "joint_lo": 1798,
+      "joint_width": 64,
+      "pct_of_full_revalidation": 20.0,
+      "per_shard_m": 200,
+      "savings_vs_full_pct": 80.0,
+      "total_records_verified": 400
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1844,
+      "joint_lo": 1816,
+      "joint_width": 28,
+      "pct_of_full_revalidation": 40.0,
+      "per_shard_m": 400,
+      "savings_vs_full_pct": 60.0,
+      "total_records_verified": 800
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1836,
+      "joint_lo": 1824,
+      "joint_width": 12,
+      "pct_of_full_revalidation": 70.0,
+      "per_shard_m": 700,
+      "savings_vs_full_pct": 30.0,
+      "total_records_verified": 1400
+    },
+    {
+      "alpha_total": "1/20",
+      "decision_vs_1600": "PASS",
+      "joint_hi": 1830,
+      "joint_lo": 1830,
+      "joint_width": 0,
+      "pct_of_full_revalidation": 100.0,
+      "per_shard_m": 1000,
+      "savings_vs_full_pct": 0.0,
+      "total_records_verified": 2000
+    }
+  ],
+  "config": {
+    "calibration_alpha": [
+      1,
+      20
+    ],
+    "calibration_m": 40,
+    "calibration_n": 200,
+    "calibration_trials": 500,
+    "calibration_true_d_sweep": [
+      0,
+      10,
+      20,
+      40,
+      80
+    ],
+    "claimed_a": 920,
+    "claimed_b": 910,
+    "joint_n": 2000,
+    "joint_threshold": 1600,
+    "latency_iters": 50,
+    "note": "Local synthetic/exact Phase-07 evaluation study (C132, C135-C137). Real Flower/FEMNIST/CIFAR-10/Shakespeare (C134) remain BLOCKED.",
+    "pareto_m_sweep": [
+      25,
+      50,
+      100,
+      200,
+      400,
+      700,
+      1000
+    ],
+    "per_shard_alpha": [
+      1,
+      40
+    ],
+    "risk_limit": [
+      1,
+      20
+    ],
+    "schema": "eqee-aegis-phase07-config/1",
+    "seed": 20261220,
+    "shard_n": 1000
+  },
+  "schema": "eqee-aegis-phase07-study/1",
+  "total_elapsed_s": 0.404
+}

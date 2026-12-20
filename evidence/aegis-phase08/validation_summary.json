@@ -1,0 +1,52 @@
+[
+  {
+    "name": "full_unittest",
+    "exit_code": 1,
+    "elapsed_s": 101.996
+  },
+  {
+    "name": "aegis_unittest",
+    "exit_code": 0,
+    "elapsed_s": 15.531
+  },
+  {
+    "name": "compileall",
+    "exit_code": 0,
+    "elapsed_s": 0.484
+  },
+  {
+    "name": "validate_config",
+    "exit_code": 0,
+    "elapsed_s": 0.462
+  },
+  {
+    "name": "check_evidence",
+    "exit_code": 0,
+    "elapsed_s": 1.926
+  },
+  {
+    "name": "check_datasets",
+    "exit_code": 0,
+    "elapsed_s": 0.768
+  },
+  {
+    "name": "aegis_demo",
+    "exit_code": 0,
+    "elapsed_s": 0.509
+  },
+  {
+    "name": "wheel_build",
+    "exit_code": 0,
+    "elapsed_s": 11.427
+  },
+  {
+    "name": "wheel_install_smoke",
+    "exit_code": 0,
+    "elapsed_s": 4.027
+  },
+  {
+    "name": "wheel_import_smoke",
+    "exit_code": 0,
+    "elapsed_s": 0.555
+  }
+]

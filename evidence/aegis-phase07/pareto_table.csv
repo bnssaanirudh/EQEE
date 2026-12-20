@@ -1,0 +1,8 @@
+per_shard_m,total_records_verified,pct_of_full_revalidation,savings_vs_full_pct,joint_lo,joint_hi,joint_width,decision_vs_1600,alpha_total
+25,50,2.5,97.5,1560,2000,440,ABSTAIN,1/20
+50,100,5.0,95.0,1692,1968,276,PASS,1/20
+100,200,10.0,90.0,1762,1898,136,PASS,1/20
+200,400,20.0,80.0,1798,1862,64,PASS,1/20
+400,800,40.0,60.0,1816,1844,28,PASS,1/20
+700,1400,70.0,30.0,1824,1836,12,PASS,1/20
+1000,2000,100.0,0.0,1830,1830,0,PASS,1/20

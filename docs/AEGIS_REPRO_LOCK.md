@@ -21,5 +21,5 @@ python experiments/aegis_fl_improved.py --out runs/aegis-phase08
 python scripts/build_notebooks.py
 ```
 
-Generated lock snapshot & CycloneDX-1.5 JSON SBOM are written to gitignored `runs/aegis-phase08/requirements-lock.txt` and `runs/aegis-phase08/sbom.json`.
+Archived lock snapshot & CycloneDX-1.5 JSON SBOM are tracked at `evidence/aegis-phase08/requirements-lock.txt` and `evidence/aegis-phase08/sbom.json` (fresh regenerations write to gitignored `runs/aegis-phase08/`).
 No expensive dataset downloads run during normal GitHub CI commits.

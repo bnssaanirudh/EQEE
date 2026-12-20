@@ -15,7 +15,7 @@
 
 ## 2. Measured Flower gRPC Results (`experiments/aegis_flower_trl4.py`)
 
-### A. 2-Round SGD Baseline (`runs/aegis-trl4/flower_trl4_results.json`, `sha256: 01892711...a3a`)
+### A. 2-Round SGD Baseline (`evidence/aegis-trl4/flower_trl4_results.json`, `sha256: 01892711...a3a`)
 
 | Workload | Clients | Unique `N` | Thr | Accuracy | `k=1` Bounds | Decision | `k=2` | Audited | Full Ref (ms) | Audit Ref (ms) | Speedup |
 |---|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|
@@ -23,7 +23,7 @@
 | CIFAR-10 | 20 | 10,000 | 3,000 | 0.1000 | `[932, 1068]` | `FAIL` | `ABSTAIN` | 1,000 (90.0% saved) | 2,471.417 | 199.768 | **12.37×** |
 | Shakespeare | 20 | 2,400 | 600 | 0.1958 | `[402, 538]` | `FAIL` | `ABSTAIN` | 240 (90.0% saved) | 97.760 | 11.413 | **8.57×** |
 
-### B. 6-Round Adam Trained (`runs/aegis-trl4-trained/flower_trl4_results.json`, `sha256: 49f91f8e...758`)
+### B. 6-Round Adam Trained (`evidence/aegis-trl4-trained/flower_trl4_results.json`, `sha256: 49f91f8e...758`)
 
 | Workload | Clients | Unique `N` | Thr | Accuracy | `k=1` Bounds | Decision | `k=2` | Audited | Full Ref (ms) | Audit Ref (ms) | Speedup |
 |---|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|

@@ -48,8 +48,9 @@ def _compute_report_root(
     runtime_domain: str,
     commitment_domain: str,
     manifest_domain: str,
+    commitments_root: str = '',
 ) -> str:
-    body = canonical_bytes({
+    payload: dict[str, object] = {
         'bits_hex': packed_bits.hex(),
         'claimed_correct': claimed_correct,
         'commitment_domain': commitment_domain,
@@ -64,8 +65,13 @@ def _compute_report_root(
         'runtime_domain': runtime_domain,
         'sample_count': sample_count,
         'shard_id': shard_id,
-    })
-    return digest(REPORT_ROOT_DOMAIN, body)
+    }
+    # Preserve exact historical hashes when commitments_root is empty.
+    if commitments_root:
+        if not is_sha256_hex(commitments_root):
+            raise ValueError('commitments_root must be lowercase SHA-256 hex')
+        payload['commitments_root'] = commitments_root
+    return digest(REPORT_ROOT_DOMAIN, canonical_bytes(payload))
 
 
 @dataclass(frozen=True)
@@ -89,13 +95,14 @@ class BinaryScoreReport:
     manifest_domain: str
     sum_proof_mode: str = 'full_vector_verified'
     uses_zk_sum_proof: bool = False
+    commitments_root: str = ''
     key_id: str = ''
     node: str = ''
     group: str = ''
     signature: str = ''
 
     def signing_body(self) -> bytes:
-        return digest(REPORT_SIGN_DOMAIN, canonical_bytes({
+        payload: dict[str, object] = {
             'claimed_correct': self.claimed_correct,
             'commitment_domain': self.commitment_domain,
             'contract_id': self.contract_id,
@@ -110,7 +117,12 @@ class BinaryScoreReport:
             'runtime_domain': self.runtime_domain,
             'sample_count': self.sample_count,
             'shard_id': self.shard_id,
-        })).encode('ascii')
+        }
+        if self.commitments_root:
+            payload['commitments_root'] = self.commitments_root
+            payload['sum_proof_mode'] = self.sum_proof_mode
+            payload['uses_zk_sum_proof'] = self.uses_zk_sum_proof
+        return digest(REPORT_SIGN_DOMAIN, canonical_bytes(payload)).encode('ascii')
 
     def unpacked_bits(self) -> tuple[int, ...]:
         return unpack_plane_bits(self.packed_bits, self.sample_count)
@@ -224,6 +236,76 @@ def verify_report_consistency(
     return bits
 
 
+def build_zk_bound_report(
+    *,
+    shard_id: str,
+    members: Sequence[str],
+    sample_count: int,
+    claimed_correct: int,
+    commitments_root: str,
+    contract_id: str,
+    model_digest: str,
+    dataset_manifest_digest: str,
+    evaluator_digest: str,
+    preprocessing_digest: str,
+    generation: int,
+    runtime_domain: str,
+    commitment_domain: str,
+    manifest_domain: str,
+    sum_proof_mode: str = 'nistp256_pedersen_cds94_hvzk',
+) -> BinaryScoreReport:
+    """Build a hiding ZK-bound report whose report_root and signature commit to commitments_root.
+
+    packed_bits is intentionally empty (b'') because the binary vector is hidden
+    inside the Pedersen commitment vector committed by commitments_root.
+    """
+    validate_id(shard_id, name='shard_id')
+    for nm, val in (
+        ('runtime_domain', runtime_domain),
+        ('commitment_domain', commitment_domain),
+        ('manifest_domain', manifest_domain),
+    ):
+        validate_id(val, name=nm)
+    for nm, val in (
+        ('contract_id', contract_id),
+        ('model_digest', model_digest),
+        ('dataset_manifest_digest', dataset_manifest_digest),
+        ('evaluator_digest', evaluator_digest),
+        ('preprocessing_digest', preprocessing_digest),
+        ('commitments_root', commitments_root),
+    ):
+        if not is_sha256_hex(val):
+            raise ValueError(f'{nm} must be lowercase SHA-256 hex')
+    if type(generation) is not int or generation < 0:
+        raise ValueError('generation must be nonnegative strict int')
+    if type(sample_count) is not int or type(claimed_correct) is not int:
+        raise ValueError('counts must be strict ints')
+    if sample_count <= 0 or not (0 <= claimed_correct <= sample_count):
+        raise ValueError('invalid count bounds')
+    if len(members) != sample_count:
+        raise ValueError('members length must equal sample_count')
+    m_hash = members_digest(members)
+    root = _compute_report_root(
+        shard_id=shard_id, contract_id=contract_id, model_digest=model_digest,
+        dataset_manifest_digest=dataset_manifest_digest, evaluator_digest=evaluator_digest,
+        preprocessing_digest=preprocessing_digest, generation=generation,
+        sample_count=sample_count, claimed_correct=claimed_correct, members_hash=m_hash,
+        packed_bits=b'', runtime_domain=runtime_domain,
+        commitment_domain=commitment_domain, manifest_domain=manifest_domain,
+        commitments_root=commitments_root,
+    )
+    return BinaryScoreReport(
+        shard_id=shard_id, contract_id=contract_id, model_digest=model_digest,
+        dataset_manifest_digest=dataset_manifest_digest, evaluator_digest=evaluator_digest,
+        preprocessing_digest=preprocessing_digest, generation=generation,
+        sample_count=sample_count, claimed_correct=claimed_correct, members_hash=m_hash,
+        packed_bits=b'', report_root=root, runtime_domain=runtime_domain,
+        commitment_domain=commitment_domain, manifest_domain=manifest_domain,
+        sum_proof_mode=sum_proof_mode, uses_zk_sum_proof=True,
+        commitments_root=commitments_root,
+    )
+
+
 def sign_report(
     report: BinaryScoreReport, private_key, *, key_id: str, node: str, group: str
 ) -> BinaryScoreReport:
@@ -245,6 +327,7 @@ def sign_report(
         runtime_domain=report.runtime_domain, commitment_domain=report.commitment_domain,
         manifest_domain=report.manifest_domain, sum_proof_mode=report.sum_proof_mode,
         uses_zk_sum_proof=report.uses_zk_sum_proof,
+        commitments_root=report.commitments_root,
         key_id=key_id, node=node, group=group, signature=sig_hex,
     )
 

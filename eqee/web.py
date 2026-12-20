@@ -135,13 +135,16 @@ class Handler(BaseHTTPRequestHandler):
         elif path == '/api/aegis/overview':
             # Genuine backend-backed observability snapshot (never invents dashboard metrics).
             root = Path(__file__).resolve().parents[1]
-            def _load_opt(rel):
-                fp = root / rel
-                return json.loads(fp.read_text(encoding='utf-8')) if fp.is_file() else None
-            comm = _load_opt('runs/aegis-phase08/comm_benchmark.json')
-            fl_res = _load_opt('runs/aegis-trl4-trained/flower_trl4_results.json')
-            fl_imp = _load_opt('runs/aegis-phase08/fl_improved_and_paired.json')
-            p8_p = _load_opt('runs/aegis-phase07/study_results.json')
+            def _load_opt(sub_rel):
+                for base in ('evidence', 'runs'):
+                    fp = root / base / sub_rel
+                    if fp.is_file():
+                        return json.loads(fp.read_text(encoding='utf-8'))
+                return None
+            comm = _load_opt('aegis-phase08/comm_benchmark.json')
+            fl_res = _load_opt('aegis-trl4-trained/flower_trl4_results.json')
+            fl_imp = _load_opt('aegis-phase08/fl_improved_and_paired.json')
+            p8_p = _load_opt('aegis-phase07/study_results.json')
             self.respond(200, {
                 'scope': 'local_genuine_backend_data_only',
                 'deploy_authorized_default': False,

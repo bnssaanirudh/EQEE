@@ -1,0 +1,14 @@
+{
+  "packages": {
+    "build": "1.2.2.post1",
+    "cryptography": "42.0.8",
+    "flwr": null,
+    "numpy": "2.4.6",
+    "scikit-learn": "1.7.2",
+    "setuptools": "80.9.0",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+}

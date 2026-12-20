@@ -1,0 +1,371 @@
+{
+  "cifar10_gn_cnn": {
+    "curve": [
+      {
+        "heldout_accuracy": 0.1033,
+        "ref_eval_ms": 14267.41,
+        "round": 1
+      },
+      {
+        "heldout_accuracy": 0.1968,
+        "ref_eval_ms": 6146.82,
+        "round": 2
+      },
+      {
+        "heldout_accuracy": 0.2556,
+        "ref_eval_ms": 5714.62,
+        "round": 3
+      },
+      {
+        "heldout_accuracy": 0.3248,
+        "ref_eval_ms": 4673.0,
+        "round": 4
+      },
+      {
+        "heldout_accuracy": 0.3467,
+        "ref_eval_ms": 6482.21,
+        "round": 5
+      },
+      {
+        "heldout_accuracy": 0.3956,
+        "ref_eval_ms": 8234.88,
+        "round": 6
+      },
+      {
+        "heldout_accuracy": 0.3951,
+        "ref_eval_ms": 7911.19,
+        "round": 7
+      },
+      {
+        "heldout_accuracy": 0.4949,
+        "ref_eval_ms": 7460.37,
+        "round": 8
+      }
+    ],
+    "fedprox_mu": 0.0,
+    "final_accuracy": 0.4949,
+    "flwr_wall_s": 518.59,
+    "model_bytes": 1228840,
+    "name": "cifar10_gn_cnn"
+  },
+  "cifar10_meta": {
+    "n_clients": 20,
+    "norm": "train_per_channel",
+    "total_eval": 10000,
+    "total_train": 16000
+  },
+  "femnist_fedavg": {
+    "curve": [
+      {
+        "heldout_accuracy": 0.1005,
+        "ref_eval_ms": 81563.88,
+        "round": 1
+      },
+      {
+        "heldout_accuracy": 0.2937,
+        "ref_eval_ms": 1684.92,
+        "round": 2
+      },
+      {
+        "heldout_accuracy": 0.3641,
+        "ref_eval_ms": 1303.14,
+        "round": 3
+      },
+      {
+        "heldout_accuracy": 0.4075,
+        "ref_eval_ms": 1275.28,
+        "round": 4
+      },
+      {
+        "heldout_accuracy": 0.4661,
+        "ref_eval_ms": 1289.81,
+        "round": 5
+      },
+      {
+        "heldout_accuracy": 0.4874,
+        "ref_eval_ms": 1495.82,
+        "round": 6
+      },
+      {
+        "heldout_accuracy": 0.523,
+        "ref_eval_ms": 1390.1,
+        "round": 7
+      },
+      {
+        "heldout_accuracy": 0.5486,
+        "ref_eval_ms": 1325.56,
+        "round": 8
+      }
+    ],
+    "fedprox_mu": 0.0,
+    "final_accuracy": 0.5486,
+    "flwr_wall_s": 240.95,
+    "model_bytes": 854520,
+    "name": "femnist_cnn_fedavg"
+  },
+  "femnist_fedprox": {
+    "curve": [
+      {
+        "heldout_accuracy": 0.167,
+        "ref_eval_ms": 1336.37,
+        "round": 1
+      },
+      {
+        "heldout_accuracy": 0.2977,
+        "ref_eval_ms": 1454.47,
+        "round": 2
+      },
+      {
+        "heldout_accuracy": 0.3696,
+        "ref_eval_ms": 1510.68,
+        "round": 3
+      },
+      {
+        "heldout_accuracy": 0.4014,
+        "ref_eval_ms": 18019.87,
+        "round": 4
+      },
+      {
+        "heldout_accuracy": 0.4682,
+        "ref_eval_ms": 7023.53,
+        "round": 5
+      },
+      {
+        "heldout_accuracy": 0.5019,
+        "ref_eval_ms": 7042.76,
+        "round": 6
+      },
+      {
+        "heldout_accuracy": 0.5346,
+        "ref_eval_ms": 8398.49,
+        "round": 7
+      },
+      {
+        "heldout_accuracy": 0.5497,
+        "ref_eval_ms": 18038.09,
+        "round": 8
+      }
+    ],
+    "fedprox_mu": 0.01,
+    "final_accuracy": 0.5497,
+    "flwr_wall_s": 200.36,
+    "model_bytes": 854520,
+    "name": "femnist_cnn_fedprox"
+  },
+  "femnist_meta": {
+    "distinct_train_classes": 62,
+    "max_min_class_ratio": 18.53,
+    "n_clients": 100,
+    "preprocessing": "invert_1_minus_x_train_standardized",
+    "total_eval": 7681,
+    "total_train": 17759,
+    "train_mean_after_invert": 0.03561,
+    "train_std_after_invert": 0.15812
+  },
+  "paired_certification": [
+    {
+      "N": 7681,
+      "absolute_status": "PASS",
+      "alpha_total": "1/20",
+      "audited_n01_interval": [
+        1213,
+        1295
+      ],
+      "audited_n10_interval": [
+        129,
+        211
+      ],
+      "combined_release_gate": "PASS",
+      "delta_status": "PASS",
+      "exact_delta_count": 1084,
+      "exact_delta_pct": 14.113,
+      "exact_paired_delta_interval": [
+        1084,
+        1084
+      ],
+      "joint_paired_delta_interval": [
+        1002,
+        1166
+      ],
+      "joint_paired_delta_width": 164,
+      "marginal_naive_delta_interval": [
+        1002,
+        1166
+      ],
+      "marginal_naive_delta_width": 164,
+      "marginal_new_interval": [
+        4173,
+        4255
+      ],
+      "marginal_old_interval": [
+        3089,
+        3171
+      ],
+      "new_round": 8,
+      "old_round": 4,
+      "paired_counts": {
+        "n00": 3297,
+        "n01_improved": 1254,
+        "n10_regressed": 170,
+        "n11": 2960
+      },
+      "threshold_count": 3841,
+      "workload": "femnist_100"
+    },
+    {
+      "N": 10000,
+      "absolute_status": "PASS",
+      "alpha_total": "1/20",
+      "audited_n01_interval": [
+        2751,
+        2833
+      ],
+      "audited_n10_interval": [
+        1050,
+        1132
+      ],
+      "combined_release_gate": "PASS",
+      "delta_status": "PASS",
+      "exact_delta_count": 1701,
+      "exact_delta_pct": 17.01,
+      "exact_paired_delta_interval": [
+        1701,
+        1701
+      ],
+      "joint_paired_delta_interval": [
+        1619,
+        1783
+      ],
+      "joint_paired_delta_width": 164,
+      "marginal_naive_delta_interval": [
+        1619,
+        1783
+      ],
+      "marginal_naive_delta_width": 164,
+      "marginal_new_interval": [
+        4908,
+        4990
+      ],
+      "marginal_old_interval": [
+        3207,
+        3289
+      ],
+      "new_round": 8,
+      "old_round": 4,
+      "paired_counts": {
+        "n00": 3960,
+        "n01_improved": 2792,
+        "n10_regressed": 1091,
+        "n11": 2157
+      },
+      "threshold_count": 4000,
+      "workload": "cifar10_20"
+    },
+    {
+      "N": 3000,
+      "absolute_status": "PASS",
+      "alpha_total": "1/20",
+      "audited_n01_interval": [
+        106,
+        188
+      ],
+      "audited_n10_interval": [
+        18,
+        100
+      ],
+      "combined_release_gate": "PASS",
+      "delta_status": "PASS",
+      "exact_delta_count": 88,
+      "exact_delta_pct": 2.933,
+      "exact_paired_delta_interval": [
+        88,
+        88
+      ],
+      "joint_paired_delta_interval": [
+        6,
+        170
+      ],
+      "joint_paired_delta_width": 164,
+      "marginal_naive_delta_interval": [
+        6,
+        170
+      ],
+      "marginal_naive_delta_width": 164,
+      "marginal_new_interval": [
+        971,
+        1053
+      ],
+      "marginal_old_interval": [
+        883,
+        965
+      ],
+      "new_round": 8,
+      "old_round": 4,
+      "paired_counts": {
+        "n00": 1929,
+        "n01_improved": 147,
+        "n10_regressed": 59,
+        "n11": 865
+      },
+      "threshold_count": 900,
+      "workload": "shakespeare_20"
+    }
+  ],
+  "schema": "eqee-aegis-phase08-fl/1",
+  "shakespeare_gru64": {
+    "curve": [
+      {
+        "heldout_accuracy": 0.1973,
+        "ref_eval_ms": 962.18,
+        "round": 1
+      },
+      {
+        "heldout_accuracy": 0.268,
+        "ref_eval_ms": 853.11,
+        "round": 2
+      },
+      {
+        "heldout_accuracy": 0.291,
+        "ref_eval_ms": 727.72,
+        "round": 3
+      },
+      {
+        "heldout_accuracy": 0.308,
+        "ref_eval_ms": 717.41,
+        "round": 4
+      },
+      {
+        "heldout_accuracy": 0.3073,
+        "ref_eval_ms": 974.81,
+        "round": 5
+      },
+      {
+        "heldout_accuracy": 0.3273,
+        "ref_eval_ms": 758.58,
+        "round": 6
+      },
+      {
+        "heldout_accuracy": 0.336,
+        "ref_eval_ms": 298.29,
+        "round": 7
+      },
+      {
+        "heldout_accuracy": 0.3373,
+        "ref_eval_ms": 623.05,
+        "round": 8
+      }
+    ],
+    "fedprox_mu": 0.0,
+    "final_accuracy": 0.3373,
+    "flwr_wall_s": 71.28,
+    "model_bytes": 105528,
+    "name": "shakespeare_gru64"
+  },
+  "shakespeare_meta": {
+    "n_clients": 20,
+    "seq_len": 30,
+    "total_eval": 3000,
+    "total_train": 7000,
+    "vocab_size": 78
+  }
+}

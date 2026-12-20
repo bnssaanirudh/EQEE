@@ -27,19 +27,19 @@
 | C129 | DONE | `evaluate_repair_and_issue` checking constraints, signature, generation, and live `RiskLedger` |
 | C130 | DONE | `test_aegis_c130.py`: `os._exit(23)` crashes + 4-process transcript & invalidation CAS races |
 | C131 | PARTIAL | Local CLI/UI/regression verified; genuine Flower run blocked on `C91` |
-| C132 | DONE | `runs/aegis-phase07/study_results.json` matched-risk comparison (negatives retained) |
+| C132 | DONE | `evidence/aegis-phase07/study_results.json` matched-risk comparison (negatives retained) |
 | C133 | DONE | `test_aegis_c133.py`: fault suite (common domain, `>k`, unknown dep, dup/miss member, bad RNG, retired key, forged count) |
 | C134 | BLOCKED | Real `FEMNIST`/`CIFAR-10`/`Shakespeare` + `>=100` real Flower clients + cross-host lab unavailable |
 | C135 | DONE | `5x500` predeclared sampling calibration (`exact_theoretical_prob <= 0.05` for all tested `D`) |
 | C136 | DONE | Latency p50/p95/p99, `tracemalloc` peak (`108,086 B`), env manifest & SHA-256 checksums |
-| C137 | DONE | `runs/aegis-phase07/pareto_table.csv` (`m=25 ABSTAIN` .. `m=100 PASS` at 90% fewer records vs full) |
+| C137 | DONE | `evidence/aegis-phase07/pareto_table.csv` (`m=25 ABSTAIN` .. `m=100 PASS` at 90% fewer records vs full) |
 | C138 | DONE | `eqee/aegis_verifier.py`, `verify-receipt` CLI, `AEGIS_SUPPORT_AND_THREATS.md`, clean wheel smoke |
 | C139 | DONE | `docs/AEGIS_CLAIM_EVIDENCE_MATRIX.md` private draft (no patent claim or filing) |
-| C140 | DONE | This report (`docs/AEGIS_PHASE07_REPORT.md`) + `runs/aegis-phase07/phase07_manifest.json` |
+| C140 | DONE | This report (`docs/AEGIS_PHASE07_REPORT.md`) + `evidence/aegis-phase07/phase07_manifest.json` |
 
 ---
 
-## 2. Phase 07 Quantitative Results (`runs/aegis-phase07/study_results.json`, `0.404 s`)
+## 2. Phase 07 Quantitative Results (`evidence/aegis-phase07/study_results.json`, `0.404 s`)
 
 - **Matched-risk comparison (`N=2000`, `k=1`):**
   - `exact_signed_full_rerun`: `2,000` records, `43,782 B` est., `[1830, 1830] PASS`, `alpha=0`
@@ -62,7 +62,7 @@
 
 ---
 
-## 3. Final Verification Suite (`runs/aegis-phase07/validation_summary.json`)
+## 3. Final Verification Suite (`evidence/aegis-phase07/validation_summary.json`)
 
 | Gate | Exit | Elapsed | Result |
 |---|---:|---:|---|
