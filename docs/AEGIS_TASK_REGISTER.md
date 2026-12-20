@@ -1,8 +1,8 @@
 # EQEE-X Aegis Private Task Register
 
 Status: **PRIVATE — DO NOT PUSH TO PUBLIC `bnssaanirudh/EQEE`**.  
-Assigned scope: **Phases 01–07 + Authorized TRL-4 Flower Loopback Lab (C01–C140)**. C94, C98, C123, C124, C134 **PARTIAL**; 0 **BLOCKED**; 0 **OPEN**.  
-Base HEAD: `d097426684a8d5ca57be7dc9ac28e536d131342e` · Branch: `private/eqee-aegis-phase07`.  
+Assigned scope: **Phases 01–08 (C01–C160)**. C94, C123, C134, C148, C151 **PARTIAL**; 0 **BLOCKED**; 0 **OPEN**.  
+Base HEAD: `5ddbaead02d41c1e2276063ceb7e7b1236d6e152` · Branch: `private/eqee-aegis-phase08`.  
 Historical T01–T21 tickets in `tasksheet.md` are preserved untouched.
 
 | ID | Status | Phase | Deliverable / Evidence |
@@ -104,7 +104,7 @@ Historical T01–T21 tickets in `tasksheet.md` are preserved untouched.
 | C95 | DONE | 05 | Loopback Flower harness with real bytes, CPU timing, k=1 vs k=2, and tamper rejection |
 | C96 | DONE | 05 | Real full-ref vs Aegis cohort audit across 3 datasets (13.43x CIFAR-10 CPU speedup) + prior baselines |
 | C97 | DONE | 05 | baseline_sgd vs trained_adam, k=2 negative ABSTAIN, FEMNIST 4% & 54.9x report bytes retained |
-| C98 | PARTIAL | 05 | Local paired vs marginal complete (Phase 05); real multi-round Flower paired delta pending |
+| C98 | DONE | 05 | Real multi-round Flower paired R4->R8 cert on FEMNIST/CIFAR-10/Shakespeare (Phase VIII C149) |
 | C99 | DONE | 05 | runs/aegis-trl4/ & runs/aegis-trl4-trained/ JSON + SHA256SUMS + verified dataset manifests |
 | C100 | DONE | 05 | docs/AEGIS_PHASE05_REPORT.md honest MET/PARTIAL/BLOCKED gate; TRL 4 NOT claimed |
 | C101 | DONE | 06 | aegis_report.py members_digest, BinaryScoreReport, full-vector commitment (test_aegis_c101.py OK) |
@@ -130,7 +130,7 @@ Historical T01–T21 tickets in `tasksheet.md` are preserved untouched.
 | C121 | DONE | 07 | aegis_verification.py FixtureMockProvider & select_provider_route (test_aegis_c121.py OK) |
 | C122 | DONE | 07 | aegis_verification.py LocalExactReferenceExecutor local binary oracle (test_aegis_c121.py OK) |
 | C123 | PARTIAL | 07 | aegis_verification.py fail-closed AttestationVerifier adapter; real hardware TEE root absent |
-| C124 | PARTIAL | 07 | aegis_verification.py fail-closed UnavailableProofBackend; real ZK/SNARK backend absent |
+| C124 | DONE | 07 | Genuine NIST P-256 Pedersen + CDS94 HVZK binary-sum proof backend (Phase VIII C152) |
 | C125 | DONE | 07 | aegis_verification.py PrivacyPolicy & evaluate_disclosure, dp_enabled=False (test_aegis_c121.py OK) |
 | C126 | DONE | 07 | aegis_admission.py AdmissionToken, issue/verify strict non-fixture PASS gates (test_aegis_c126.py OK) |
 | C127 | DONE | 07 | aegis_admission.py RegistryController dry-run default & local release pointer (test_aegis_c126.py OK) |
@@ -147,3 +147,23 @@ Historical T01–T21 tickets in `tasksheet.md` are preserved untouched.
 | C138 | DONE | 07 | aegis_verifier.py, verify-receipt CLI, AEGIS_SUPPORT_AND_THREATS.md, wheel smoke |
 | C139 | DONE | 07 | docs/AEGIS_CLAIM_EVIDENCE_MATRIX.md private counsel-review draft (no patent claim) |
 | C140 | DONE | 07 | docs/AEGIS_PHASE07_REPORT.md final private readiness report (TRL/IP separated) |
+| C141 | DONE | 08 | aegis_hierarchy.py Merkle-bound Ed25519 cohort/coord (NOT BLS agg sig) (test_aegis_c141.py OK) |
+| C142 | DONE | 08 | aegis_binary.py compact AEG2 binary codec for all 6 msg types (test_aegis_c142.py OK) |
+| C143 | DONE | 08 | aegis_batched.py shared-context AGB2 batching & replay isolation (test_aegis_c143.py OK) |
+| C144 | DONE | 08 | aegis_delta.py incremental delta repair & os._exit crash recovery (test_aegis_c144.py OK) |
+| C145 | DONE | 08 | runs/aegis-phase08/comm_benchmark.json 10/100/500/1000 clients (-97.21% batched) |
+| C146 | DONE | 08 | FEMNIST polarity-inverted CNN: FedAvg 54.86%, FedProx 54.97% (up from 4.04%) |
+| C147 | DONE | 08 | CIFAR-10 GN-CNN 49.49% (10k test) & Shakespeare GRU-64 33.73% curves logged |
+| C148 | PARTIAL | 08 | aegis_distributed.py + Compose/multihost templates; Docker daemon off, no physical hosts |
+| C149 | DONE | 08 | Real R4->R8 paired cert across 3 datasets (closes C98); negative width note retained |
+| C150 | DONE | 08 | test_aegis_c150.py + AEGIS_DISTRIBUTED_QUALIFICATION.md (crash + simulated faults) |
+| C151 | PARTIAL | 08 | aegis_attestation.py TDX/SEV-SNP/CCA fail-closed verifier; TEE hardware root absent |
+| C152 | DONE | 08 | aegis_zk_sum.py Pedersen+CDS94 HVZK proof (N=10: 2119 B, 1059x raw, closes C124) |
+| C153 | DONE | 08 | aegis_privacy.py HMAC pseudonyms, redaction, leakage, LaplaceDPLedger (test_aegis_c153.py OK) |
+| C154 | DONE | 08 | test_aegis_c154.py 11-class adversarial/fuzz/property/state-machine suite OK |
+| C155 | DONE | 08 | docs/AEGIS_SECURITY_REVIEW.md + test_aegis_c155.py derivations & counterexamples |
+| C156 | DONE | 08 | aegis_control_plane.py dual-control RBAC dry-run control plane (test_aegis_c156.py OK) |
+| C157 | DONE | 08 | web.py /api/aegis/overview + static console panel (test_aegis_c157.py OK) |
+| C158 | DONE | 08 | pyproject extras, CI pilot-optional job, check_datasets.py, SBOM (596), lock guide |
+| C159 | DONE | 08 | scripts/build_notebooks.py executed notebooks N01-N14 + comm_plot.png |
+| C160 | DONE | 08 | AEGIS_PHASE08_REPORT.md + local AEGIS_CLAIM_EVIDENCE_MATRIX.md + phase08_manifest.json |

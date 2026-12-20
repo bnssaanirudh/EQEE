@@ -1,0 +1,37 @@
+{
+  "schema": "eqee-multihost-deployment/1",
+  "status": "TEMPLATE_REQUIRES_AUTHORIZED_PHYSICAL_HOSTS",
+  "cluster_id": "eqee-prod-lab-example",
+  "deployment_kind": "multi_host_physical",
+  "coordinator_host": "REPLACE_WITH_COORDINATOR_FQDN",
+  "coordinator_port": 8443,
+  "tls_enabled": true,
+  "mtls_required": true,
+  "auth_token_env": "EQEE_WORKER_TOKEN",
+  "heartbeat_timeout_s": 30,
+  "max_reconnect_attempts": 3,
+  "workers": [
+    {
+      "worker_id": "host-org-a-01",
+      "host": "REPLACE_WITH_HOST_A_FQDN",
+      "port": 9091,
+      "failure_domain": "org-a-rack-1",
+      "is_physical_host": true
+    },
+    {
+      "worker_id": "host-org-b-01",
+      "host": "REPLACE_WITH_HOST_B_FQDN",
+      "port": 9092,
+      "failure_domain": "org-b-rack-2",
+      "is_physical_host": true
+    },
+    {
+      "worker_id": "host-org-c-01",
+      "host": "REPLACE_WITH_HOST_C_FQDN",
+      "port": 9093,
+      "failure_domain": "org-c-cloud-3",
+      "is_physical_host": true
+    }
+  ],
+  "note": "Do NOT embed credentials or private keys. Physical multi-host cluster provisioning requires explicit authorization and budget."
+}

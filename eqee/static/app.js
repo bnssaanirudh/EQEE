@@ -142,3 +142,19 @@ if (refreshAudits) {
     finally { refreshAudits.disabled = false; }
   });
 }
+
+const refreshOverview = byId('refresh-overview');
+if (refreshOverview) {
+  refreshOverview.addEventListener('click', async () => {
+    refreshOverview.disabled = true;
+    const status = byId('overview-status'); const target = byId('aegis-overview');
+    try {
+      const response = await fetch('/api/aegis/overview', {cache: 'no-store'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to read overview.');
+      status.textContent = `Loaded (${data.scope}); deploy_authorized_default=${data.deploy_authorized_default}.`;
+      target.textContent = JSON.stringify(data, null, 2);
+    } catch (error) { status.textContent = error.message; }
+    finally { refreshOverview.disabled = false; }
+  });
+}

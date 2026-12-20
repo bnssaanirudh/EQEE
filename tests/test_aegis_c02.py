@@ -19,15 +19,15 @@ class AegisTaskRegisterTests(unittest.TestCase):
 
         text = register.read_text(encoding='utf-8')
         ids = re.findall(r'^\|\s*(C\d{2,3})\s*\|', text, flags=re.MULTILINE)
-        expected = [f'C{i:02d}' if i < 100 else f'C{i}' for i in range(1, 141)]
-        self.assertEqual(ids, expected, 'register must contain unique C01-C140 in order')
+        expected = [f'C{i:02d}' if i < 100 else f'C{i}' for i in range(1, 161)]
+        self.assertEqual(ids, expected, 'register must contain unique C01-C160 in order')
 
         rows = {}
         for line in text.splitlines():
             match = re.match(r'^\|\s*(C\d{2,3})\s*\|\s*([A-Z_]+)\s*\|', line)
             if match:
                 rows[match.group(1)] = match.group(2)
-        self.assertEqual(len(rows), 140)
+        self.assertEqual(len(rows), 160)
         valid_states = {'OPEN', 'IN_PROGRESS', 'VERIFIED_EXISTING', 'DONE', 'PARTIAL', 'BLOCKED', 'DEFERRED'}
         for cid, state in rows.items():
             self.assertIn(state, valid_states)

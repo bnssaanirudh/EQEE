@@ -1,0 +1,42 @@
+# Local single-host integration test topology ONLY.
+# Containers on one Docker host are NOT independent physical hosts or fault-isolated hardware domains.
+services:
+  coordinator:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "eqee.aegis_cli", "aegis-demo"]
+    environment:
+      EQEE_TOPOLOGY: "docker_compose_single_host"
+      EQEE_DEPLOY_DRY_RUN: "true"
+    ports:
+      - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import eqee.aegis_cli; print('ok')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  worker-a:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "eqee.aegis_cli", "cert-demo"]
+    environment:
+      EQEE_WORKER_ID: "worker-a"
+      EQEE_FAILURE_DOMAIN: "single-host-docker"
+      EQEE_TOPOLOGY: "docker_compose_single_host"
+    depends_on:
+      - coordinator
+
+  worker-b:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "eqee.aegis_cli", "x-demo"]
+    environment:
+      EQEE_WORKER_ID: "worker-b"
+      EQEE_FAILURE_DOMAIN: "single-host-docker"
+      EQEE_TOPOLOGY: "docker_compose_single_host"
+    depends_on:
+      - coordinator

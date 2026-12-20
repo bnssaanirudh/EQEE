@@ -1,0 +1,22 @@
+{
+  "schema": "eqee-aegis-phase08-config/1",
+  "seed": 20261220,
+  "comm_scales": [10, 100, 500, 1000],
+  "records_per_client": 100,
+  "delta_changed_pct": 2,
+  "femnist_clients": 100,
+  "femnist_preprocessing": "invert_1_minus_x_train_standardized",
+  "femnist_methods": ["fedavg", "fedprox_mu_0.01"],
+  "cifar10_clients": 20,
+  "cifar10_train_pool": 16000,
+  "cifar10_test_pool": 10000,
+  "shakespeare_clients": 20,
+  "shakespeare_seq_len": 30,
+  "fl_rounds": 8,
+  "paired_rounds": [4, 8],
+  "zk_curve": "NIST256p",
+  "zk_scheme": "nistp256_pedersen_cds94_hvzk",
+  "docker_daemon_running": false,
+  "multi_host_physical_cluster_available": false,
+  "hardware_tee_root_available": false
+}

@@ -132,6 +132,40 @@ class Handler(BaseHTTPRequestHandler):
                     self.respond(200, {'configured':True,'audits':read_audit_receipts_ro(self.server.aegis_audit_db, limit=20)})
                 except (ValueError, sqlite3.Error, RecursionError):
                     self.respond(503, {'error':'The selected local Aegis audit database could not be read.'})
+        elif path == '/api/aegis/overview':
+            # Genuine backend-backed observability snapshot (never invents dashboard metrics).
+            root = Path(__file__).resolve().parents[1]
+            def _load_opt(rel):
+                fp = root / rel
+                return json.loads(fp.read_text(encoding='utf-8')) if fp.is_file() else None
+            comm = _load_opt('runs/aegis-phase08/comm_benchmark.json')
+            fl_res = _load_opt('runs/aegis-trl4-trained/flower_trl4_results.json')
+            fl_imp = _load_opt('runs/aegis-phase08/fl_improved_and_paired.json')
+            p8_p = _load_opt('runs/aegis-phase07/study_results.json')
+            self.respond(200, {
+                'scope': 'local_genuine_backend_data_only',
+                'deploy_authorized_default': False,
+                'db_configured': {
+                    'legacy_ledger': self.server.ledger is not None,
+                    'aegis_cert_db': self.server.aegis_db is not None,
+                    'aegis_audit_db': self.server.aegis_audit_db is not None,
+                },
+                'comm_benchmark_available': comm is not None,
+                'comm_benchmark_summary': [
+                    {'n_clients': s['n_clients'], 'aegis_json': s['protocols_bytes']['6_aegis_json_signed'],
+                     'aeg2_batched': s['protocols_bytes']['7b_aegis_aeg2_batched_shared_ctx'],
+                     'delta_2pct': s['protocols_bytes']['7c_aegis_delta_repair_2pct']}
+                    for s in comm['scales']
+                ] if comm else [],
+                'flower_workloads': {
+                    k: {'clients': v['n_clients_connected'], 'accuracy': v['global_accuracy'],
+                        'decision_k1': v['decision_k1'], 'decision_k2': v['decision_k2_negative'],
+                        'records_saved_pct': v['record_savings_pct']}
+                    for k, v in fl_res['workloads'].items()
+                } if fl_res else None,
+                'fl_improved_available': fl_imp is not None,
+                'phase07_pareto_available': p8_p is not None,
+            })
         elif path in ASSETS:
             name, content_type = ASSETS[path]
             self.respond(200, files('eqee').joinpath('static', name).read_bytes(), content_type)

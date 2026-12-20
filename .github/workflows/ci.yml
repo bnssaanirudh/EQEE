@@ -45,3 +45,23 @@ jobs:
         run: python -m build
       - name: Verify packaged UI assets
         run: python scripts/check_wheel.py
+
+  pilot-optional:
+    name: Optional sklearn pilot & ZK checks (Python 3.12 / ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d5838078e36cf38b85af677262 # v5
+        with:
+          python-version: '3.12'
+      - name: Install optional pilot and ZK dependencies
+        run: python -m pip install -e ".[security,pilot,zk]"
+      - name: Run sklearn pilot fixture and Pedersen+CDS94 ZK tests
+        run: |
+          python -m unittest discover -s tests -p "test_real_prediction_fixture.py" -v
+          python -m unittest discover -s tests -p "test_aegis_c152.py" -v
